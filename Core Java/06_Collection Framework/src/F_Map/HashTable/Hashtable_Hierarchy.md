@@ -31,6 +31,8 @@ Since `Hashtable` implements the `Map` interface, it automatically inherits meth
 
 Additionally, `Hashtable` provides its own constructors, optimized implementations, and legacy utility methods.
 
+Recommended : Use ConcurrentHashMap instead of HashTable
+
 ---
 
 ## Class Declaration
@@ -464,7 +466,7 @@ Shallow Copy.
 **Q16. Is Hashtable Fail-Fast?**  
 Its `Iterator` is **Fail-Fast**. Its `Enumeration` is **not Fail-Fast**.
 
-**Q17. Default Initial Capacity?**  
+**Q17. Default Initial Capacity?**
 11.
 
 **Q18. Default Load Factor?**  

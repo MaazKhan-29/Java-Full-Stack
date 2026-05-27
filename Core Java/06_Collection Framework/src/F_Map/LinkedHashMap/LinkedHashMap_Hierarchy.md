@@ -233,26 +233,68 @@ The methods available in a `LinkedHashMap` object come from different levels of 
 | `LinkedHashMap(int initialCapacity, float loadFactor, boolean accessOrder)` | `new LinkedHashMap<>(16, 0.75f, true)` | `true` = access order (LRU); `false` = insertion order | O(1) | O(n) |
 | `LinkedHashMap(Map<? extends K, ? extends V>)` | `new LinkedHashMap<>(existingMap)` | Copy all mappings; insertion order | O(n) | O(n) |
 
-### Ordering Modes
+## Insertion Order vs Access Order
 
 | Mode | Constructor Parameter | Behavior | Use Case |
 |------|----------------------|----------|----------|
 | **Insertion Order** | `accessOrder = false` (default) | Entries iterated in insertion order | General predictable iteration |
 | **Access Order** | `accessOrder = true` | Entries reordered on get/put; least-recently accessed first | LRU Cache implementation |
 
-```java
-// Insertion Order (default)
-LinkedHashMap<Integer, String> map1 = new LinkedHashMap<>();
-map1.put(3, "C"); map1.put(1, "A"); map1.put(2, "B");
-// Iteration: 3 → 1 → 2
+`LinkedHashMap` can maintain the order of elements in two ways:
 
-// Access Order (LRU)
-LinkedHashMap<Integer, String> map2 = new LinkedHashMap<>(16, 0.75f, true);
-map2.put(3, "C"); map2.put(1, "A"); map2.put(2, "B");
-map2.get(1); // Access key 1
-// Iteration: 3 → 2 → 1 (1 moved to end)
+### 1. Insertion Order (Default)
+
+Elements remain in the order they were inserted. Accessing an element using `get()` does **not** change its position.
+
+```java
+LinkedHashMap<Integer, String> map =
+        new LinkedHashMap<>();
+
+map.put(3, "C");
+map.put(1, "A");
+map.put(2, "B");
+
+System.out.println(map);
+
+map.get(1);
+
+System.out.println(map);
 ```
 
+**Output**
+
+```text
+{3=C, 1=A, 2=B}
+{3=C, 1=A, 2=B}
+```
+
+---
+
+### 2. Access Order (LRU)
+
+When `accessOrder` is set to `true`, every accessed element is moved to the end, making it the **most recently used**.
+
+```java
+LinkedHashMap<Integer, String> map =
+        new LinkedHashMap<>(16, 0.75f, true);
+
+map.put(3, "C");
+map.put(1, "A");
+map.put(2, "B");
+
+System.out.println(map);
+
+map.get(1);
+
+System.out.println(map);
+```
+
+**Output**
+
+```text
+{3=C, 1=A, 2=B}
+{3=C, 2=B, 1=A}
+```
 ---
 
 ## LinkedHashMap Specific Methods
@@ -560,7 +602,7 @@ Use ConcurrentHashMap
 **Q3. What is the main difference between HashMap and LinkedHashMap?**  
 LinkedHashMap maintains a doubly linked list to preserve insertion or access order. HashMap provides no ordering guarantee.
 
-**Q4. What are the two ordering modes in LinkedHashMap?**  
+**Q4. What are the two ordering modes in LinkedHashMap?**
 - **Insertion Order** (`accessOrder = false`, default): Entries iterated in insertion sequence.
 - **Access Order** (`accessOrder = true`): Entries reordered on `get()`/`put()`; least-recently accessed first.
 
@@ -570,7 +612,7 @@ Each entry has `before` and `after` pointers forming a doubly linked list that r
 **Q6. What is `removeEldestEntry()` used for?**  
 It enables LRU cache behavior. Override it to return `true` when the eldest entry should be automatically removed (e.g., when size exceeds capacity).
 
-**Q7. How to implement an LRU Cache using LinkedHashMap?**  
+**Q7. How to implement an LRU Cache using LinkedHashMap?**
 ```java
 new LinkedHashMap<>(16, 0.75f, true) {
     @Override
@@ -616,7 +658,7 @@ O(n) — proportional to the number of entries, not the capacity.
 **Q19. When should I use LinkedHashMap over TreeMap?**  
 Use LinkedHashMap when you need insertion/access order. Use TreeMap when you need keys sorted by natural or custom ordering.
 
-**Q20. What are common real-world use cases?**  
+**Q20. What are common real-world use cases?**
 - LRU caches
 - Maintaining insertion order in configuration maps
 - Ordered caches in frameworks

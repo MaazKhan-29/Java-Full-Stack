@@ -38,8 +38,8 @@ Additionally, `ArrayDeque` provides its own constructors.
 public class ArrayDeque<E>
         extends AbstractCollection<E>
         implements Deque<E>,
-                   Cloneable,
-                   Serializable
+        Cloneable,
+        Serializable
 ```
 
 ---

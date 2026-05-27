@@ -240,7 +240,7 @@ WeakHashMap<Employee, String> map = new WeakHashMap<>();
 map.put(emp, "Java");
 
 emp = null;  // No strong reference remains
-System.gc(); // Request GC (not guaranteed)
+        System.gc(); // Request GC (not guaranteed)
 // Entry may be automatically removed
 ```
 
