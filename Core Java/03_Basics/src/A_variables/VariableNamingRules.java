@@ -90,7 +90,7 @@ package A_variables;
 
 
 
-public class VariableNameRule {
+public class VariableNamingRules {
 
     public static void main(String[] args) {
 
