@@ -1,3 +1,5 @@
+package A_variables;
+
 /**
  * This program demonstrates the concept of Variables in Java.<br><br>
  *
@@ -62,7 +64,7 @@
  * &nbsp;&nbsp;&nbsp;&nbsp;- Constants (final keyword)
  */
 
-public class Variables {
+public class VariablesBasics {
 
     public static void main(String[] args) {
 

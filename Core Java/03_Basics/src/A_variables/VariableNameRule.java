@@ -1,3 +1,5 @@
+package A_variables;
+
 /**
  * This program demonstrates Variable Naming Rules and Naming Conventions in Java.<br><br>
  *
@@ -88,7 +90,7 @@
 
 
 
-public class VariableNameDemo {
+public class VariableNameRule {
 
     public static void main(String[] args) {
 

@@ -1,3 +1,5 @@
+package B_datatypes;
+
 /**
  * ====================================================<br>
  * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DATA TYPES IN JAVA (Summary)<br>
