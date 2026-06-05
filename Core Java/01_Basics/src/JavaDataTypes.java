@@ -1,7 +1,3 @@
-package Basics;
-
-
-
 /**
  * ====================================================<br>
  * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DATA TYPES IN JAVA (Summary)<br>

@@ -1,5 +1,3 @@
-package Basics;
-
 /**
  * This program demonstrates Variable Naming Rules and Naming Conventions in Java.<br><br>
  *

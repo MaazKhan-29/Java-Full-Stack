@@ -1,5 +1,3 @@
-package Basics;
-
 /**
  * This program demonstrates the concept of Variables in Java.<br><br>
  *

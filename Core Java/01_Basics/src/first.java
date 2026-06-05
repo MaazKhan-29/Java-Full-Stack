@@ -1,5 +1,3 @@
-package Basics;
-
 /**
  * This is a simple Java program that prints a message on the console.<br><br>
  *
