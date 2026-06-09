@@ -1,8 +1,8 @@
 // Study : Introduction to Operators, Types of Operators and Operator Classification in Java
 
-package E_Operators;
+package E_Operators.Code;
 
-public class A_OperatorsWithPrecedence {
+public class A_Operators_With_Precedence {
 
 /**
  ====================================================
