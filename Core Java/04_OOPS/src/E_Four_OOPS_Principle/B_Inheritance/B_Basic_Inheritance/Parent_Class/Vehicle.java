@@ -11,7 +11,7 @@
  * Example mapping in these files:
  * - Vehicle is the parent class with Brand/Color/Mileage/Price; CarClass extends Vehicle and adds Car-specific fields.
  */
-package F_Inheritance.B_Basic_Inheritance.Parent_Class;
+package E_Four_OOPS_Principle.B_Inheritance.B_Basic_Inheritance.Parent_Class;
 
 public class Vehicle {
     private String Brand;

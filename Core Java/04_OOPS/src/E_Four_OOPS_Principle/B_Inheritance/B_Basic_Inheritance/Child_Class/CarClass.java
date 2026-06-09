@@ -12,9 +12,9 @@
  * Example mapping in these files:
  * - Vehicle is the parent class; CarClass extends Vehicle and adds HorsePower and Model fields.
  */
-package F_Inheritance.B_Basic_Inheritance.Child_Class;
+package E_Four_OOPS_Principle.B_Inheritance.B_Basic_Inheritance.Child_Class;
 
-import F_Inheritance.B_Basic_Inheritance.Parent_Class.Vehicle;
+import E_Four_OOPS_Principle.B_Inheritance.B_Basic_Inheritance.Parent_Class.Vehicle;
 
 public class CarClass extends Vehicle {
     private String HorsePower;

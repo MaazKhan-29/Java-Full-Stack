@@ -1,5 +1,5 @@
 
-package F_Inheritance.B_Basic_Inheritance.Child_Class;
+package E_Four_OOPS_Principle.B_Inheritance.B_Basic_Inheritance.Child_Class;
 
 public class CarObject {
     static void main() {

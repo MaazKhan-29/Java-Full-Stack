@@ -1,4 +1,4 @@
-package E_Encapsulation;
+package E_Four_OOPS_Principle.A_Encapsulation;
 
 
 public class CarObject {
@@ -29,7 +29,7 @@ public class CarObject {
                 "\ngetPrice: "+ Car1.getPrice()
         );
 
-        // if run below line getting this error "java: Brand has private access in E_Encapsulation.CarClass"
+        // if run below line getting this error "java: Brand has private access in E_Four_OOPS_Principle.E_Encapsulation.CarClass"
         //System.out.println(Car1.Brand);
 
 
