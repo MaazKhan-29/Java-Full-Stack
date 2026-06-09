@@ -1,22 +1,6 @@
 package C_Constructor.B_Constructor_OverLoading;
 
 
-/*
- * Topic: Constructor Overloading - Usage (Detailed Notes)
- * Walk-through:
- * This file creates CarClass objects using different overloaded constructors to show
- * how each call initializes a different subset of fields.
- *
- * Examples in code:
- * - Car1 uses the 4-arg constructor -> all fields populated.
- * - Car2 uses the 3-arg constructor -> Price remains default (0).
- * - Car3 uses the 2-arg constructor -> Mileage and Price remain default/null.
- * - Car4 uses the 1-arg constructor -> only Brand is set.
- *
- * Teaching points:
- * - Inspect printed output to see which fields are null or 0 — this helps internalize default values.
- * - To avoid duplicate initialization logic, prefer constructor chaining: this(...).
- */
 public class CarObject {
 
     // main method: create several CarClass instances using different overloaded constructors

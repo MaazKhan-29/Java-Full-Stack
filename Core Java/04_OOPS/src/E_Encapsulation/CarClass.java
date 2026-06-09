@@ -1,27 +1,6 @@
 package E_Encapsulation;
 
-/*
- * Topic: Encapsulation (Detailed Notes)
- * Explanation:
- * Encapsulation is an object-oriented programming principle where an object's internal state
- * (its fields) is hidden from outside code and accessed only through well-defined methods
- * (getters/setters or other behaviors). This protects invariants and enables controlled
- * access and validation.
- *
- * Benefits:
- * - Hides implementation details and allows internal representation changes without breaking callers.
- * - Centralizes validation and side effects (e.g., logging) in setters or specialized methods.
- * - Improves maintainability and supports abstraction boundaries.
- *
- * Example mapping in this class:
- * - Fields are declared private. Public getters expose read access and setters expose controlled write access.
- * - In practice, setters can enforce rules (e.g., price must be non-negative) or be omitted to make fields
- *   effectively immutable after construction.
- *
- * Revision tips:
- * - Prefer immutable objects when possible; provide getters but no setters for read-only state.
- * - For many optional or complex construction flows, consider builder patterns instead of many setters.
- */
+
 
 public class CarClass {
 

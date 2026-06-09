@@ -2,27 +2,7 @@ package C_Constructor.C_GetterAndSetter;
 
 
 
-/*
- * Topic: Getters and Setters (Encapsulation) - Detailed Notes
- * Explanation:
- * Getters and setters (accessors and mutators) provide controlled access to an object's fields.
- * Instead of exposing fields directly (public), keep them private or package-private and expose
- * public methods to read or modify them. This enables validation, lazy computation, and
- * internal invariants to be maintained.
- *
- * Why use getters/setters:
- * - Validation: setPrice(int p) can check p >= 0 before assigning.
- * - Read-only fields: provide a getter but no setter to make a field immutable after construction.
- * - Encapsulation: internal representation can change without affecting callers.
- *
- * Example in this class:
- * - getBrand() returns the Brand value stored in the object.
- * - setPrice(int Price) updates the Price; a real application could validate here.
- *
- * Revision tips:
- * - Prefer meaningful method names (getPrice, setPrice) and document expected ranges/constraints.
- * - For thread-safety or complex invariants, add synchronization or use immutable objects.
- */
+
 public class CarClass {
 
     // Brand of the car (encapsulated)
