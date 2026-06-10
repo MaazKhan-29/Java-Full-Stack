@@ -74,5 +74,7 @@ public class BoatClass {
         System.out.println("Boat Details: "+"\nBrand: "+Brand+"\nColor: "+Color+"\nSeats: "+Seats);
     }
 
+    
+
 
 }
