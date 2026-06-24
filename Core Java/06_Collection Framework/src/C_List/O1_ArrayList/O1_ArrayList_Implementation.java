@@ -1,4 +1,4 @@
-package B_List.O1_ArrayList;
+package C_List.O1_ArrayList;
 
 import java.util.ArrayList;
 import java.util.Iterator;
