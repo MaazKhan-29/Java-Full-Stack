@@ -112,54 +112,7 @@ public class O1_ArrayList_Implementation {
             System.out.println(iterator.next());
         }
 
-        /*
-         * =====================================================================
-         * 4. COMMON ARRAYLIST METHODS
-         * =====================================================================
-         */
 
-        List<String> students = new ArrayList<>();
-
-        students.add("Maaz");
-        students.add("Asif");
-        students.add("Ayan");
-
-        System.out.println("\nInitial List: " + students);
-
-        // get(index)
-        System.out.println("get(1): " + students.get(1));
-
-        // set(index, value)
-        students.set(1, "Ahmed");
-        System.out.println("After set(): " + students);
-
-        // contains(value)
-        System.out.println("contains('Maaz'): " + students.contains("Maaz"));
-
-        // indexOf(value)
-        System.out.println("indexOf('Ahmed'): " + students.indexOf("Ahmed"));
-
-        // size()
-        System.out.println("size(): " + students.size());
-
-        // remove(value)
-        students.remove("Ahmed");
-        System.out.println("After remove(): " + students);
-
-        /*
-         * addAll(Collection c)
-         *
-         * Appends all elements from one collection to another.
-         */
-
-        List<String> extraStudents = new ArrayList<>();
-
-        extraStudents.add("Zaid");
-        extraStudents.add("Khan");
-
-        students.addAll(extraStudents);
-
-        System.out.println("After addAll(): " + students);
 
         /*
          * =====================================================================
