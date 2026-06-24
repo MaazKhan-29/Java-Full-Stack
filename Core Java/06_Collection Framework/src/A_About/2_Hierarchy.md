@@ -1,7 +1,11 @@
 # Java Collection Framework Hierarchy
 
 
+# Important Collections Hierarchy
 ![img.png](img.png)
+
+# Complete Collections Hierarchy
+![img_1.png](img_1.png)
 
 
 
