@@ -40,7 +40,7 @@ public class O1_ArrayList_Implementation {
          */
 
         // Upcasting: Parent List interface reference storing an ArrayList object.
-        List rawList = new ArrayList<>();
+        List rawList = new ArrayList<>(); // or List<Object> rawlist = new Arraylist<>();
 
         /*
          * Raw List (Without Generics)
