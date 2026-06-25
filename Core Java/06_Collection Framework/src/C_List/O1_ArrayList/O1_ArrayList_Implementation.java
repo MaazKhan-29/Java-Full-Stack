@@ -3,6 +3,7 @@ package C_List.O1_ArrayList;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.ListIterator;
 
 public class O1_ArrayList_Implementation {
 
@@ -100,16 +101,30 @@ public class O1_ArrayList_Implementation {
 
         System.out.println("\nUsing Enhanced For Loop:");
 
+        // using for-each loop
         for (String brand : carBrands) {
             System.out.println(brand);
         }
 
         System.out.println("\nUsing Iterator:");
 
+        // using Iterator
         Iterator<String> iterator = carBrands.iterator();
 
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
+        }
+
+        // using ListIterator
+        ListIterator<String> listIterator=carBrands.listIterator();
+        System.out.println("\nUsing ListIterator:");
+        int i=0;
+
+        // Forward Traversing
+        System.out.println("Forward Traversing:");
+        while (listIterator.hasNext()){
+            System.out.println("Element at ["+i+"]"+listIterator.next());
+            i++;
         }
 
 
@@ -162,4 +177,6 @@ class Student {
                 ", age=" + age +
                 '}';
     }
+    
+
 }
