@@ -731,24 +731,24 @@ public class Implementation {
          * Collections.reverseOrder() creates a Max Heap.
          */
 
-        PriorityQueue<Integer> maxHeap =
+        PriorityQueue<Integer> maxHeap2 =
                 new PriorityQueue<>(Collections.reverseOrder());
 
-        maxHeap.add(10);
-        maxHeap.add(50);
-        maxHeap.add(20);
-        maxHeap.add(80);
-        maxHeap.add(40);
+        maxHeap2.add(10);
+        maxHeap2.add(50);
+        maxHeap2.add(20);
+        maxHeap2.add(80);
+        maxHeap2.add(40);
 
         System.out.println("\n=========== Max Heap ===========\n");
 
-        System.out.println("Heap : " + maxHeap);
+        System.out.println("Heap : " + maxHeap2);
 
         System.out.println("Polling Elements");
 
-        while (!maxHeap.isEmpty()) {
+        while (!maxHeap2.isEmpty()) {
 
-            System.out.print(maxHeap.poll() + " ");
+            System.out.print(maxHeap2.poll() + " ");
 
         }
 

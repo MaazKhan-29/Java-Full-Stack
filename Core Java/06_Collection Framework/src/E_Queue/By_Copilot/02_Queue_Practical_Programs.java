@@ -326,7 +326,7 @@ class Task {
  * Main class to execute all Queue demonstration programs
  * Uncomment the program you want to run
  */
-public class QueuePracticalPrograms {
+ class QueuePracticalPrograms {
     public static void main(String[] args) {
         // Uncomment the program you want to run:
         
