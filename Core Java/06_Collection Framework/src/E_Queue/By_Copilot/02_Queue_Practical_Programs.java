@@ -1,4 +1,4 @@
-/**
+package E_Queue.By_Copilot; /**
  * Queue - Practical Programs
  * 
  * This file contains complete, runnable examples demonstrating all Queue methods
