@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive Java Full Stack Notes — Core Java fundamentals, OOPs, Collections Framework with code examples and interview questions.">
+    <title>Java Full Stack Notes — Core Java</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════ SIDEBAR NAV ═══════════════════════ -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">☕</span>
+                <span class="logo-text">Java Notes</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">✕</button>
+        </div>
+
+        <div class="sidebar-search">
+            <input type="text" id="searchInput" placeholder="Search topics..." autocomplete="off">
+        </div>
+
+        <ul class="nav-list" id="navList">
+            <!-- Section 1 -->
+            <li class="nav-section">
+                <button class="nav-section-btn active" data-section="sec-intro">
+                    <span class="nav-num">01</span>
+                    <span class="nav-label">Introduction & Setup</span>
+                </button>
+                <ul class="nav-sub">
+                    <li><a href="#intro-what" class="nav-link">What is Java?</a></li>
+                    <li><a href="#intro-history" class="nav-link">History</a></li>
+                    <li><a href="#intro-apps" class="nav-link">Applications</a></li>
+                    <li><a href="#intro-editions" class="nav-link">Java Editions</a></li>
+                    <li><a href="#intro-jdk" class="nav-link">JDK vs JRE vs JVM</a></li>
+                    <li><a href="#intro-flow" class="nav-link">Execution Flow</a></li>
+                    <li><a href="#intro-wora" class="nav-link">WORA Principle</a></li>
+                    <li><a href="#intro-install" class="nav-link">Installation</a></li>
+                    <li><a href="#intro-ide" class="nav-link">IntelliJ IDEA</a></li>
+                </ul>
+            </li>
+
+            <!-- Section 2 -->
+            <li class="nav-section">
+                <button class="nav-section-btn" data-section="sec-first">
+                    <span class="nav-num">02</span>
+                    <span class="nav-label">First Program & Evolution</span>
+                </button>
+                <ul class="nav-sub">
+                    <li><a href="#first-traditional" class="nav-link">Traditional Hello World</a></li>
+                    <li><a href="#first-modern" class="nav-link">Modern Java</a></li>
+                    <li><a href="#first-source" class="nav-link">Source File Mode</a></li>
+                    <li><a href="#first-keywords" class="nav-link">Keywords Explained</a></li>
+                </ul>
+            </li>
+
+            <!-- Section 3 -->
+            <li class="nav-section">
+                <button class="nav-section-btn" data-section="sec-basics">
+                    <span class="nav-num">03</span>
+                    <span class="nav-label">Java Basics</span>
+                </button>
+                <ul class="nav-sub">
+                    <li><a href="#basics-variables" class="nav-link">Variables & Constants</a></li>
+                    <li><a href="#basics-naming" class="nav-link">Naming Rules</a></li>
+                    <li><a href="#basics-datatypes" class="nav-link">Data Types</a></li>
+                    <li><a href="#basics-decision" class="nav-link">Decision Making</a></li>
+                    <li><a href="#basics-loops" class="nav-link">Loops</a></li>
+                    <li><a href="#basics-jump" class="nav-link">Jump Statements</a></li>
+                    <li><a href="#basics-methods" class="nav-link">Methods</a></li>
+                    <li><a href="#basics-operators" class="nav-link">Operators</a></li>
+                </ul>
+            </li>
+
+            <!-- Section 4 -->
+            <li class="nav-section">
+                <button class="nav-section-btn" data-section="sec-oops">
+                    <span class="nav-num">04</span>
+                    <span class="nav-label">OOP Concepts</span>
+                </button>
+                <ul class="nav-sub">
+                    <li><a href="#oops-intro" class="nav-link">OOP Introduction</a></li>
+                    <li><a href="#oops-class" class="nav-link">Class & Object</a></li>
+                    <li><a href="#oops-constructor" class="nav-link">Constructors</a></li>
+                    <li><a href="#oops-records" class="nav-link">Records</a></li>
+                    <li><a href="#oops-encapsulation" class="nav-link">Encapsulation</a></li>
+                    <li><a href="#oops-inheritance" class="nav-link">Inheritance</a></li>
+                    <li><a href="#oops-polymorphism" class="nav-link">Polymorphism</a></li>
+                    <li><a href="#oops-abstraction" class="nav-link">Abstraction</a></li>
+                    <li><a href="#oops-interface" class="nav-link">Interfaces</a></li>
+                </ul>
+            </li>
+
+            <!-- Section 5 -->
+            <li class="nav-section">
+                <button class="nav-section-btn" data-section="sec-interview">
+                    <span class="nav-num">05</span>
+                    <span class="nav-label">Interview Questions</span>
+                </button>
+                <ul class="nav-sub">
+                    <li><a href="#iq-core" class="nav-link">Core Java (164 Q's)</a></li>
+                    <li><a href="#iq-oops" class="nav-link">OOP (151 Q's)</a></li>
+                </ul>
+            </li>
+
+            <!-- Section 6 -->
+            <li class="nav-section">
+                <button class="nav-section-btn" data-section="sec-collections">
+                    <span class="nav-num">06</span>
+                    <span class="nav-label">Collection Framework</span>
+                </button>
+                <ul class="nav-sub">
+                    <li><a href="#col-hierarchy" class="nav-link">Hierarchy Overview</a></li>
+                    <li><a href="#col-iterator" class="nav-link">Collection & Iterator</a></li>
+                    <li><a href="#col-list" class="nav-link">List Interface</a></li>
+                    <li><a href="#col-set" class="nav-link">Set Interface</a></li>
+                    <li><a href="#col-queue" class="nav-link">Queue & Deque</a></li>
+                    <li><a href="#col-map" class="nav-link">Map Interface</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="progress-container">
+                <div class="progress-label">Reading Progress</div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <span class="progress-pct" id="progressPct">0%</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════ MOBILE HEADER ═══════════════════════ -->
+    <header class="mobile-header" id="mobileHeader">
+        <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+            <span></span><span></span><span></span>
+        </button>
+        <span class="mobile-title">☕ Java Notes</span>
+        <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <!-- ═══════════════════════ MAIN CONTENT ═══════════════════════ -->
+    <main class="content" id="mainContent">
+
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="breadcrumb" id="breadcrumb">Core Java</div>
+            <button class="theme-toggle desktop-only" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        </div>
+
+        <!-- ═══════════ SECTION 1: INTRODUCTION ═══════════ -->
+        <section class="section" id="sec-intro">
+            <div class="section-hero">
+                <span class="section-number">01</span>
+                <h1>Introduction &amp; Setup</h1>
+                <p class="section-subtitle">Java Fundamentals, JDK, JRE, JVM, Installation &amp; IDE</p>
+            </div>
+
+            <!-- What is Java -->
+            <article class="card" id="intro-what">
+                <div class="card-header">
+                    <h2>What is Java?</h2>
+                    <span class="badge badge-concept">Concept</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">
+                        Java is a <strong>High-Level, Object-Oriented, Platform Independent</strong> Programming Language developed by <strong>Sun Microsystems</strong>.
+                    </blockquote>
+
+                    <div class="callout callout-info">
+                        <span class="callout-icon">💡</span>
+                        <div>
+                            <strong>WORA — Write Once, Run Anywhere</strong><br>
+                            A Java program can run on <em>any</em> operating system that has a JVM installed.
+                        </div>
+                    </div>
+
+                    <h3>Key Characteristics</h3>
+                    <div class="chip-grid">
+                        <span class="chip">Object Oriented</span>
+                        <span class="chip">Platform Independent</span>
+                        <span class="chip">Secure</span>
+                        <span class="chip">Robust</span>
+                        <span class="chip">Portable</span>
+                        <span class="chip">Multithreaded</span>
+                        <span class="chip">Distributed</span>
+                        <span class="chip">High Performance</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- History -->
+            <article class="card" id="intro-history">
+                <div class="card-header">
+                    <h2>History of Java</h2>
+                    <span class="badge badge-concept">History</span>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">1991</div>
+                            <div class="timeline-content">
+                                <strong>Created</strong> by <mark>James Gosling</mark> and his team at Sun Microsystems.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">1991</div>
+                            <div class="timeline-content">
+                                Originally named <mark>Oak</mark> — after an oak tree outside Gosling's office.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">1995</div>
+                            <div class="timeline-content">
+                                Renamed to <mark>Java</mark>, inspired by Java Coffee ☕
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">2009</div>
+                            <div class="timeline-content">
+                                <strong>Oracle Corporation</strong> acquired Sun Microsystems. Java is now maintained by Oracle.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Applications -->
+            <article class="card" id="intro-apps">
+                <div class="card-header">
+                    <h2>Where is Java Used?</h2>
+                    <span class="badge badge-concept">Applications</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div class="info-card">
+                            <h4>🌐 Web Development</h4>
+                            <p>Spring Boot, Jakarta EE</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>📱 Android Development</h4>
+                            <p>Android Apps, Kotlin + Java</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>🖥️ Desktop Applications</h4>
+                            <p>Banking Software, Inventory Systems</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>☁️ Cloud & Enterprise</h4>
+                            <p>Distributed Systems, Microservices</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>🎮 Games & IoT</h4>
+                            <p>Game Engines, Embedded Systems</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>⚙️ Automation</h4>
+                            <p>Testing Tools, CI/CD Pipelines</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Java Editions -->
+            <article class="card" id="intro-editions">
+                <div class="card-header">
+                    <h2>Java Editions</h2>
+                    <span class="badge badge-concept">Editions</span>
+                </div>
+                <div class="card-body">
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Edition</th>
+                                    <th>Full Name</th>
+                                    <th>Used For</th>
+                                    <th>Key Topics</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge badge-code">Java SE</span></td>
+                                    <td>Standard Edition</td>
+                                    <td>Core Java Development</td>
+                                    <td>OOP, Collections, Exception Handling, Multithreading</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-code">Jakarta EE</span></td>
+                                    <td>Enterprise Edition</td>
+                                    <td>Enterprise & Web Apps</td>
+                                    <td>Servlet, JSP, EJB</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-code">Java ME</span></td>
+                                    <td>Micro Edition</td>
+                                    <td>Embedded & Mobile</td>
+                                    <td>Smart Hardware, IoT Devices</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </article>
+
+            <!-- JDK vs JRE vs JVM -->
+            <article class="card" id="intro-jdk">
+                <div class="card-header">
+                    <h2>JDK vs JRE vs JVM</h2>
+                    <span class="badge badge-important">Important</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-3">
+                        <div class="info-card highlight-blue">
+                            <h4>JVM</h4>
+                            <p class="small-label">Java Virtual Machine</p>
+                            <p>Executes Java <strong>Bytecode</strong> (.class files) and converts them into machine-specific instructions.</p>
+                        </div>
+                        <div class="info-card highlight-green">
+                            <h4>JRE</h4>
+                            <p class="small-label">Java Runtime Environment</p>
+                            <p><code>JRE = JVM + Libraries</code><br>Purpose: <em>Run</em> Java Programs.</p>
+                        </div>
+                        <div class="info-card highlight-purple">
+                            <h4>JDK</h4>
+                            <p class="small-label">Java Development Kit</p>
+                            <p><code>JDK = JRE + Dev Tools</code><br>Tools: javac, java, jar, javadoc</p>
+                        </div>
+                    </div>
+
+                    <div class="diagram-box">
+                        <h4>Relationship Diagram</h4>
+<pre class="diagram">
+JDK
+├── JRE
+│    └── JVM
+└── Development Tools (javac, java, jar, javadoc)
+</pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Execution Flow -->
+            <article class="card" id="intro-flow">
+                <div class="card-header">
+                    <h2>Java Program Execution Flow</h2>
+                    <span class="badge badge-concept">Flow</span>
+                </div>
+                <div class="card-body">
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-num">1</div>
+                            <div class="step-content">
+                                <strong>Write Source Code</strong>
+                                <code>Hello.java</code>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-num">2</div>
+                            <div class="step-content">
+                                <strong>Compile</strong>
+                                <code>javac Hello.java</code>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-num">3</div>
+                            <div class="step-content">
+                                <strong>Bytecode</strong>
+                                <code>Hello.class</code>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-num">4</div>
+                            <div class="step-content">
+                                <strong>JVM Executes</strong>
+                                <code>java Hello</code>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-num">5</div>
+                            <div class="step-content">
+                                <strong>Output</strong>
+                                <code>Hello World!</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- WORA -->
+            <article class="card" id="intro-wora">
+                <div class="card-header">
+                    <h2>WORA — Write Once, Run Anywhere</h2>
+                    <span class="badge badge-important">Key Concept</span>
+                </div>
+                <div class="card-body">
+                    <p>Java code is compiled into <strong>Bytecode</strong> which is platform independent. Every OS has its own JVM that interprets this bytecode.</p>
+                    <div class="diagram-box">
+<pre class="diagram">
+        Java Program
+             │
+             ▼
+         Bytecode
+             │
+     ┌───────┼───────┐
+     ▼       ▼       ▼
+  Windows  Linux   macOS
+   JVM      JVM     JVM
+</pre>
+                        <p class="diagram-caption">The same bytecode runs on any platform with a JVM</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Installation -->
+            <article class="card" id="intro-install">
+                <div class="card-header">
+                    <h2>JDK Installation & Environment Variables</h2>
+                    <span class="badge badge-code">Setup</span>
+                </div>
+                <div class="card-body">
+                    <h3>Installation Steps</h3>
+                    <ol class="styled-list">
+                        <li>Download JDK from Oracle — choose <code>Windows x64 Installer</code></li>
+                        <li>Run Installer → Next → Next → Install → Finish</li>
+                        <li>Verify at: <code>C:\Program Files\Java\jdk-25</code></li>
+                    </ol>
+
+                    <h3>Environment Variables</h3>
+                    <div class="grid-2">
+                        <div class="info-card">
+                            <h4>JAVA_HOME</h4>
+                            <code class="block-code">C:\Program Files\Java\jdk-25</code>
+                            <p class="mt-small">Stores JDK installation path</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>PATH Variable</h4>
+                            <code class="block-code">%JAVA_HOME%\bin</code>
+                            <p class="mt-small">Allows running <code>java</code> and <code>javac</code> globally</p>
+                        </div>
+                    </div>
+
+                    <h3>Verification</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span>Terminal</span></div>
+                        <pre><code>java -version
+javac -version</code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- IntelliJ IDEA -->
+            <article class="card" id="intro-ide">
+                <div class="card-header">
+                    <h2>IntelliJ IDEA</h2>
+                    <span class="badge badge-code">IDE</span>
+                </div>
+                <div class="card-body">
+                    <p>IntelliJ IDEA is an <strong>IDE</strong> developed by <strong>JetBrains</strong> — the industry standard for Java development.</p>
+                    <div class="chip-grid">
+                        <span class="chip">Smart Code Completion</span>
+                        <span class="chip">Debugging</span>
+                        <span class="chip">Refactoring</span>
+                        <span class="chip">Git Integration</span>
+                        <span class="chip">Maven Support</span>
+                        <span class="chip">Gradle Support</span>
+                    </div>
+                    <div class="callout callout-tip">
+                        <span class="callout-icon">⚡</span>
+                        <div>
+                            <strong>Pro Tip:</strong> Enable <em>Show Quick Documentation on Hover</em> in Settings → Editor → Code Editing for instant documentation.
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ═══════════ SECTION 2: FIRST CODE ═══════════ -->
+        <section class="section" id="sec-first">
+            <div class="section-hero">
+                <span class="section-number">02</span>
+                <h1>First Program &amp; Evolution</h1>
+                <p class="section-subtitle">Traditional vs Modern Java, Source File Mode, Keywords</p>
+            </div>
+
+            <article class="card" id="first-traditional">
+                <div class="card-header">
+                    <h2>Traditional Hello World</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <p>Every traditional Java program requires a <strong>class</strong>, a <strong>main() method</strong> with <code>public static void main(String[] args)</code>.</p>
+                    <div class="code-block">
+                        <div class="code-header"><span>HelloWorld01.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">public class</span> <span class="cls">HelloWorld01</span> {
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello World!"</span>);
+    }
+}</code></pre>
+                    </div>
+                    <div class="callout callout-info">
+                        <span class="callout-icon">📝</span>
+                        <div>
+                            <code>System</code> is a class, <code>out</code> is a PrintStream object, <code>println</code> is a method that prints text and moves to the next line.
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" id="first-modern">
+                <div class="card-header">
+                    <h2>Modern Java Simplification</h2>
+                    <span class="badge badge-new">Java 25</span>
+                </div>
+                <div class="card-body">
+                    <p>Modern Java (JEP 512 — finalized in Java 25) reduces boilerplate. No need for <code>public</code>, <code>static</code>, or <code>String[] args</code>.</p>
+
+                    <div class="code-compare">
+                        <div class="code-block">
+                            <div class="code-header"><span>Traditional</span></div>
+                            <pre><code class="lang-java"><span class="kw">public class</span> <span class="cls">HelloWorld</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello!"</span>);
+    }
+}</code></pre>
+                        </div>
+                        <div class="code-block">
+                            <div class="code-header"><span>Modern (Java 25)</span></div>
+                            <pre><code class="lang-java"><span class="cm">// No class needed — Implicitly Declared Class</span>
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello!"</span>);
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" id="first-source">
+                <div class="card-header">
+                    <h2>Source File Mode</h2>
+                    <span class="badge badge-new">Modern</span>
+                </div>
+                <div class="card-body">
+                    <p>Compile and run in a <strong>single command</strong> — no separate <code>javac</code> step needed.</p>
+
+                    <div class="code-compare">
+                        <div class="code-block">
+                            <div class="code-header"><span>Traditional (2 steps)</span></div>
+                            <pre><code>javac HelloWorld01.java
+java HelloWorld01</code></pre>
+                        </div>
+                        <div class="code-block">
+                            <div class="code-header"><span>Source File Mode (1 step)</span></div>
+                            <pre><code>java HelloWorld01.java</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="callout callout-tip">
+                        <span class="callout-icon">⚡</span>
+                        <div>Bytecode is still generated internally but stored <strong>temporarily</strong> — no visible <code>.class</code> file.</div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" id="first-keywords">
+                <div class="card-header">
+                    <h2>Keywords Breakdown</h2>
+                    <span class="badge badge-concept">Reference</span>
+                </div>
+                <div class="card-body">
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th>Keyword</th><th>Meaning</th><th>Why?</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>public</code></td><td>Access modifier</td><td>Accessible from other classes</td></tr>
+                                <tr><td><code>class</code></td><td>Blueprint</td><td>Defines object structure</td></tr>
+                                <tr><td><code>static</code></td><td>Belongs to class</td><td>JVM calls main() without creating an object</td></tr>
+                                <tr><td><code>void</code></td><td>No return value</td><td>main() returns nothing</td></tr>
+                                <tr><td><code>main()</code></td><td>Entry point</td><td>Program execution starts here</td></tr>
+                                <tr><td><code>String[] args</code></td><td>Command-line arguments</td><td>Stores user input from terminal</td></tr>
+                                <tr><td><code>System.out</code></td><td>Output stream</td><td>Predefined object for console output</td></tr>
+                                <tr><td><code>println()</code></td><td>Print + new line</td><td>Outputs text to console</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ═══════════ SECTION 3: BASICS ═══════════ -->
+        <section class="section" id="sec-basics">
+            <div class="section-hero">
+                <span class="section-number">03</span>
+                <h1>Java Basics</h1>
+                <p class="section-subtitle">Variables, Data Types, Control Flow, Methods, Operators</p>
+            </div>
+
+            <!-- Variables -->
+            <article class="card" id="basics-variables">
+                <div class="card-header">
+                    <h2>Variables &amp; Constants</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">
+                        A <strong>Variable</strong> is a named storage location in memory that holds a value.
+                    </blockquote>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Variables01.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cm">// Variable Declaration</span>
+<span class="kw">int</span> number;
+
+<span class="cm">// Variable Initialization</span>
+number = <span class="num">10</span>;
+
+<span class="cm">// Declaration + Initialization</span>
+<span class="kw">int</span> age = <span class="num">23</span>;
+
+<span class="cm">// Reassignment</span>
+age = <span class="num">24</span>;
+
+<span class="cm">// lowerCamelCase naming</span>
+<span class="kw">int</span> myFavoriteNumber = <span class="num">7</span>;
+<span class="kw">int</span> totalStudentsInClass = <span class="num">30</span>;</code></pre>
+                    </div>
+
+                    <h3>Constants</h3>
+                    <p>Use the <code>final</code> keyword — value cannot be changed once assigned. Named in <strong>UPPER_SNAKE_CASE</strong>.</p>
+                    <div class="code-block">
+                        <div class="code-header"><span>Constants02.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">final int</span> MAX_VALUE = <span class="num">100</span>;
+<span class="kw">final double</span> PI = <span class="num">3.14</span>;
+
+<span class="cm">// MAX_VALUE = 200; ❌ Compilation Error!</span></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Naming Rules -->
+            <article class="card" id="basics-naming">
+                <div class="card-header">
+                    <h2>Naming Rules &amp; Conventions</h2>
+                    <span class="badge badge-concept">Rules</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div class="info-card highlight-red">
+                            <h4>❌ Rules (Must Follow)</h4>
+                            <ul>
+                                <li>Cannot start with a digit</li>
+                                <li>Cannot contain spaces</li>
+                                <li>Cannot use Java reserved keywords</li>
+                                <li>Java is case-sensitive</li>
+                            </ul>
+                        </div>
+                        <div class="info-card highlight-green">
+                            <h4>✅ Conventions (Best Practice)</h4>
+                            <ul>
+                                <li>Variables: <code>lowerCamelCase</code></li>
+                                <li>Constants: <code>UPPER_SNAKE_CASE</code></li>
+                                <li>Classes: <code>UpperCamelCase</code></li>
+                                <li>Methods: <code>lowerCamelCase()</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Data Types -->
+            <article class="card" id="basics-datatypes">
+                <div class="card-header">
+                    <h2>Data Types</h2>
+                    <span class="badge badge-important">Important</span>
+                </div>
+                <div class="card-body">
+                    <h3>Primitive Data Types (8 types)</h3>
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th>Type</th><th>Size</th><th>Range / Description</th><th>Example</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>byte</code></td><td>1 byte</td><td>-128 to 127</td><td><code>byte b = 100;</code></td></tr>
+                                <tr><td><code>short</code></td><td>2 bytes</td><td>-32,768 to 32,767</td><td><code>short s = 30000;</code></td></tr>
+                                <tr><td><code>int</code></td><td>4 bytes</td><td>-2³¹ to 2³¹ - 1</td><td><code>int n = 100000;</code></td></tr>
+                                <tr><td><code>long</code></td><td>8 bytes</td><td>-2⁶³ to 2⁶³ - 1</td><td><code>long l = 100000000L;</code></td></tr>
+                                <tr><td><code>float</code></td><td>4 bytes</td><td>~6-7 decimal digits</td><td><code>float f = 3.14f;</code></td></tr>
+                                <tr><td><code>double</code></td><td>8 bytes</td><td>~15-16 decimal digits</td><td><code>double d = 3.14159;</code></td></tr>
+                                <tr><td><code>char</code></td><td>2 bytes</td><td>Unicode (0 to 65,535)</td><td><code>char c = 'A';</code></td></tr>
+                                <tr><td><code>boolean</code></td><td>1 bit</td><td>true / false</td><td><code>boolean b = true;</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Non-Primitive (Reference) Types</h3>
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th>Feature</th><th>Primitive</th><th>Non-Primitive</th></tr></thead>
+                            <tbody>
+                                <tr><td>Stores</td><td>Actual values</td><td>References (addresses)</td></tr>
+                                <tr><td>Size</td><td>Fixed</td><td>Varies</td></tr>
+                                <tr><td>Null</td><td>Cannot be null</td><td>Can be null</td></tr>
+                                <tr><td>Methods</td><td>No</td><td>Yes</td></tr>
+                                <tr><td>Examples</td><td>int, char, boolean</td><td>String, Array, Class</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Decision Making -->
+            <article class="card" id="basics-decision">
+                <div class="card-header">
+                    <h2>Decision Making</h2>
+                    <span class="badge badge-code">Control Flow</span>
+                </div>
+                <div class="card-body">
+                    <div class="code-block">
+                        <div class="code-header"><span>if / else-if / else</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">int</span> marks = <span class="num">85</span>;
+
+<span class="kw">if</span> (marks >= <span class="num">90</span>) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: A+"</span>);
+} <span class="kw">else if</span> (marks >= <span class="num">80</span>) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: A"</span>);
+} <span class="kw">else if</span> (marks >= <span class="num">70</span>) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: B"</span>);
+} <span class="kw">else</span> {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: F"</span>);
+}</code></pre>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Modern Switch Expression (Java 14+)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">int</span> day = <span class="num">3</span>;
+<span class="cls">String</span> dayName = <span class="kw">switch</span> (day) {
+    <span class="kw">case</span> <span class="num">1</span> -> <span class="str">"Monday"</span>;
+    <span class="kw">case</span> <span class="num">2</span> -> <span class="str">"Tuesday"</span>;
+    <span class="kw">case</span> <span class="num">3</span> -> <span class="str">"Wednesday"</span>;
+    <span class="kw">default</span> -> <span class="str">"Weekend"</span>;
+};</code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Loops -->
+            <article class="card" id="basics-loops">
+                <div class="card-header">
+                    <h2>Loops</h2>
+                    <span class="badge badge-code">Control Flow</span>
+                </div>
+                <div class="card-body">
+                    <div class="code-block">
+                        <div class="code-header"><span>All Loop Types</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cm">// 1. for loop</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">5</span>; i++) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"i = "</span> + i);
+}
+
+<span class="cm">// 2. while loop</span>
+<span class="kw">int</span> count = <span class="num">1</span>;
+<span class="kw">while</span> (count <= <span class="num">5</span>) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"count = "</span> + count);
+    count++;
+}
+
+<span class="cm">// 3. do-while (executes at least once)</span>
+<span class="kw">int</span> num = <span class="num">1</span>;
+<span class="kw">do</span> {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"num = "</span> + num);
+    num++;
+} <span class="kw">while</span> (num <= <span class="num">5</span>);
+
+<span class="cm">// 4. enhanced for-each</span>
+<span class="kw">int</span>[] numbers = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>};
+<span class="kw">for</span> (<span class="kw">int</span> n : numbers) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(n);
+}</code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Jump Statements -->
+            <article class="card" id="basics-jump">
+                <div class="card-header">
+                    <h2>Jump Statements</h2>
+                    <span class="badge badge-code">Control Flow</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div class="info-card highlight-red">
+                            <h4><code>break</code></h4>
+                            <p>Exits the loop <strong>entirely</strong></p>
+                            <pre><code class="lang-java"><span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">10</span>; i++) {
+    <span class="kw">if</span> (i == <span class="num">5</span>) <span class="kw">break</span>;
+    <span class="cls">System</span>.out.<span class="fn">println</span>(i);
+}
+<span class="cm">// Output: 1, 2, 3, 4</span></code></pre>
+                        </div>
+                        <div class="info-card highlight-green">
+                            <h4><code>continue</code></h4>
+                            <p>Skips <strong>current iteration</strong></p>
+                            <pre><code class="lang-java"><span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">10</span>; i++) {
+    <span class="kw">if</span> (i == <span class="num">5</span>) <span class="kw">continue</span>;
+    <span class="cls">System</span>.out.<span class="fn">println</span>(i);
+}
+<span class="cm">// Output: 1,2,3,4,6,7,8,9,10</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Methods -->
+            <article class="card" id="basics-methods">
+                <div class="card-header">
+                    <h2>Methods</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">
+                        A <strong>Method</strong> is a reusable block of code that performs a specific task. Promotes <em>Reusability</em>, <em>Modularity</em>, and <em>Readability</em>.
+                    </blockquote>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Methods01.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cm">// No params, no return</span>
+<span class="kw">static void</span> <span class="fn">greet</span>() {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello, Welcome to Java!"</span>);
+}
+
+<span class="cm">// With params, no return</span>
+<span class="kw">static void</span> <span class="fn">greetUser</span>(<span class="cls">String</span> name) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello, "</span> + name + <span class="str">"!"</span>);
+}
+
+<span class="cm">// With params and return</span>
+<span class="kw">static int</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+    <span class="kw">return</span> a + b;
+}
+
+<span class="cm">// Calling methods</span>
+<span class="fn">greet</span>();
+<span class="fn">greetUser</span>(<span class="str">"Maaz"</span>);
+<span class="kw">int</span> sum = <span class="fn">add</span>(<span class="num">10</span>, <span class="num">20</span>); <span class="cm">// 30</span></code></pre>
+                    </div>
+
+                    <div class="callout callout-info">
+                        <span class="callout-icon">📝</span>
+                        <div><strong>Parameters</strong> = variables in method definition. <strong>Arguments</strong> = actual values passed when calling.</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Operators -->
+            <article class="card" id="basics-operators">
+                <div class="card-header">
+                    <h2>Operators</h2>
+                    <span class="badge badge-important">Comprehensive</span>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="operatorsAccordion">
+                        <!-- Arithmetic -->
+                        <div class="accordion-item">
+                            <button class="accordion-btn active" onclick="toggleAccordion(this)">
+                                <span>Arithmetic Operators</span>
+                                <span class="acc-icon">−</span>
+                            </button>
+                            <div class="accordion-content open">
+                                <div class="comparison-table">
+                                    <table>
+                                        <thead><tr><th>Operator</th><th>Operation</th><th>Example (<code>20, 7</code>)</th><th>Result</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>+</code></td><td>Addition</td><td><code>20 + 7</code></td><td><code>27</code></td></tr>
+                                            <tr><td><code>-</code></td><td>Subtraction</td><td><code>20 - 7</code></td><td><code>13</code></td></tr>
+                                            <tr><td><code>*</code></td><td>Multiplication</td><td><code>20 * 7</code></td><td><code>140</code></td></tr>
+                                            <tr><td><code>/</code></td><td>Division</td><td><code>20 / 7</code></td><td><code>2</code> (int)</td></tr>
+                                            <tr><td><code>%</code></td><td>Modulus</td><td><code>20 % 7</code></td><td><code>6</code></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Relational -->
+                        <div class="accordion-item">
+                            <button class="accordion-btn" onclick="toggleAccordion(this)">
+                                <span>Relational Operators</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="comparison-table">
+                                    <table>
+                                        <thead><tr><th>Operator</th><th>Meaning</th><th>Returns</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>==</code></td><td>Equal to</td><td>boolean</td></tr>
+                                            <tr><td><code>!=</code></td><td>Not equal to</td><td>boolean</td></tr>
+                                            <tr><td><code>&gt;</code></td><td>Greater than</td><td>boolean</td></tr>
+                                            <tr><td><code>&lt;</code></td><td>Less than</td><td>boolean</td></tr>
+                                            <tr><td><code>&gt;=</code></td><td>Greater or equal</td><td>boolean</td></tr>
+                                            <tr><td><code>&lt;=</code></td><td>Less or equal</td><td>boolean</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logical -->
+                        <div class="accordion-item">
+                            <button class="accordion-btn" onclick="toggleAccordion(this)">
+                                <span>Logical Operators</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="comparison-table">
+                                    <table>
+                                        <thead><tr><th>Operator</th><th>Name</th><th>Behavior</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>&amp;&amp;</code></td><td>Logical AND</td><td>true if <strong>both</strong> true</td></tr>
+                                            <tr><td><code>||</code></td><td>Logical OR</td><td>true if <strong>at least one</strong> true</td></tr>
+                                            <tr><td><code>!</code></td><td>Logical NOT</td><td>Reverses boolean</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="callout callout-tip">
+                                    <span class="callout-icon">⚡</span>
+                                    <div><strong>Short Circuit:</strong> <code>&amp;&amp;</code> stops if first is false. <code>||</code> stops if first is true.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assignment -->
+                        <div class="accordion-item">
+                            <button class="accordion-btn" onclick="toggleAccordion(this)">
+                                <span>Assignment Operators</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <code class="block-code">=  +=  -=  *=  /=  %=</code>
+                                <p class="mt-small">Shorthand: <code>a += 5</code> is equivalent to <code>a = a + 5</code></p>
+                            </div>
+                        </div>
+
+                        <!-- Unary -->
+                        <div class="accordion-item">
+                            <button class="accordion-btn" onclick="toggleAccordion(this)">
+                                <span>Unary Operators</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="comparison-table">
+                                    <table>
+                                        <thead><tr><th>Expression</th><th>Type</th><th>Rule</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>++x</code></td><td>Pre-increment</td><td>Increment first, then use</td></tr>
+                                            <tr><td><code>x++</code></td><td>Post-increment</td><td>Use first, then increment</td></tr>
+                                            <tr><td><code>--x</code></td><td>Pre-decrement</td><td>Decrement first, then use</td></tr>
+                                            <tr><td><code>x--</code></td><td>Post-decrement</td><td>Use first, then decrement</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bitwise -->
+                        <div class="accordion-item">
+                            <button class="accordion-btn" onclick="toggleAccordion(this)">
+                                <span>Bitwise Operators</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="comparison-table">
+                                    <table>
+                                        <thead><tr><th>Operator</th><th>Name</th><th>Example (5, 3)</th><th>Result</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>&amp;</code></td><td>AND</td><td><code>0101 &amp; 0011</code></td><td><code>0001</code> = 1</td></tr>
+                                            <tr><td><code>|</code></td><td>OR</td><td><code>0101 | 0011</code></td><td><code>0111</code> = 7</td></tr>
+                                            <tr><td><code>^</code></td><td>XOR</td><td><code>0101 ^ 0011</code></td><td><code>0110</code> = 6</td></tr>
+                                            <tr><td><code>~</code></td><td>NOT</td><td><code>~5</code></td><td><code>-6</code></td></tr>
+                                            <tr><td><code>&lt;&lt;</code></td><td>Left Shift</td><td><code>5 &lt;&lt; 1</code></td><td><code>10</code></td></tr>
+                                            <tr><td><code>&gt;&gt;</code></td><td>Right Shift</td><td><code>5 &gt;&gt; 1</code></td><td><code>2</code></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ternary -->
+                        <div class="accordion-item">
+                            <button class="accordion-btn" onclick="toggleAccordion(this)">
+                                <span>Ternary Operator</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <code class="block-code">variable = (condition) ? valueIfTrue : valueIfFalse;</code>
+                                <div class="code-block mt-small">
+                                    <div class="code-header"><span>Example</span></div>
+                                    <pre><code class="lang-java"><span class="cls">String</span> result = (age >= <span class="num">18</span>) ? <span class="str">"Adult"</span> : <span class="str">"Minor"</span>;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ═══════════ SECTION 4: OOPS ═══════════ -->
+        <section class="section" id="sec-oops">
+            <div class="section-hero">
+                <span class="section-number">04</span>
+                <h1>OOP Concepts</h1>
+                <p class="section-subtitle">Class, Object, Constructors, Records, Encapsulation, Inheritance, Polymorphism, Abstraction, Interfaces</p>
+            </div>
+
+            <!-- OOP Intro -->
+            <article class="card" id="oops-intro">
+                <div class="card-header">
+                    <h2>OOP Introduction</h2>
+                    <span class="badge badge-concept">Concept</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">
+                        <strong>Object-Oriented Programming</strong> organizes code into <em>Objects</em> — real-world entities with data (properties) and behavior (methods).
+                    </blockquote>
+
+                    <h3>Four Pillars of OOP</h3>
+                    <div class="grid-2">
+                        <div class="info-card highlight-blue">
+                            <h4>🔒 Encapsulation</h4>
+                            <p>Wrapping data and methods together. Controlled access through getters/setters.</p>
+                        </div>
+                        <div class="info-card highlight-green">
+                            <h4>🧬 Inheritance</h4>
+                            <p>Reusing code from parent classes. IS-A relationship.</p>
+                        </div>
+                        <div class="info-card highlight-purple">
+                            <h4>🎭 Polymorphism</h4>
+                            <p>One entity, many forms. Overloading &amp; Overriding.</p>
+                        </div>
+                        <div class="info-card highlight-orange">
+                            <h4>🎨 Abstraction</h4>
+                            <p>Hide complexity, show essentials. Abstract Classes &amp; Interfaces.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout callout-info">
+                        <span class="callout-icon">💡</span>
+                        <div>Before OOP, <strong>Procedural Programming</strong> ran code top-to-bottom — became messy and hard to maintain. OOP solved this with modularity and reusability.</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Class & Object -->
+            <article class="card" id="oops-class">
+                <div class="card-header">
+                    <h2>Class &amp; Object</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div class="info-card">
+                            <h4>Class</h4>
+                            <p>A <strong>blueprint/template</strong> that defines structure. Does not hold data itself.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>Object</h4>
+                            <p>A <strong>real-world entity</strong> created from a class. Holds actual values.</p>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>ClassAndObject01.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">class</span> <span class="cls">Car</span> {
+    <span class="cls">String</span> color;
+    <span class="cls">String</span> model;
+    <span class="kw">int</span> year;
+
+    <span class="kw">void</span> <span class="fn">displayInfo</span>() {
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Model: "</span> + model + <span class="str">", Color: "</span> + color);
+    }
+}
+
+<span class="cm">// Creating Objects</span>
+<span class="cls">Car</span> car1 = <span class="kw">new</span> <span class="cls">Car</span>();
+car1.color = <span class="str">"Red"</span>;
+car1.model = <span class="str">"Toyota"</span>;
+car1.year = <span class="num">2023</span>;
+car1.<span class="fn">displayInfo</span>();</code></pre>
+                    </div>
+
+                    <div class="callout callout-tip">
+                        <span class="callout-icon">💡</span>
+                        <div>Multiple references can point to the same object. When <strong>no references</strong> exist, the object becomes eligible for <strong>Garbage Collection</strong> (automatic in Java).</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Constructors -->
+            <article class="card" id="oops-constructor">
+                <div class="card-header">
+                    <h2>Constructors</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">
+                        A <strong>Constructor</strong> is a special method that initializes an object when created. Same name as class, no return type, called automatically with <code>new</code>.
+                    </blockquote>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Constructor01.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">class</span> <span class="cls">Employee</span> {
+    <span class="cls">String</span> name;
+    <span class="kw">int</span> id;
+    <span class="kw">double</span> salary;
+
+    <span class="cm">// Default Constructor</span>
+    <span class="fn">Employee</span>() {
+        name = <span class="str">"Unknown"</span>;
+        id = <span class="num">0</span>;
+        salary = <span class="num">0.0</span>;
+    }
+
+    <span class="cm">// Parameterized Constructor</span>
+    <span class="fn">Employee</span>(<span class="cls">String</span> name, <span class="kw">int</span> id, <span class="kw">double</span> salary) {
+        <span class="kw">this</span>.name = name;
+        <span class="kw">this</span>.id = id;
+        <span class="kw">this</span>.salary = salary;
+    }
+}
+
+<span class="cls">Employee</span> e1 = <span class="kw">new</span> <span class="cls">Employee</span>();                        <span class="cm">// Default</span>
+<span class="cls">Employee</span> e2 = <span class="kw">new</span> <span class="cls">Employee</span>(<span class="str">"Maaz"</span>, <span class="num">101</span>, <span class="num">75000.0</span>); <span class="cm">// Parameterized</span></code></pre>
+                    </div>
+
+                    <h3>Constructor Chaining</h3>
+                    <p>Calling one constructor from another using <code>this()</code> or <code>super()</code>. Must be the <strong>first statement</strong>.</p>
+                    <div class="code-block">
+                        <div class="code-header"><span>Chaining Example</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="fn">Product</span>() {
+    <span class="kw">this</span>(<span class="str">"Unknown"</span>, <span class="num">0.0</span>, <span class="str">"General"</span>); <span class="cm">// chains to 3-param</span>
+}
+<span class="fn">Product</span>(<span class="cls">String</span> name, <span class="kw">double</span> price) {
+    <span class="kw">this</span>(name, price, <span class="str">"General"</span>);         <span class="cm">// chains to 3-param</span>
+}
+<span class="fn">Product</span>(<span class="cls">String</span> name, <span class="kw">double</span> price, <span class="cls">String</span> category) {
+    <span class="kw">this</span>.name = name;
+    <span class="kw">this</span>.price = price;
+    <span class="kw">this</span>.category = category;
+}</code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Records -->
+            <article class="card" id="oops-records">
+                <div class="card-header">
+                    <h2>Records (Java 16+)</h2>
+                    <span class="badge badge-new">Modern</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">
+                        A <strong>Record</strong> is a special class for <em>immutable data</em>. Auto-generates constructor, getters, <code>toString()</code>, <code>equals()</code>, <code>hashCode()</code>.
+                    </blockquote>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Records01.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">record</span> <span class="cls">StudentRecord</span>(<span class="cls">String</span> name, <span class="kw">int</span> age, <span class="kw">double</span> gpa) {
+    <span class="cm">// Custom method</span>
+    <span class="cls">String</span> <span class="fn">gradeStatus</span>() {
+        <span class="kw">return</span> gpa >= <span class="num">3.5</span> ? <span class="str">"Distinction"</span> : <span class="str">"Regular"</span>;
+    }
+}
+
+<span class="cls">StudentRecord</span> s1 = <span class="kw">new</span> <span class="cls">StudentRecord</span>(<span class="str">"Maaz"</span>, <span class="num">23</span>, <span class="num">3.8</span>);
+s1.<span class="fn">name</span>();          <span class="cm">// "Maaz"   (auto getter — no 'get' prefix)</span>
+s1.<span class="fn">gradeStatus</span>();   <span class="cm">// "Distinction"</span>
+s1.<span class="fn">toString</span>();      <span class="cm">// auto-generated</span></code></pre>
+                    </div>
+
+                    <div class="callout callout-info">
+                        <span class="callout-icon">📝</span>
+                        <div>
+                            <strong>Records vs Classes:</strong> Record fields are <code>final</code> (immutable). Records <strong>cannot</strong> extend classes, but <strong>can</strong> implement interfaces. Use Records for DTOs and Value Objects.
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Encapsulation -->
+            <article class="card" id="oops-encapsulation">
+                <div class="card-header">
+                    <h2>🔒 Encapsulation</h2>
+                    <span class="badge badge-important">Pillar 1</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">
+                        <strong>Private Variables + Public Getters/Setters = Encapsulation</strong>
+                    </blockquote>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>BankAccount Example</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">class</span> <span class="cls">BankAccount</span> {
+    <span class="kw">private</span> <span class="cls">String</span> accountHolder;
+    <span class="kw">private double</span> balance;
+
+    <span class="cm">// Getter</span>
+    <span class="kw">public double</span> <span class="fn">getBalance</span>() { <span class="kw">return</span> balance; }
+
+    <span class="cm">// Setter with validation</span>
+    <span class="kw">public void</span> <span class="fn">deposit</span>(<span class="kw">double</span> amount) {
+        <span class="kw">if</span> (amount > <span class="num">0</span>) balance += amount;
+    }
+
+    <span class="kw">public void</span> <span class="fn">withdraw</span>(<span class="kw">double</span> amount) {
+        <span class="kw">if</span> (amount > <span class="num">0</span> && amount <= balance)
+            balance -= amount;
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="chip-grid">
+                        <span class="chip">✅ Data Protection</span>
+                        <span class="chip">✅ Controlled Access</span>
+                        <span class="chip">✅ Maintainability</span>
+                        <span class="chip">✅ Security</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Inheritance -->
+            <article class="card" id="oops-inheritance">
+                <div class="card-header">
+                    <h2>🧬 Inheritance</h2>
+                    <span class="badge badge-important">Pillar 2</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">
+                        One class (Child) <strong>acquires</strong> properties and behaviors of another (Parent). Uses <code>extends</code> keyword.
+                    </blockquote>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Inheritance01.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">class</span> <span class="cls">Vehicle</span> {
+    <span class="cls">String</span> brand;
+    <span class="kw">int</span> speed;
+
+    <span class="fn">Vehicle</span>(<span class="cls">String</span> brand, <span class="kw">int</span> speed) {
+        <span class="kw">this</span>.brand = brand;
+        <span class="kw">this</span>.speed = speed;
+    }
+    <span class="kw">void</span> <span class="fn">displayInfo</span>() {
+        <span class="cls">System</span>.out.<span class="fn">println</span>(brand + <span class="str">" — "</span> + speed + <span class="str">" km/h"</span>);
+    }
+}
+
+<span class="kw">class</span> <span class="cls">SportsCar</span> <span class="kw">extends</span> <span class="cls">Vehicle</span> {
+    <span class="kw">boolean</span> hasTurbo;
+
+    <span class="fn">SportsCar</span>(<span class="cls">String</span> brand, <span class="kw">int</span> speed, <span class="kw">boolean</span> hasTurbo) {
+        <span class="kw">super</span>(brand, speed); <span class="cm">// Call parent constructor</span>
+        <span class="kw">this</span>.hasTurbo = hasTurbo;
+    }
+}</code></pre>
+                    </div>
+
+                    <h3>Method Overriding</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span>MethodOverriding02.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">class</span> <span class="cls">Animal</span> {
+    <span class="kw">void</span> <span class="fn">makeSound</span>() { <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Generic sound"</span>); }
+}
+<span class="kw">class</span> <span class="cls">Dog</span> <span class="kw">extends</span> <span class="cls">Animal</span> {
+    <span class="annot">@Override</span>
+    <span class="kw">void</span> <span class="fn">makeSound</span>() { <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Bark! Bark!"</span>); }
+}
+
+<span class="cls">Animal</span> a = <span class="kw">new</span> <span class="cls">Dog</span>(); <span class="cm">// Upcasting</span>
+a.<span class="fn">makeSound</span>();       <span class="cm">// "Bark! Bark!" — Dog's overridden method</span></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Polymorphism -->
+            <article class="card" id="oops-polymorphism">
+                <div class="card-header">
+                    <h2>🎭 Polymorphism</h2>
+                    <span class="badge badge-important">Pillar 3</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">"Many Forms" — The same entity behaves differently in different contexts.</blockquote>
+
+                    <div class="grid-2">
+                        <div class="info-card highlight-blue">
+                            <h4>Compile-Time (Static)</h4>
+                            <p><strong>Method Overloading</strong> — Same name, different parameters. Resolved at compile time.</p>
+                            <pre><code class="lang-java"><span class="kw">int</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b)
+<span class="kw">double</span> <span class="fn">add</span>(<span class="kw">double</span> a, <span class="kw">double</span> b)
+<span class="kw">int</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> c)</code></pre>
+                        </div>
+                        <div class="info-card highlight-purple">
+                            <h4>Runtime (Dynamic)</h4>
+                            <p><strong>Method Overriding</strong> — Same name &amp; params in parent/child. Resolved at runtime.</p>
+                            <pre><code class="lang-java"><span class="cls">Shape</span> s = <span class="kw">new</span> <span class="cls">Circle</span>();
+s.<span class="fn">draw</span>(); <span class="cm">// Circle's draw()</span>
+
+<span class="cls">Shape</span> s2 = <span class="kw">new</span> <span class="cls">Rectangle</span>();
+s2.<span class="fn">draw</span>(); <span class="cm">// Rectangle's draw()</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Abstraction -->
+            <article class="card" id="oops-abstraction">
+                <div class="card-header">
+                    <h2>🎨 Abstraction</h2>
+                    <span class="badge badge-important">Pillar 4</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">Hiding implementation details, showing only essential features. Achieved via <strong>Abstract Classes</strong> and <strong>Interfaces</strong>.</blockquote>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Abstraction01.java — Abstract Class</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">abstract class</span> <span class="cls">Payment</span> {
+    <span class="kw">abstract void</span> <span class="fn">pay</span>(<span class="kw">double</span> amount); <span class="cm">// Must be implemented</span>
+
+    <span class="kw">void</span> <span class="fn">receipt</span>() {                    <span class="cm">// Concrete method</span>
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Receipt generated."</span>);
+    }
+}
+
+<span class="kw">class</span> <span class="cls">CreditCardPayment</span> <span class="kw">extends</span> <span class="cls">Payment</span> {
+    <span class="annot">@Override</span>
+    <span class="kw">void</span> <span class="fn">pay</span>(<span class="kw">double</span> amount) {
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Paid ₹"</span> + amount + <span class="str">" via Credit Card."</span>);
+    }
+}
+
+<span class="kw">class</span> <span class="cls">UPIPayment</span> <span class="kw">extends</span> <span class="cls">Payment</span> {
+    <span class="annot">@Override</span>
+    <span class="kw">void</span> <span class="fn">pay</span>(<span class="kw">double</span> amount) {
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Paid ₹"</span> + amount + <span class="str">" via UPI."</span>);
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Interfaces -->
+            <article class="card" id="oops-interface">
+                <div class="card-header">
+                    <h2>Interfaces</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <blockquote class="definition">A <strong>contract</strong> that a class must follow. Enables <strong>multiple inheritance</strong> in Java.</blockquote>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Interface02.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="kw">interface</span> <span class="cls">CarControls</span> {
+    <span class="kw">void</span> <span class="fn">accelerate</span>();
+    <span class="kw">void</span> <span class="fn">brake</span>();
+    <span class="kw">default void</span> <span class="fn">honk</span>() { <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Beep!"</span>); }
+}
+
+<span class="kw">interface</span> <span class="cls">GPSEnabled</span> {
+    <span class="kw">void</span> <span class="fn">navigate</span>(<span class="cls">String</span> destination);
+}
+
+<span class="cm">// Multiple Interfaces</span>
+<span class="kw">class</span> <span class="cls">ElectricCar</span> <span class="kw">implements</span> <span class="cls">CarControls</span>, <span class="cls">GPSEnabled</span> {
+    <span class="annot">@Override</span>
+    <span class="kw">public void</span> <span class="fn">accelerate</span>() { <span class="cm">/* ... */</span> }
+    <span class="annot">@Override</span>
+    <span class="kw">public void</span> <span class="fn">brake</span>() { <span class="cm">/* ... */</span> }
+    <span class="annot">@Override</span>
+    <span class="kw">public void</span> <span class="fn">navigate</span>(<span class="cls">String</span> dest) { <span class="cm">/* ... */</span> }
+}</code></pre>
+                    </div>
+
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th>Feature</th><th>Abstract Class</th><th>Interface</th></tr></thead>
+                            <tbody>
+                                <tr><td>Instantiate?</td><td>No</td><td>No</td></tr>
+                                <tr><td>Methods</td><td>Abstract + Concrete</td><td>Abstract + Default (Java 8+)</td></tr>
+                                <tr><td>Variables</td><td>Any type</td><td>public static final only</td></tr>
+                                <tr><td>Inheritance</td><td>Single (<code>extends</code>)</td><td>Multiple (<code>implements</code>)</td></tr>
+                                <tr><td>Constructor</td><td>Yes</td><td>No</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="callout callout-info">
+                        <span class="callout-icon">📝</span>
+                        <div><strong>Marker Interface:</strong> An interface with <em>no methods</em> (e.g., <code>Serializable</code>, <code>Cloneable</code>). Used to "mark" a class for special JVM behavior.</div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ═══════════ SECTION 5: INTERVIEW Q ═══════════ -->
+        <section class="section" id="sec-interview">
+            <div class="section-hero">
+                <span class="section-number">05</span>
+                <h1>Interview Questions</h1>
+                <p class="section-subtitle">315 Total Questions — Core Java (164) + OOP (151)</p>
+            </div>
+
+            <article class="card" id="iq-core">
+                <div class="card-header">
+                    <h2>Core Java — 164 Questions</h2>
+                    <span class="badge badge-important">Interview</span>
+                </div>
+                <div class="card-body">
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th>Topic</th><th>Questions</th></tr></thead>
+                            <tbody>
+                                <tr><td>Java Intro, JVM, JDK, JRE</td><td class="text-center">20</td></tr>
+                                <tr><td>Evolution of Java</td><td class="text-center">10</td></tr>
+                                <tr><td>Variables</td><td class="text-center">13</td></tr>
+                                <tr><td>Naming Rules</td><td class="text-center">12</td></tr>
+                                <tr><td>Data Types</td><td class="text-center">14</td></tr>
+                                <tr><td>Decision Making</td><td class="text-center">12</td></tr>
+                                <tr><td>Loops</td><td class="text-center">10</td></tr>
+                                <tr><td>Jump Statements</td><td class="text-center">9</td></tr>
+                                <tr><td>Methods</td><td class="text-center">14</td></tr>
+                                <tr><td>Operators</td><td class="text-center">50</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td class="text-center"><strong>164</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" id="iq-oops">
+                <div class="card-header">
+                    <h2>OOP — 151 Questions</h2>
+                    <span class="badge badge-important">Interview</span>
+                </div>
+                <div class="card-body">
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th>Topic</th><th>Questions</th></tr></thead>
+                            <tbody>
+                                <tr><td>OOP Introduction</td><td class="text-center">14</td></tr>
+                                <tr><td>Class & Object</td><td class="text-center">15</td></tr>
+                                <tr><td>Constructors</td><td class="text-center">14</td></tr>
+                                <tr><td>Records</td><td class="text-center">11</td></tr>
+                                <tr><td>Encapsulation</td><td class="text-center">13</td></tr>
+                                <tr><td>Inheritance</td><td class="text-center">18</td></tr>
+                                <tr><td>Polymorphism</td><td class="text-center">19</td></tr>
+                                <tr><td>Abstraction</td><td class="text-center">15</td></tr>
+                                <tr><td>Interface</td><td class="text-center">18</td></tr>
+                                <tr><td>Marker Interface</td><td class="text-center">14</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td class="text-center"><strong>151</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="callout callout-tip">
+                        <span class="callout-icon">🏆</span>
+                        <div><strong>Grand Total: 315 Interview Questions</strong> covering the full Core Java + OOP syllabus.</div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ═══════════ SECTION 6: COLLECTIONS ═══════════ -->
+        <section class="section" id="sec-collections">
+            <div class="section-hero">
+                <span class="section-number">06</span>
+                <h1>Collection Framework</h1>
+                <p class="section-subtitle">List, Set, Queue, Deque, Map — Dynamic Data Structures</p>
+            </div>
+
+            <!-- Hierarchy -->
+            <article class="card" id="col-hierarchy">
+                <div class="card-header">
+                    <h2>Collection Hierarchy</h2>
+                    <span class="badge badge-concept">Overview</span>
+                </div>
+                <div class="card-body">
+                    <div class="diagram-box">
+<pre class="diagram">
+Iterable (Interface)
+└── Collection (Interface)
+    ├── List (Interface) ─── Ordered, Duplicates Allowed
+    │   ├── ArrayList
+    │   ├── LinkedList
+    │   └── Vector → Stack
+    │
+    ├── Set (Interface) ──── No Duplicates
+    │   ├── HashSet
+    │   ├── LinkedHashSet
+    │   └── TreeSet (SortedSet)
+    │
+    └── Queue (Interface) ── FIFO
+        ├── PriorityQueue
+        ├── LinkedList
+        └── Deque → ArrayDeque
+
+Map (Interface) ─────────── Key-Value Pairs (Separate)
+├── HashMap
+├── LinkedHashMap
+├── TreeMap (SortedMap)
+└── Hashtable
+</pre>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="info-card highlight-blue"><h4>📋 List</h4><p>Ordered, allows duplicates</p></div>
+                        <div class="info-card highlight-green"><h4>🎯 Set</h4><p>Unordered (mostly), no duplicates</p></div>
+                        <div class="info-card highlight-purple"><h4>📤 Queue</h4><p>FIFO — First In First Out</p></div>
+                        <div class="info-card highlight-orange"><h4>🗺️ Map</h4><p>Key-Value pairs, no duplicate keys</p></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Collection & Iterator -->
+            <article class="card" id="col-iterator">
+                <div class="card-header">
+                    <h2>Collection Interface &amp; Iterator</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div class="info-card">
+                            <h4>Common Methods</h4>
+                            <code class="block-code">add() remove() size() isEmpty() contains() clear()</code>
+                        </div>
+                        <div class="info-card">
+                            <h4>Iterator Methods</h4>
+                            <code class="block-code">hasNext() next() remove()</code>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>CollectionIterator01.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cls">Collection</span>&lt;<span class="cls">String</span>&gt; fruits = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();
+fruits.<span class="fn">add</span>(<span class="str">"Apple"</span>);
+fruits.<span class="fn">add</span>(<span class="str">"Banana"</span>);
+fruits.<span class="fn">add</span>(<span class="str">"Mango"</span>);
+
+<span class="cm">// Iterator</span>
+<span class="cls">Iterator</span>&lt;<span class="cls">String</span>&gt; it = fruits.<span class="fn">iterator</span>();
+<span class="kw">while</span> (it.<span class="fn">hasNext</span>()) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(it.<span class="fn">next</span>());
+}
+
+<span class="cm">// For-each</span>
+<span class="kw">for</span> (<span class="cls">String</span> fruit : fruits) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(fruit);
+}</code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- List -->
+            <article class="card" id="col-list">
+                <div class="card-header">
+                    <h2>List Interface</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th>Implementation</th><th>Backed By</th><th>Random Access</th><th>Insert/Delete</th><th>Thread-Safe</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>ArrayList</code></td><td>Resizable Array</td><td>O(1) ⚡</td><td>O(n) 🐢</td><td>No</td></tr>
+                                <tr><td><code>LinkedList</code></td><td>Doubly Linked List</td><td>O(n) 🐢</td><td>O(1) ⚡</td><td>No</td></tr>
+                                <tr><td><code>Stack</code></td><td>Vector (LIFO)</td><td>O(1)</td><td>O(1)</td><td>Yes</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>ArrayList</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cls">ArrayList</span>&lt;<span class="cls">String</span>&gt; cities = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();
+cities.<span class="fn">add</span>(<span class="str">"Mumbai"</span>);
+cities.<span class="fn">add</span>(<span class="str">"Delhi"</span>);
+cities.<span class="fn">get</span>(<span class="num">1</span>);            <span class="cm">// "Delhi"</span>
+cities.<span class="fn">set</span>(<span class="num">1</span>, <span class="str">"Hyderabad"</span>); <span class="cm">// Update</span>
+cities.<span class="fn">remove</span>(<span class="num">0</span>);          <span class="cm">// Remove by index</span>
+<span class="cls">Collections</span>.<span class="fn">sort</span>(cities);  <span class="cm">// Sort</span></code></pre>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>LinkedList</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cls">LinkedList</span>&lt;<span class="cls">String</span>&gt; langs = <span class="kw">new</span> <span class="cls">LinkedList</span>&lt;&gt;();
+langs.<span class="fn">add</span>(<span class="str">"Java"</span>);
+langs.<span class="fn">addFirst</span>(<span class="str">"C++"</span>);
+langs.<span class="fn">addLast</span>(<span class="str">"Kotlin"</span>);
+langs.<span class="fn">getFirst</span>();  <span class="cm">// "C++"</span>
+langs.<span class="fn">getLast</span>();   <span class="cm">// "Kotlin"</span></code></pre>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Stack (LIFO)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cls">Stack</span>&lt;<span class="cls">String</span>&gt; stack = <span class="kw">new</span> <span class="cls">Stack</span>&lt;&gt;();
+stack.<span class="fn">push</span>(<span class="str">"Page 1"</span>);
+stack.<span class="fn">push</span>(<span class="str">"Page 2"</span>);
+stack.<span class="fn">peek</span>();   <span class="cm">// "Page 2" (top, no remove)</span>
+stack.<span class="fn">pop</span>();    <span class="cm">// "Page 2" (remove top)</span></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Set -->
+            <article class="card" id="col-set">
+                <div class="card-header">
+                    <h2>Set Interface</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th>Implementation</th><th>Order</th><th>Null</th><th>Performance</th><th>Backed By</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>HashSet</code></td><td>No order</td><td>1 null</td><td>O(1)</td><td>HashMap</td></tr>
+                                <tr><td><code>LinkedHashSet</code></td><td>Insertion order</td><td>1 null</td><td>O(1)*</td><td>LinkedList + HashSet</td></tr>
+                                <tr><td><code>TreeSet</code></td><td>Sorted (natural)</td><td>No null</td><td>O(log n)</td><td>Red-Black Tree</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Set Examples</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cm">// HashSet — no order, no duplicates</span>
+<span class="cls">HashSet</span>&lt;<span class="cls">String</span>&gt; countries = <span class="kw">new</span> <span class="cls">HashSet</span>&lt;&gt;();
+countries.<span class="fn">add</span>(<span class="str">"India"</span>);
+countries.<span class="fn">add</span>(<span class="str">"India"</span>); <span class="cm">// Ignored — duplicate!</span>
+
+<span class="cm">// LinkedHashSet — maintains insertion order</span>
+<span class="cls">LinkedHashSet</span>&lt;<span class="cls">String</span>&gt; colors = <span class="kw">new</span> <span class="cls">LinkedHashSet</span>&lt;&gt;();
+
+<span class="cm">// TreeSet — sorted order</span>
+<span class="cls">TreeSet</span>&lt;<span class="cls">Integer</span>&gt; nums = <span class="kw">new</span> <span class="cls">TreeSet</span>&lt;&gt;();
+nums.<span class="fn">add</span>(<span class="num">50</span>); nums.<span class="fn">add</span>(<span class="num">10</span>); nums.<span class="fn">add</span>(<span class="num">30</span>);
+<span class="cm">// [10, 30, 50] — automatically sorted</span>
+nums.<span class="fn">first</span>(); <span class="cm">// 10</span>
+nums.<span class="fn">last</span>();  <span class="cm">// 50</span></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Queue -->
+            <article class="card" id="col-queue">
+                <div class="card-header">
+                    <h2>Queue &amp; Deque</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div class="info-card highlight-purple">
+                            <h4>PriorityQueue</h4>
+                            <p>Min-Heap by default. Elements processed by <strong>priority</strong> (smallest first).</p>
+                        </div>
+                        <div class="info-card highlight-blue">
+                            <h4>ArrayDeque</h4>
+                            <p>Resizable array. Can be used as <strong>Stack (LIFO)</strong> or <strong>Queue (FIFO)</strong>. Faster than Stack/LinkedList.</p>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Queue & Deque Examples</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cm">// PriorityQueue — min-heap</span>
+<span class="cls">PriorityQueue</span>&lt;<span class="cls">Integer</span>&gt; pq = <span class="kw">new</span> <span class="cls">PriorityQueue</span>&lt;&gt;();
+pq.<span class="fn">add</span>(<span class="num">40</span>); pq.<span class="fn">add</span>(<span class="num">10</span>); pq.<span class="fn">add</span>(<span class="num">30</span>);
+pq.<span class="fn">peek</span>();  <span class="cm">// 10 (highest priority = smallest)</span>
+pq.<span class="fn">poll</span>();  <span class="cm">// 10 (removes it)</span>
+
+<span class="cm">// ArrayDeque as Queue (FIFO)</span>
+<span class="cls">ArrayDeque</span>&lt;<span class="cls">String</span>&gt; queue = <span class="kw">new</span> <span class="cls">ArrayDeque</span>&lt;&gt;();
+queue.<span class="fn">offer</span>(<span class="str">"Task 1"</span>);
+queue.<span class="fn">poll</span>();  <span class="cm">// "Task 1"</span>
+
+<span class="cm">// ArrayDeque as Stack (LIFO)</span>
+<span class="cls">ArrayDeque</span>&lt;<span class="cls">String</span>&gt; stack = <span class="kw">new</span> <span class="cls">ArrayDeque</span>&lt;&gt;();
+stack.<span class="fn">push</span>(<span class="str">"Page 1"</span>);
+stack.<span class="fn">pop</span>();   <span class="cm">// "Page 1"</span></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Map -->
+            <article class="card" id="col-map">
+                <div class="card-header">
+                    <h2>Map Interface</h2>
+                    <span class="badge badge-code">Code</span>
+                </div>
+                <div class="card-body">
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th>Implementation</th><th>Order</th><th>Null Key</th><th>Performance</th><th>Backed By</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>HashMap</code></td><td>No order</td><td>1 null key</td><td>O(1)</td><td>Hash Table</td></tr>
+                                <tr><td><code>LinkedHashMap</code></td><td>Insertion order</td><td>1 null key</td><td>O(1)*</td><td>Hash Table + Linked List</td></tr>
+                                <tr><td><code>TreeMap</code></td><td>Sorted by key</td><td>No null key</td><td>O(log n)</td><td>Red-Black Tree</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span>Map Examples</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                        <pre><code class="lang-java"><span class="cm">// HashMap</span>
+<span class="cls">HashMap</span>&lt;<span class="cls">String</span>, <span class="cls">Integer</span>&gt; marks = <span class="kw">new</span> <span class="cls">HashMap</span>&lt;&gt;();
+marks.<span class="fn">put</span>(<span class="str">"Maaz"</span>, <span class="num">92</span>);
+marks.<span class="fn">put</span>(<span class="str">"Ali"</span>, <span class="num">85</span>);
+marks.<span class="fn">get</span>(<span class="str">"Maaz"</span>);          <span class="cm">// 92</span>
+marks.<span class="fn">containsKey</span>(<span class="str">"Ali"</span>);  <span class="cm">// true</span>
+
+<span class="cm">// Iterate with entrySet</span>
+<span class="kw">for</span> (<span class="cls">Map</span>.<span class="cls">Entry</span>&lt;<span class="cls">String</span>, <span class="cls">Integer</span>&gt; e : marks.<span class="fn">entrySet</span>()) {
+    <span class="cls">System</span>.out.<span class="fn">println</span>(e.<span class="fn">getKey</span>() + <span class="str">" → "</span> + e.<span class="fn">getValue</span>());
+}
+
+<span class="cm">// TreeMap — sorted by key</span>
+<span class="cls">TreeMap</span>&lt;<span class="cls">String</span>, <span class="cls">Double</span>&gt; products = <span class="kw">new</span> <span class="cls">TreeMap</span>&lt;&gt;();
+products.<span class="fn">put</span>(<span class="str">"Laptop"</span>, <span class="num">85000.0</span>);
+products.<span class="fn">firstKey</span>(); <span class="cm">// First alphabetically</span>
+products.<span class="fn">lastKey</span>();  <span class="cm">// Last alphabetically</span></code></pre>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Java Full Stack Notes — Core Java Edition</p>
+            <p class="footer-sub">6 Sections · 30+ Topics · 315 Interview Questions · Complete Code Examples</p>
+        </footer>
+    </main>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
