@@ -1,292 +1,182 @@
-# HashSet Method Hierarchy
-
-## Overview
-
-`HashSet` is the most commonly used implementation of the `Set` interface in the Java Collection Framework.
-
-It internally stores elements using a **Hash Table**, which provides:
-
-* Fast Search Operations
-* Fast Insertion
-* Fast Deletion
-* Unique Elements
-* One Null Element
-* No Insertion Order
-* No Index-Based Access
-
-Since `HashSet` implements the `Set` interface, it automatically inherits methods from:
-
-* `Iterable`
-* `Collection`
-* `Set`
-
-Additionally, `HashSet` provides its own constructors and one class-specific public method.
-
----
-
-# Class Declaration
-
-```java
-public class HashSet<E>
-        extends AbstractSet<E>
-        implements Set<E>,
-                   Cloneable,
-                   Serializable
-```
-
----
-
-# Inheritance Hierarchy
-
-```text
-Iterable
-    ↑
-Collection
-    ↑
-Set
-    ↑
-AbstractCollection
-    ↑
-AbstractSet
-    ↑
-HashSet
-```
-
----
-
-# Interface Relationship
-
-```text
-Iterable
-     ↑
-Collection
-     ↑
-Set
-     ↑
-HashSet
-```
-
----
-
-# Complete HashSet Method Hierarchy
-
-> **Legend**
->
-> ✅ = Already Studied
->
-> 🆕 = Exists in Java but not covered yet
->
-> 🔒 = Protected/Internal Method
-
-```text
-HashSet<E>
-│
-├──────────────────────────────────────────────
-│ Constructors
-├──────────────────────────────────────────────
-│
-├── ✅ HashSet()
-├── ✅ HashSet(Collection<? extends E> c)
-├── ✅ HashSet(int initialCapacity)
-└── ✅ HashSet(int initialCapacity,
-               float loadFactor)
-
-│
-├──────────────────────────────────────────────
-│ Methods Inherited from Iterable
-├──────────────────────────────────────────────
-│
-├── ✅ iterator()
-├── ✅ spliterator()
-└── ✅ forEach()
-
-│
-├──────────────────────────────────────────────
-│ Methods Inherited from Collection
-├──────────────────────────────────────────────
-│
-├── ✅ add(E e)
-├── ✅ addAll(Collection<? extends E> c)
-│
-├── ✅ remove(Object o)
-├── ✅ removeAll(Collection<?> c)
-├── ✅ retainAll(Collection<?> c)
-├── 🆕 removeIf(Predicate<? super E> filter)
-│
-├── ✅ contains(Object o)
-├── ✅ containsAll(Collection<?> c)
-│
-├── ✅ size()
-├── ✅ isEmpty()
-├── ✅ clear()
-│
-├── ✅ toArray()
-├── ✅ toArray(T[] a)
-├── 🆕 toArray(IntFunction<T[]> generator)
-│
-├── ✅ stream()
-├── ✅ parallelStream()
-│
-├── ✅ equals(Object o)
-└── ✅ hashCode()
-
-│
-├──────────────────────────────────────────────
-│ Methods Inherited from Set
-├──────────────────────────────────────────────
-│
-└── No New Methods
-    (Set only guarantees Unique Elements)
-
-│
-├──────────────────────────────────────────────
-│ HashSet Specific Public Methods
-├──────────────────────────────────────────────
-│
-└── ✅ clone()
-
-│
-├──────────────────────────────────────────────
-│ Optimized Overrides
-├──────────────────────────────────────────────
-│
-├── ✅ spliterator()
-├── 🆕 removeIf()
-├── ✅ forEach()
-└── ✅ clone()
-
-│
-└──────────────────────────────────────────────
-  Methods Inherited from Object
-───────────────────────────────────────────────
-
-├── 🆕 toString()
-├── 🆕 getClass()
-├── 🆕 wait()
-├── 🆕 notify()
-├── 🆕 notifyAll()
-└── 🆕 finalize() (Deprecated)
-```
-
----
-
 # Understanding the Hierarchy
 
-The methods available in a `HashSet` object come from different levels of the Java Collection Framework.
+The methods available in a `ConcurrentHashMap` object come from different levels of the Java Collection Framework.
 
 ## 1. Constructors
 
-These belong directly to the `HashSet` class.
+These belong directly to the `ConcurrentHashMap` class.
 
-They are used to create `HashSet` objects and are **not inherited**.
+They are used to create `ConcurrentHashMap` objects and are **not inherited**.
 
 ```java
-HashSet()
+ConcurrentHashMap()
 
-HashSet(Collection<? extends E> c)
+ConcurrentHashMap(int initialCapacity)
 
-HashSet(int initialCapacity)
+ConcurrentHashMap(int initialCapacity,
+                  float loadFactor)
 
-HashSet(int initialCapacity,
-        float loadFactor)
+ConcurrentHashMap(int initialCapacity,
+                  float loadFactor,
+                  int concurrencyLevel)
+
+ConcurrentHashMap(Map<? extends K, ? extends V> m)
 ```
 
 ---
 
-## 2. Methods Inherited from Iterable
+## 2. Methods Inherited from Map
 
 Since
 
 ```java
-Collection extends Iterable
+ConcurrentMap extends Map
 ```
 
-every `HashSet` object can use the methods defined in the `Iterable` interface.
+every `ConcurrentHashMap` object automatically inherits all methods defined in the `Map` interface.
 
-These methods are mainly used for traversing elements.
+These methods are used for basic map operations such as:
+
+* Adding Key-Value Pairs
+* Updating Values
+* Searching Keys
+* Searching Values
+* Removing Entries
+* Traversing Entries
+* Collection Views
 
 Examples:
 
-* iterator()
-* spliterator()
-* forEach()
-
----
-
-## 3. Methods Inherited from Collection
-
-Since
-
-```java
-Set extends Collection
-```
-
-every `HashSet` also inherits all `Collection` methods.
-
-These methods perform common collection operations such as:
-
-* Adding Elements
-* Removing Elements
-* Searching
-* Converting to Arrays
-* Stream Processing
-
----
-
-## 4. Methods Inherited from Set
-
-Unlike the `List` interface,
-
-the `Set` interface does **not introduce any new methods**.
-
-Instead,
-
-it only guarantees that duplicate elements are not allowed.
-
-All operations like
-
-* add()
+* put()
+* get()
 * remove()
-* contains()
-
-are inherited from the `Collection` interface.
-
----
-
-## 5. HashSet Specific Methods
-
-The following public method belongs only to the `HashSet` class.
-
-```java
-clone()
-```
-
-It creates a **shallow copy** of the HashSet.
-
-The constructors also belong directly to the `HashSet` class.
+* containsKey()
+* containsValue()
+* keySet()
+* values()
+* entrySet()
 
 ---
 
-## 6. Optimized Overrides
+## 3. Methods Inherited from ConcurrentMap
 
-Some inherited methods are reimplemented inside `HashSet` for better performance.
+The `ConcurrentMap` interface extends the `Map` interface.
+
+It introduces several **atomic operations** that are specifically designed for multi-threaded environments.
+
+Unlike ordinary `Map` methods,
+
+these methods perform the operation atomically without requiring external synchronization.
 
 Examples:
 
-* spliterator()
-* forEach()
-* clone()
-* removeIf()
+* putIfAbsent()
+* remove(key, value)
+* replace()
+* replaceAll()
+* compute()
+* computeIfAbsent()
+* computeIfPresent()
+* merge()
 
-These methods behave exactly as defined in the parent interfaces but are optimized internally for the hash table implementation.
+These methods help avoid common concurrency problems such as race conditions.
 
 ---
 
-## 7. Methods Inherited from Object
+## 4. ConcurrentHashMap Specific Methods
+
+The following public methods belong specifically to the `ConcurrentHashMap` class.
+
+```java
+mappingCount()
+
+newKeySet()
+
+newKeySet(int expectedSize)
+
+keySet(V mappedValue)
+
+search()
+
+searchKeys()
+
+searchValues()
+
+searchEntries()
+
+reduce()
+
+reduceKeys()
+
+reduceValues()
+
+reduceEntries()
+
+reduceToDouble()
+
+reduceToInt()
+
+reduceToLong()
+
+reduceKeysToDouble()
+
+reduceKeysToInt()
+
+reduceKeysToLong()
+
+reduceValuesToDouble()
+
+reduceValuesToInt()
+
+reduceValuesToLong()
+
+reduceEntriesToDouble()
+
+reduceEntriesToInt()
+
+reduceEntriesToLong()
+```
+
+These methods provide advanced concurrent processing and parallel bulk operations.
+
+Most of these methods were introduced in **Java 8** and internally use the **Fork/Join Framework** for improved parallel performance.
+
+---
+
+## 5. Optimized Overrides
+
+Some inherited methods are reimplemented inside `ConcurrentHashMap` for better performance in multi-threaded environments.
+
+Examples:
+
+* get()
+* put()
+* remove()
+* forEach()
+* replaceAll()
+* compute()
+* computeIfAbsent()
+* computeIfPresent()
+* merge()
+
+These methods behave exactly as defined in the parent interfaces,
+
+but are internally optimized using:
+
+* CAS (Compare-And-Swap)
+* Bucket-Level Synchronization
+* Lock-Free Reads
+* Red-Black Tree Bins (Java 8+)
+
+This significantly improves scalability compared to `Hashtable`.
+
+---
+
+## 6. Methods Inherited from Object
 
 Every Java class ultimately extends the `Object` class.
 
-Therefore, a `HashSet` object can also use methods like:
+Therefore, a `ConcurrentHashMap` object can also use methods like:
 
 * toString()
 * getClass()
@@ -294,34 +184,34 @@ Therefore, a `HashSet` object can also use methods like:
 * notify()
 * notifyAll()
 
-These methods belong to `Object` and are **not specific to the Collection Framework**.
+These methods belong to the `Object` class and are **not specific to the Collection Framework**.
 
-
-# Part 2 : HashSet Specific Methods
+# Part 2 : ConcurrentHashMap Specific Methods
 
 ---
 
-## 1. HashSet()
+## 1. ConcurrentHashMap()
 
-Creates an empty `HashSet`.
+Creates an empty `ConcurrentHashMap`.
 
 ### Syntax
 
 ```java
-HashSet<E> set = new HashSet<>();
+ConcurrentHashMap<K, V> map = new ConcurrentHashMap<>();
 ```
 
 ### Example
 
 ```java
-HashSet<String> cities = new HashSet<>();
+ConcurrentHashMap<Integer, String> students =
+        new ConcurrentHashMap<>();
 ```
 
 ### Purpose
 
-* Creates an empty HashSet.
+* Creates an empty thread-safe map.
 * Most commonly used constructor.
-* Stores only unique elements.
+* Allows multiple threads to access the map concurrently.
 * Internal Hash Table grows automatically when required.
 
 ### Note
@@ -332,9 +222,9 @@ Initially,
 Size = 0
 ```
 
-Modern JDK lazily creates the internal table.
+Modern JDK lazily initializes the internal table.
 
-The default capacity becomes **16** when the first element is inserted.
+The default initial capacity is **16**.
 
 Default Load Factor
 
@@ -344,27 +234,29 @@ Default Load Factor
 
 ---
 
-## 2. HashSet(int initialCapacity)
+## 2. ConcurrentHashMap(int initialCapacity)
 
-Creates an empty `HashSet` with the specified initial capacity.
+Creates an empty `ConcurrentHashMap` with the specified initial capacity.
 
 ### Syntax
 
 ```java
-HashSet<E> set = new HashSet<>(initialCapacity);
+ConcurrentHashMap<K, V> map =
+        new ConcurrentHashMap<>(initialCapacity);
 ```
 
 ### Example
 
 ```java
-HashSet<Integer> numbers = new HashSet<>(100);
+ConcurrentHashMap<Integer, String> students =
+        new ConcurrentHashMap<>(100);
 ```
 
 ### Purpose
 
-Useful when the approximate number of elements is already known.
+Useful when the approximate number of entries is already known.
 
-Reduces repeated rehashing and improves performance.
+Reduces repeated resizing and improves performance.
 
 ### Example
 
@@ -374,7 +266,7 @@ Capacity = 128
 Current Size = 0
 ```
 
-(HashSet internally adjusts the capacity to the nearest power of 2.)
+(The capacity is internally adjusted to the nearest suitable power of two.)
 
 ### Note
 
@@ -383,34 +275,34 @@ Capacity and Size are different.
 ```text
 Capacity → Number of Buckets
 
-Size → Number of Stored Elements
+Size → Number of Stored Entries
 ```
 
 ---
 
-## 3. HashSet(int initialCapacity, float loadFactor)
+## 3. ConcurrentHashMap(int initialCapacity, float loadFactor)
 
-Creates an empty `HashSet` with the specified capacity and load factor.
+Creates an empty `ConcurrentHashMap` with the specified initial capacity and load factor.
 
 ### Syntax
 
 ```java
-HashSet<E> set =
-        new HashSet<>(capacity, loadFactor);
+ConcurrentHashMap<K, V> map =
+        new ConcurrentHashMap<>(capacity, loadFactor);
 ```
 
 ### Example
 
 ```java
-HashSet<Integer> numbers =
-        new HashSet<>(100, 0.75f);
+ConcurrentHashMap<Integer, String> students =
+        new ConcurrentHashMap<>(100, 0.75f);
 ```
 
 ### Purpose
 
-Allows developers to control when rehashing should occur.
+Allows developers to control the resize threshold.
 
-Useful in performance-critical applications.
+Useful in memory-sensitive and high-performance applications.
 
 ### Example
 
@@ -422,9 +314,9 @@ Load Factor = 0.75
 Threshold = 12
 ```
 
-When the 13th element is inserted,
+When the threshold is exceeded,
 
-HashSet performs **rehashing**.
+the map automatically resizes.
 
 ### Note
 
@@ -434,142 +326,587 @@ Default Load Factor
 0.75
 ```
 
-is recommended because it provides a good balance between
+provides a good balance between
 
-* Memory Usage
 * Performance
+* Memory Usage
 
 ---
 
-## 4. HashSet(Collection<? extends E> c)
+## 4. ConcurrentHashMap(int initialCapacity, float loadFactor, int concurrencyLevel)
 
-Creates a `HashSet` containing all elements from another collection.
+Creates an empty `ConcurrentHashMap` with the specified capacity, load factor, and concurrency level.
 
 ### Syntax
 
 ```java
-HashSet<E> set =
-        new HashSet<>(collection);
+ConcurrentHashMap<K, V> map =
+        new ConcurrentHashMap<>(
+                capacity,
+                loadFactor,
+                concurrencyLevel);
 ```
 
 ### Example
 
 ```java
-List<Integer> list =
-        List.of(10,20,30,20);
+ConcurrentHashMap<Integer, String> students =
+        new ConcurrentHashMap<>(64, 0.75f, 16);
+```
 
-HashSet<Integer> set =
-        new HashSet<>(list);
+### Purpose
+
+Allows developers to specify the estimated number of concurrently updating threads.
+
+This constructor was mainly useful in earlier Java versions where the map was internally divided into segments.
+
+### Example
+
+```text
+Initial Capacity = 64
+
+Load Factor = 0.75
+
+Concurrency Level = 16
+```
+
+### Note
+
+Since **Java 8**, the internal implementation no longer uses segmented locking.
+
+Therefore,
+
+the `concurrencyLevel` parameter is retained only for backward compatibility and is treated as a sizing hint.
+
+---
+
+## 5. ConcurrentHashMap(Map<? extends K, ? extends V> m)
+
+Creates a `ConcurrentHashMap` containing all mappings from another map.
+
+### Syntax
+
+```java
+ConcurrentHashMap<K, V> map =
+        new ConcurrentHashMap<>(existingMap);
+```
+
+### Example
+
+```java
+HashMap<Integer, String> hm =
+        new HashMap<>();
+
+hm.put(1, "Java");
+hm.put(2, "Python");
+
+ConcurrentHashMap<Integer, String> map =
+        new ConcurrentHashMap<>(hm);
 ```
 
 Output
 
 ```text
-10
-20
-30
+1 = Java
+
+2 = Python
 ```
 
 ### Purpose
 
-* Copies all elements from another collection.
-* Automatically removes duplicate elements.
-* Frequently used to convert a List into a Set.
+* Copies all mappings from another map.
+* Creates a thread-safe copy.
+* Frequently used when converting an existing `Map` into a `ConcurrentHashMap`.
 
 ### Note
 
-Only the elements are copied.
+Only the mappings are copied.
 
-The original collection remains unchanged.
-
----
-
-# HashSet Specific Methods
-
-Unlike Collection and Set methods,
-
-the following method belongs only to the `HashSet` class.
+The original map remains unchanged.
 
 ---
 
-## 1. clone()
+# ConcurrentHashMap Specific Methods
 
-Creates a **shallow copy** of the current HashSet.
+Unlike `Map` and `ConcurrentMap` methods,
+
+the following methods belong only to the `ConcurrentHashMap` class.
+
+---
+
+## 1. mappingCount()
+
+Returns the estimated number of key-value mappings.
 
 ### Syntax
 
 ```java
-Object clone()
+long mappingCount()
 ```
 
 ### Example
 
 ```java
-HashSet<String> languages =
-        new HashSet<>();
+ConcurrentHashMap<Integer, String> map =
+        new ConcurrentHashMap<>();
 
-languages.add("Java");
-languages.add("Python");
+map.put(1, "Java");
+map.put(2, "Python");
 
-HashSet<String> copy =
-        (HashSet<String>) languages.clone();
+System.out.println(map.mappingCount());
+```
+
+Output
+
+```text
+2
 ```
 
 ### Purpose
 
-Creates another HashSet containing the same elements.
+Returns the mapping count as a `long`.
+
+Useful for very large maps where the number of entries may exceed the maximum value of an `int`.
 
 ### Note
 
-`clone()` returns an **Object**.
+Unlike `size()`,
 
-Therefore,
+`mappingCount()` returns a `long` value and may be more suitable for extremely large concurrent maps.
 
-type casting is required.
+---
+
+
+## 2. newKeySet()
+
+Creates a thread-safe `Set` backed by a `ConcurrentHashMap`.
+
+### Syntax
 
 ```java
-(HashSet<String>) set.clone();
+static <K> ConcurrentHashMap.KeySetView<K, Boolean> newKeySet()
 ```
 
----
+### Example
 
-### Shallow Copy
+```java
+ConcurrentHashMap.KeySetView<String, Boolean> languages =
+        ConcurrentHashMap.newKeySet();
 
-`clone()` performs a **shallow copy**.
+languages.add("Java");
+languages.add("Python");
 
-The HashSet object is copied,
+System.out.println(languages);
+```
 
-but the stored objects are **not cloned**.
-
-Example
+Output
 
 ```text
-Original HashSet
-
-↓
-
-Java
-
-Python
-
-↓
-
-Clone HashSet
-
-↓
-
-Java
-
-Python
+[Java, Python]
 ```
 
-Both sets reference the same objects.
+### Purpose
+
+* Creates a concurrent `Set`.
+* Stores only unique elements.
+* Internally uses a `ConcurrentHashMap`.
+* Useful when only keys are required.
+
+### Note
+
+Each element is internally stored as
+
+```text
+Key     Value
+
+Java -> TRUE
+
+Python -> TRUE
+```
+
+The value is automatically assigned as `Boolean.TRUE`.
 
 ---
 
-# Internal HashSet Concepts
+## 3. newKeySet(int expectedSize)
 
-Understanding the following concepts is important because they determine the performance of a `HashSet`.
+Creates a thread-safe `Set` with the specified expected size.
+
+### Syntax
+
+```java
+static <K> ConcurrentHashMap.KeySetView<K, Boolean>
+        newKeySet(int expectedSize)
+```
+
+### Example
+
+```java
+ConcurrentHashMap.KeySetView<Integer, Boolean> numbers =
+        ConcurrentHashMap.newKeySet(100);
+
+numbers.add(10);
+numbers.add(20);
+```
+
+### Purpose
+
+Useful when the approximate number of elements is already known.
+
+Reduces internal resizing.
+
+### Note
+
+Only the expected capacity changes.
+
+The behavior of the Set remains exactly the same.
+
+---
+
+## 4. keySet(V mappedValue)
+
+Returns a live `Set` view of the keys.
+
+New keys inserted into the set are automatically associated with the specified mapped value.
+
+### Syntax
+
+```java
+KeySetView<K,V> keySet(V mappedValue)
+```
+
+### Example
+
+```java
+ConcurrentHashMap<String,Integer> map =
+        new ConcurrentHashMap<>();
+
+KeySetView<String,Integer> set =
+        map.keySet(1);
+
+set.add("Java");
+set.add("Python");
+
+System.out.println(map);
+```
+
+Output
+
+```text
+{Java=1, Python=1}
+```
+
+### Purpose
+
+Provides a live Set view of the map.
+
+Every newly inserted key automatically receives the supplied value.
+
+### Note
+
+Changes made through the Set are immediately reflected inside the underlying `ConcurrentHashMap`.
+
+---
+
+## 5. search()
+
+Searches the map in parallel and returns the first non-null result.
+
+### Syntax
+
+```java
+<U> U search(
+        long parallelismThreshold,
+        BiFunction<? super K,
+                   ? super V,
+                   ? extends U> searchFunction)
+```
+
+### Example
+
+```java
+ConcurrentHashMap<Integer,String> map =
+        new ConcurrentHashMap<>();
+
+map.put(1,"Java");
+map.put(2,"Python");
+
+String result =
+        map.search(
+                1,
+                (k,v) ->
+                        v.equals("Python")
+                        ? v
+                        : null);
+
+System.out.println(result);
+```
+
+Output
+
+```text
+Python
+```
+
+### Purpose
+
+Searches the map using multiple threads.
+
+Stops immediately after finding the first matching result.
+
+### Note
+
+Introduced in Java 8.
+
+Internally uses the Fork/Join Framework.
+
+---
+
+## 6. searchKeys()
+
+Searches only the keys in parallel.
+
+### Syntax
+
+```java
+<U> U searchKeys(
+        long parallelismThreshold,
+        Function<? super K,
+                 ? extends U> searchFunction)
+```
+
+### Example
+
+```java
+Integer result =
+        map.searchKeys(
+                1,
+                key -> key == 2
+                        ? key
+                        : null);
+```
+
+### Purpose
+
+Searches only the keys.
+
+Useful when values are not required.
+
+---
+
+## 7. searchValues()
+
+Searches only the values in parallel.
+
+### Syntax
+
+```java
+<U> U searchValues(
+        long parallelismThreshold,
+        Function<? super V,
+                 ? extends U> searchFunction)
+```
+
+### Example
+
+```java
+String result =
+        map.searchValues(
+                1,
+                value ->
+                        value.startsWith("J")
+                        ? value
+                        : null);
+```
+
+### Purpose
+
+Searches only the values.
+
+Avoids processing keys unnecessarily.
+
+---
+
+## 8. searchEntries()
+
+Searches complete map entries in parallel.
+
+### Syntax
+
+```java
+<U> U searchEntries(
+        long parallelismThreshold,
+        Function<Map.Entry<K,V>,
+                 ? extends U> searchFunction)
+```
+
+### Example
+
+```java
+Map.Entry<Integer,String> entry =
+        map.searchEntries(
+                1,
+                e ->
+                        e.getKey()==2
+                        ? e
+                        : null);
+```
+
+### Purpose
+
+Allows searching using both key and value together.
+
+Useful when the search condition depends on the complete entry.
+
+---
+
+## 9. reduce()
+
+Performs a parallel reduction over the entries.
+
+### Syntax
+
+```java
+<U> U reduce(
+        long parallelismThreshold,
+        BiFunction<? super K,
+                   ? super V,
+                   ? extends U> transformer,
+        BiFunction<? super U,
+                   ? super U,
+                   ? extends U> reducer)
+```
+
+### Example
+
+```java
+Integer totalLength =
+        map.reduce(
+                1,
+                (k,v) -> v.length(),
+                Integer::sum);
+```
+
+### Purpose
+
+Processes all entries in parallel.
+
+Combines the transformed results into a single value.
+
+### Note
+
+Similar to the Stream API's `reduce()` method,
+
+but optimized for concurrent maps.
+
+---
+
+## 10. reduceKeys()
+
+Performs reduction using only keys.
+
+---
+
+## 11. reduceValues()
+
+Performs reduction using only values.
+
+---
+
+## 12. reduceEntries()
+
+Performs reduction using complete map entries.
+
+---
+
+## 13. reduceToDouble()
+
+Transforms every entry into a `double` and combines the results.
+
+---
+
+## 14. reduceToInt()
+
+Transforms every entry into an `int` and combines the results.
+
+---
+
+## 15. reduceToLong()
+
+Transforms every entry into a `long` and combines the results.
+
+---
+
+## 16. reduceKeysToDouble()
+
+Performs reduction on keys and returns a `double`.
+
+---
+
+## 17. reduceKeysToInt()
+
+Performs reduction on keys and returns an `int`.
+
+---
+
+## 18. reduceKeysToLong()
+
+Performs reduction on keys and returns a `long`.
+
+---
+
+## 19. reduceValuesToDouble()
+
+Performs reduction on values and returns a `double`.
+
+---
+
+## 20. reduceValuesToInt()
+
+Performs reduction on values and returns an `int`.
+
+---
+
+## 21. reduceValuesToLong()
+
+Performs reduction on values and returns a `long`.
+
+---
+
+## 22. reduceEntriesToDouble()
+
+Performs reduction on entries and returns a `double`.
+
+---
+
+## 23. reduceEntriesToInt()
+
+Performs reduction on entries and returns an `int`.
+
+---
+
+## 24. reduceEntriesToLong()
+
+Performs reduction on entries and returns a `long`.
+
+### Purpose of Reduction Methods
+
+All reduction methods:
+
+* Execute in parallel.
+* Internally use the Fork/Join Framework.
+* Improve performance for very large concurrent maps.
+* Were introduced in Java 8.
+
+### Note
+
+These methods are generally useful only for very large datasets.
+
+For small maps, the overhead of parallel execution may outweigh the performance benefits.
+
+# Internal ConcurrentHashMap Concepts
+
+Understanding the following concepts is important because they determine the performance, scalability, and thread-safety of a `ConcurrentHashMap`.
 
 ---
 
@@ -583,15 +920,15 @@ Example
 Capacity = 16
 ```
 
-This does **not** mean that 16 elements are stored.
+This does **not** mean that 16 key-value pairs are stored.
 
-It simply means there are 16 buckets.
+It simply means there are 16 buckets available for storing mappings.
 
 ---
 
 ## 2. Size
 
-Size represents the actual number of elements stored inside the HashSet.
+Size represents the actual number of key-value mappings stored inside the map.
 
 Example
 
@@ -601,7 +938,7 @@ Capacity = 16
 Size = 5
 ```
 
-Only five elements are stored.
+Only five mappings are currently stored.
 
 ---
 
@@ -621,13 +958,13 @@ Default Value
 0.75
 ```
 
-This provides a good balance between speed and memory usage.
+This value provides a good balance between memory usage and performance.
 
 ---
 
 ## 4. Threshold
 
-Threshold is the maximum number of elements that can be inserted before rehashing occurs.
+Threshold is the maximum number of mappings that can be inserted before resizing occurs.
 
 Formula
 
@@ -645,17 +982,17 @@ Load Factor = 0.75
 Threshold = 12
 ```
 
-When the 13th element is inserted,
+When the 13th mapping is inserted,
 
-HashSet performs rehashing.
+the internal table is resized automatically.
 
 ---
 
-## 5. Rehashing
+## 5. Resizing
 
-When the number of stored elements exceeds the threshold,
+When the number of mappings exceeds the threshold,
 
-HashSet creates a larger Hash Table.
+`ConcurrentHashMap` automatically creates a larger internal table.
 
 Example
 
@@ -671,13 +1008,245 @@ After
 Capacity = 32
 ```
 
-All existing elements are redistributed into the new buckets.
+All existing mappings are redistributed into the new buckets.
 
 ### Purpose
 
 * Reduces collisions.
-* Maintains fast searching.
-* Improves performance.
+* Maintains fast lookup performance.
+* Improves scalability.
+
+Unlike `HashMap`, resizing is performed in a thread-safe manner.
+
+---
+
+## 6. Bucket
+
+A bucket is the storage location where mappings having similar hash values are placed.
+
+Example
+
+```text
+Bucket 0
+
+↓
+
+(Java, 100)
+
+↓
+
+(Python, 200)
+```
+
+Multiple mappings may exist inside the same bucket if hash collisions occur.
+
+---
+
+## 7. Hashing
+
+Each key is converted into an integer hash value using its `hashCode()` method.
+
+The hash value determines the bucket where the mapping will be stored.
+
+```text
+Key
+
+↓
+
+hashCode()
+
+↓
+
+Bucket Index
+
+↓
+
+Store Mapping
+```
+
+Proper implementation of `hashCode()` improves performance.
+
+---
+
+## 8. Hash Collision
+
+A collision occurs when two different keys generate the same bucket index.
+
+Example
+
+```text
+Key A
+
+↓
+
+Bucket 5
+
+Key B
+
+↓
+
+Bucket 5
+```
+
+Both mappings are stored within the same bucket.
+
+---
+
+## 9. Tree Bins (Java 8+)
+
+When too many mappings exist inside the same bucket,
+
+the linked list is converted into a **Red-Black Tree**.
+
+Example
+
+Before
+
+```text
+Bucket
+
+↓
+
+Linked List
+```
+
+After
+
+```text
+Bucket
+
+↓
+
+Red-Black Tree
+```
+
+### Purpose
+
+Improves lookup performance.
+
+Worst-case complexity becomes
+
+```text
+O(log n)
+```
+
+instead of
+
+```text
+O(n)
+```
+
+---
+
+## 10. Compare-And-Swap (CAS)
+
+`ConcurrentHashMap` uses the Compare-And-Swap (CAS) mechanism for many update operations.
+
+CAS allows a value to be updated only if it has not been modified by another thread.
+
+Example
+
+```text
+Expected Value
+
+↓
+
+Current Value
+
+↓
+
+Update Successful
+```
+
+If another thread changes the value first,
+
+the update fails and is retried.
+
+### Purpose
+
+* Reduces locking.
+* Improves concurrency.
+* Increases performance.
+
+---
+
+## 11. Bucket-Level Locking
+
+Unlike `Hashtable`,
+
+`ConcurrentHashMap` does **not** lock the entire table.
+
+Instead,
+
+only the bucket being modified is locked.
+
+Example
+
+```text
+Thread A
+
+↓
+
+Bucket 3 (Locked)
+
+Thread B
+
+↓
+
+Bucket 7 (Accessible)
+```
+
+Other threads can continue working on different buckets simultaneously.
+
+---
+
+## 12. Lock-Free Reads
+
+Read operations such as
+
+```java
+get()
+containsKey()
+containsValue()
+```
+
+generally do not require locking.
+
+This allows multiple threads to perform read operations simultaneously.
+
+---
+
+## 13. Weakly Consistent Iterator
+
+The iterators returned by `ConcurrentHashMap` are **Weakly Consistent**.
+
+This means
+
+* They do not throw `ConcurrentModificationException`.
+* They may reflect some modifications made during iteration.
+* They guarantee safe traversal without locking the entire map.
+
+Example
+
+```text
+Thread A
+
+↓
+
+Iterating
+
+↓
+
+Thread B
+
+↓
+
+Adding Entries
+
+↓
+
+Iteration Continues Successfully
+```
 
 ---
 
@@ -685,21 +1254,44 @@ All existing elements are redistributed into the new buckets.
 
 The following methods are inherited,
 
-but `HashSet` provides optimized implementations.
+but `ConcurrentHashMap` provides highly optimized implementations.
 
 ```java
+get()
+
+put()
+
+remove()
+
+compute()
+
+computeIfAbsent()
+
+computeIfPresent()
+
+merge()
+
+replace()
+
+replaceAll()
+
 forEach()
 
-spliterator()
+keySet()
 
-removeIf()
+values()
 
-clone()
+entrySet()
 ```
 
-These methods behave exactly as defined in the parent interfaces,
+These methods use:
 
-but are optimized internally for the hash table implementation.
+* CAS (Compare-And-Swap)
+* Bucket-Level Synchronization
+* Lock-Free Reads
+* Parallel Algorithms
+
+instead of synchronizing the entire map.
 
 ---
 
@@ -710,506 +1302,47 @@ The following methods exist in Java,
 but are not covered in this project.
 
 ```java
-newHashSet(int expectedSize)   // Java 21+
+forEachKey()
 
-toArray(IntFunction<T[]> generator)
+forEachValue()
 
-removeIf(Predicate<? super E> filter)
+forEachEntry()
+
+reduceKeys()
+
+reduceValues()
+
+reduceEntries()
+
+reduceToDouble()
+
+reduceToInt()
+
+reduceToLong()
+
+search()
+
+searchKeys()
+
+searchValues()
+
+searchEntries()
 ```
 
-These methods will be covered in advanced Collection Framework topics.
+These advanced methods will be covered in the Advanced Java Collections section.
 
 ---
 
 # Important Notes
 
 * Constructors are **not inherited**.
-* `HashSet` inherits almost all of its methods from `Iterable`, `Collection`, and `Set`.
-* `Set` itself introduces **no new methods**.
-* `clone()` is the primary public method introduced by `HashSet`.
-* `clone()` creates a **Shallow Copy**, not a Deep Copy.
-* Capacity represents the number of buckets, not the number of stored elements.
-* Default Capacity is **16**.
-* Default Load Factor is **0.75**.
-* Rehashing occurs automatically when the threshold is exceeded.
-* The methods available in your code depend on the **reference type** (`Collection`, `Set`, or `HashSet`), even when the object is a `HashSet`.
-
-
-# Part 3 : Interview Notes, Time Complexity and Summary
-
----
-
-# Time Complexity
-
-## Constructors
-
-| Constructor                                    | Time Complexity |           Space Complexity |
-| ---------------------------------------------- | --------------: | -------------------------: |
-| HashSet()                                      |            O(1) |                       O(1) |
-| HashSet(int initialCapacity)                   |            O(1) | O(n) *(allocates buckets)* |
-| HashSet(int initialCapacity, float loadFactor) |            O(1) | O(n) *(allocates buckets)* |
-| HashSet(Collection<? extends E>)               |            O(n) |                       O(n) |
-
----
-
-## HashSet Specific Methods
-
-| Method  | Time Complexity | Space Complexity |
-| ------- | --------------: | ---------------: |
-| clone() |            O(n) |             O(n) |
-
----
-
-# Average Time Complexity of Common Operations
-
-| Operation  | Average | Worst Case |
-| ---------- | ------: | ---------: |
-| add()      |    O(1) |       O(n) |
-| remove()   |    O(1) |       O(n) |
-| contains() |    O(1) |       O(n) |
-| iterator() |    O(n) |       O(n) |
-| clear()    |    O(n) |       O(1) |
-
-> **Note**
->
-> Since Java 8, buckets are converted into **Red-Black Trees** when many collisions occur.
->
-> This improves worst-case lookup from **O(n)** to **O(log n)** for heavily-collided buckets.
-
----
-
-# When Should You Use These Constructors?
-
-## HashSet()
-
-Use when:
-
-* Number of elements is unknown.
-* Most commonly used constructor.
-* Default settings are sufficient.
-
-Example
-
-```java id="7lnq9x"
-HashSet<String> names =
-        new HashSet<>();
-```
-
----
-
-## HashSet(int initialCapacity)
-
-Use when:
-
-* Approximate number of elements is already known.
-* Avoid repeated rehashing.
-
-Example
-
-```java id="8u0pzg"
-HashSet<Employee> employees =
-        new HashSet<>(5000);
-```
-
----
-
-## HashSet(int initialCapacity, float loadFactor)
-
-Use when:
-
-* Fine control over memory and performance is required.
-* Performance-critical applications.
-* Large datasets.
-
-Example
-
-```java id="tzzj1g"
-HashSet<Integer> numbers =
-        new HashSet<>(100000, 0.75f);
-```
-
----
-
-## HashSet(Collection)
-
-Use when:
-
-* Converting another Collection into a HashSet.
-* Removing duplicate elements from another Collection.
-
-Example
-
-```java id="1hqlca"
-List<Integer> list =
-        Arrays.asList(10,20,30,20);
-
-HashSet<Integer> set =
-        new HashSet<>(list);
-```
-
----
-
-## clone()
-
-Use when:
-
-* Need another HashSet containing the same elements.
-* A shallow copy is sufficient.
-
----
-
-# Capacity vs Size
-
-This is one of the most frequently asked interview questions.
-
-## Capacity
-
-The total number of buckets available in the internal Hash Table.
-
-Example
-
-```text id="dizgxu"
-Capacity = 16
-```
-
----
-
-## Size
-
-The actual number of stored elements.
-
-Example
-
-```text id="d4sujb"
-Capacity = 16
-
-Size = 7
-```
-
----
-
-## Example
-
-```java id="nkjlwm"
-HashSet<Integer> set =
-        new HashSet<>(32);
-
-set.add(10);
-set.add(20);
-```
-
-Output
-
-```text id="67e2ik"
-Capacity = 32
-
-Size = 2
-```
-
----
-
-# Load Factor vs Threshold
-
-Another common interview topic.
-
-## Load Factor
-
-Represents how full the Hash Table can become before resizing.
-
-```text id="m5vm1w"
-Default = 0.75
-```
-
----
-
-## Threshold
-
-Represents the maximum number of elements allowed before rehashing.
-
-Formula
-
-```text id="n2cbqg"
-Threshold = Capacity × Load Factor
-```
-
-Example
-
-```text id="m6k0lg"
-Capacity = 16
-
-Load Factor = 0.75
-
-Threshold = 12
-```
-
-When the 13th element is inserted,
-
-HashSet automatically performs **rehashing**.
-
----
-
-# Shallow Copy vs Deep Copy
-
-## clone()
-
-Creates a **Shallow Copy**.
-
-```text id="33sahm"
-Original HashSet
-
-↓
-
-Java
-
-Python
-
-↓
-
-Clone HashSet
-
-↓
-
-Java
-
-Python
-```
-
-Only the HashSet object is copied.
-
-The stored objects are **not cloned**.
-
----
-
-## Deep Copy
-
-Every object inside the collection is also copied.
-
-```text id="pncphc"
-Original Object
-
-↓
-
-New Object
-
-↓
-
-Completely Independent
-```
-
-`HashSet.clone()` does **not** perform a deep copy.
-
----
-
-# Important Notes
-
-### Constructors
-
-* Constructors are **not inherited**.
-* Used only for object creation.
-
----
-
-### clone()
-
-* Returns an **Object**.
-* Requires type casting.
-* Creates a **Shallow Copy**.
-
----
-
-### Capacity
-
-* Represents the number of buckets.
-* Not the number of stored elements.
-
----
-
-### Load Factor
-
-* Controls when rehashing occurs.
-* Default value is **0.75**.
-
----
-
-### Rehashing
-
-* Automatically increases the Hash Table size.
-* Redistributes all elements into new buckets.
-* Improves future performance.
-
----
-
-# Frequently Asked Interview Questions
-
-## Q1. Which interface does HashSet implement?
-
-```java id="hjlwmk"
-Set
-```
-
-Indirectly,
-
-```text id="yjlwmf"
-HashSet
-
-↓
-
-Set
-
-↓
-
-Collection
-
-↓
-
-Iterable
-```
-
----
-
-## Q2. Which data structure does HashSet use internally?
-
-```text id="8eq4v5"
-Hash Table
-```
-
-(Java 8+ may use Red-Black Trees for heavily-collided buckets.)
-
----
-
-## Q3. Does HashSet maintain insertion order?
-
-No.
-
-HashSet does **not** guarantee any ordering of elements.
-
----
-
-## Q4. Does HashSet allow duplicate elements?
-
-No.
-
-Duplicate elements are ignored automatically.
-
----
-
-## Q5. Does HashSet allow null?
-
-Yes.
-
-Only **one null element** can be stored.
-
----
-
-## Q6. Why is HashSet faster than TreeSet?
-
-Because HashSet uses **Hashing**,
-
-while TreeSet uses a **Red-Black Tree**.
-
-Average Complexity
-
-```text id="4abajh"
-HashSet → O(1)
-
-TreeSet → O(log n)
-```
-
----
-
-## Q7. What is the default capacity of HashSet?
-
-```text id="r99imk"
-16
-```
-
-(created lazily after the first insertion in modern JDKs)
-
----
-
-## Q8. What is the default load factor?
-
-```text id="mw7cgt"
-0.75
-```
-
----
-
-## Q9. What is rehashing?
-
-When the number of stored elements exceeds the threshold,
-
-HashSet creates a larger Hash Table and redistributes all elements.
-
----
-
-## Q10. Which method is introduced by HashSet?
-
-```java id="y2bkrm"
-clone()
-```
-
----
-
-## Q11. Are Collection methods copied into HashSet?
-
-No.
-
-They are **inherited** through the interface hierarchy.
-
-```text id="hcx2du"
-Iterable
-      ↑
-Collection
-      ↑
-Set
-      ↑
-HashSet
-```
-
----
-
-## Q12. Why can't we call clone() using a Set reference?
-
-```java id="g1mow0"
-Set<Integer> set =
-        new HashSet<>();
-
-set.clone();      // ❌
-```
-
-Because `clone()` belongs to the **HashSet** class,
-
-not the **Set** interface.
-
----
-
-## Q13. Why is equals() important in HashSet?
-
-After locating the bucket using `hashCode()`,
-
-HashSet uses `equals()` to determine whether an element already exists.
-
----
-
-## Q14. What happens if hashCode() and equals() are not properly overridden?
-
-Duplicate logical objects may be stored,
-
-and searching/removal may produce incorrect results.
-
----
-
-# Summary
-
-* `HashSet` is the most commonly used implementation of the `Set` interface.
-* Internally uses a **Hash Table**.
-* Stores only **unique elements**.
-* Allows **one null element**.
-* Does **not maintain insertion order**.
-* Inherits methods from `Iterable`, `Collection`, and `Set`.
-* Provides four constructors and one primary public method:
-
-    * `clone()`
-* Uses **Capacity**, **Load Factor**, **Threshold**, and **Rehashing** to maintain performance.
-* Suitable when fast searching, insertion, and deletion are more important than maintaining order.
+* `ConcurrentHashMap` inherits most methods from `Map` and `ConcurrentMap`.
+* Does **not allow null keys**.
+* Does **not allow null values**.
+* Supports concurrent read and write operations.
+* Uses bucket-level synchronization instead of locking the entire table.
+* Uses Compare-And-Swap (CAS) for many update operations.
+* Iterators are **Weakly Consistent**.
+* Does **not throw ConcurrentModificationException** during iteration.
+* Tree Bins improve worst-case lookup performance.
+* Suitable for high-performance concurrent applications.
