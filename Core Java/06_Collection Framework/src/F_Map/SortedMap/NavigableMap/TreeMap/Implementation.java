@@ -1,5 +1,6 @@
 package F_Map.SortedMap.NavigableMap.TreeMap;
 
+
 import java.util.*;
 
 /*
@@ -10,6 +11,7 @@ import java.util.*;
 
 public class Implementation {
 
+    @SuppressWarnings("unchecked")
     public static void main(String[] args) {
 
         /*
@@ -295,8 +297,6 @@ public class Implementation {
          * ==========================================================
          */
 
-
-
         // ---------------------------------------------------------
         // TreeMap()
         // ---------------------------------------------------------
@@ -433,9 +433,7 @@ public class Implementation {
         languageMap.put(3, "Spring");
 
         @SuppressWarnings("unchecked")
-
         TreeMap<Integer, String> cloned =
-
                 (TreeMap<Integer, String>)
                         languageMap.clone();
 
@@ -488,9 +486,7 @@ public class Implementation {
                 new Employee("Haya", 85000));
 
         @SuppressWarnings("unchecked")
-
         TreeMap<Integer, Employee> employeeCopy =
-
                 (TreeMap<Integer, Employee>)
                         employeeMap.clone();
 
@@ -585,7 +581,6 @@ public class Implementation {
          * changes the
          * sorting order.
          */
-
 
         /*
          * ==========================================================
@@ -1046,7 +1041,6 @@ public class Implementation {
                 )
 
         );
-
 
         /*
          * ==========================================================
@@ -1543,3 +1537,79 @@ public class Implementation {
     }
 
 }
+
+
+/*
+ * ==========================================================
+ *                  Custom Classes
+ * ==========================================================
+ */
+
+class Employee {
+
+    String name;
+    double salary;
+
+    Employee(String name,
+             double salary) {
+
+        this.name = name;
+        this.salary = salary;
+
+    }
+
+    @Override
+    public String toString() {
+
+        return "Employee{" +
+                "name='" + name + '\'' +
+                ", salary=" + salary +
+                '}';
+
+    }
+
+}
+
+
+class Student {
+
+    private int rollNo;
+    private String name;
+    private int marks;
+
+    Student(int rollNo,
+            String name,
+            int marks) {
+
+        this.rollNo = rollNo;
+        this.name = name;
+        this.marks = marks;
+
+    }
+
+    public int getRollNo() {
+        return rollNo;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getMarks() {
+        return marks;
+    }
+
+    @Override
+    public String toString() {
+
+        return "Student{" +
+                "rollNo=" + rollNo +
+                ", name='" + name + '\'' +
+                ", marks=" + marks +
+                '}';
+
+    }
+
+}
+
+

@@ -1,994 +1,852 @@
 package E_Queue.PriorityQueue;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.PriorityQueue;
-import java.util.Spliterator;
+import java.util.*;
 
-/**
- * =============================================================================
- *                     PriorityQueue Implementation
- * =============================================================================
- *
- * Description
- * -----------------------------------------------------------------------------
- * This class demonstrates the implementation of the most commonly used methods
- * available in Java's PriorityQueue class.
- *
- * PriorityQueue is a Queue implementation based on a Binary Heap.
- *
- * Unlike a normal Queue (FIFO), PriorityQueue removes elements according to
- * their priority.
- *
- * By default:
- *
- * ✔ Smallest Element = Highest Priority (Min Heap)
- *
- * A custom Comparator can also be used to create a Max Heap or define custom
- * ordering.
- *
- * This implementation is specially designed for:
- *
- * ✔ Java Collection Framework Revision
- * ✔ DSA Practice
- * ✔ Interview Preparation
- * ✔ College Practicals
- * ✔ GitHub Learning Repository
- *
- * Every demonstrated method includes:
- *
- * ✔ Purpose
- * ✔ Time Complexity
- * ✔ Working Example
- * ✔ Console Output
- * ✔ Beginner Friendly Comments
- *
- * =============================================================================
- */
+// In Which areas PriorityQueue class is used ?
+// Hold Ctrl and move cursor to PriorityQueue keyword -> Go to that file.
+// Hold Ctrl again on PriorityQueue -> Click -> Change search to
+// "All Places" to explore where PriorityQueue is used.
 
 public class Implementation {
 
     public static void main(String[] args) {
 
         /*
-         * =====================================================================
-         *                 PriorityQueue Object Creation
-         * =====================================================================
+         * ==========================================================
+         *        Methods Inherited from Collection
+         * ==========================================================
          */
+
+        // Already implemented in Collection topic
+
+        // add(E e)
+        // addAll(Collection<? extends E> c)
+        //
+        // remove(Object o)
+        // removeAll(Collection<?> c)
+        // retainAll(Collection<?> c)
+        //
+        // contains(Object o)
+        // containsAll(Collection<?> c)
+        //
+        // size()
+        // isEmpty()
+        // clear()
+        //
+        // toArray()
+        // toArray(T[] a)
+        //
+        // stream()
+        // parallelStream()
+        //
+        // equals(Object o)
+        // hashCode()
+
 
         /*
-         * --------------------------------------------------------------
-         * Constructor 1
-         * Creates an Empty PriorityQueue (Min Heap)
-         * --------------------------------------------------------------
+         * ==========================================================
+         *          Methods Inherited from Queue
+         * ==========================================================
          */
 
-        PriorityQueue<Integer> pq1 = new PriorityQueue<>();
+        // Already implemented in Queue topic
 
-        System.out.println("Empty PriorityQueue : " + pq1);
+        // add(E e)
+        // offer(E e)
+        //
+        // remove()
+        // poll()
+        //
+        // element()
+        // peek()
+
 
         /*
-         * --------------------------------------------------------------
-         * Constructor 2
-         * Creates an Empty PriorityQueue with Initial Capacity
-         * --------------------------------------------------------------
+         * PriorityQueue introduces NO NEW PUBLIC METHODS.
+         *
+         * It is the concrete implementation of
+         * the Queue interface.
+         *
+         * The main difference lies in its
+         * internal implementation.
+         *
+         * Internally it uses:
+         *
+         * Binary Min Heap
+         *
+         * Features:
+         *
+         * ✔ Natural Ordering
+         * ✔ Custom Comparator
+         * ✔ Duplicate Elements Allowed
+         * ✔ Null Values NOT Allowed
+         * ✔ Does NOT Maintain Insertion Order
          */
 
-        PriorityQueue<Integer> pq2 = new PriorityQueue<>(20);
-
-        System.out.println("PriorityQueue with Initial Capacity : " + pq2);
 
         /*
-         * --------------------------------------------------------------
-         * Constructor 3
-         * Creates a PriorityQueue from another Collection
-         * --------------------------------------------------------------
+         * ==========================================================
+         *          Basic PriorityQueue Implementation
+         * ==========================================================
          */
 
-        List<Integer> numbers =
-                Arrays.asList(50, 20, 10, 40, 30);
+        // ---------------------------------------------------------
+        // Raw Type (Without Type Safety)
+        // ---------------------------------------------------------
+
+        PriorityQueue rawQueue =
+                new PriorityQueue();
+
+        rawQueue.add(30);
+        rawQueue.add("Java");
+        rawQueue.add(true);
+
+        System.out.println("Raw PriorityQueue");
+
+        System.out.println(rawQueue);
+
+        /*
+         * Raw Type
+         *
+         * Stores everything as Object.
+         *
+         * Type Safety is NOT available.
+         */
+
+        System.out.println();
+
+
+        // ---------------------------------------------------------
+        // Generics
+        // ---------------------------------------------------------
+
+        PriorityQueue<Integer> numbers =
+                new PriorityQueue<>();
+
+        numbers.add(40);
+        numbers.add(10);
+        numbers.add(30);
+        numbers.add(20);
+        numbers.add(10);
+
+        System.out.println("PriorityQueue with Generics");
+
+        System.out.println(numbers);
+
+        /*
+         * Note
+         *
+         * Duplicate values are allowed.
+         *
+         * Elements are arranged
+         * according to priority.
+         */
+
+        System.out.println();
+
+
+        // ---------------------------------------------------------
+        // Queue Reference
+        // ---------------------------------------------------------
+
+        Queue<Integer> queue =
+                new PriorityQueue<>();
+
+        queue.offer(100);
+        queue.offer(20);
+        queue.offer(50);
+        queue.offer(10);
+
+        System.out.println("Queue Reference");
+
+        System.out.println(queue);
+
+        System.out.println();
+
+
+        /*
+         * ==========================================================
+         *                Constructors
+         * ==========================================================
+         */
+
+        // ---------------------------------------------------------
+        // PriorityQueue()
+        // ---------------------------------------------------------
+
+        PriorityQueue<Integer> pq1 =
+                new PriorityQueue<>();
+
+        pq1.add(90);
+        pq1.add(40);
+        pq1.add(70);
+
+        System.out.println("PriorityQueue()");
+
+        System.out.println(pq1);
+
+        System.out.println();
+
+
+        // ---------------------------------------------------------
+        // PriorityQueue(int initialCapacity)
+        // ---------------------------------------------------------
+
+        PriorityQueue<Integer> pq2 =
+                new PriorityQueue<>(20);
+
+        pq2.add(5);
+        pq2.add(1);
+        pq2.add(9);
+
+        System.out.println("PriorityQueue(initialCapacity)");
+
+        System.out.println(pq2);
+
+        System.out.println();
+
+
+        // ---------------------------------------------------------
+        // PriorityQueue(Collection)
+        // ---------------------------------------------------------
+
+        List<Integer> list =
+                Arrays.asList(8, 2, 6, 1, 5);
 
         PriorityQueue<Integer> pq3 =
-                new PriorityQueue<>(numbers);
+                new PriorityQueue<>(list);
 
-        System.out.println("PriorityQueue from Collection : " + pq3);
+        System.out.println("PriorityQueue(Collection)");
+
+        System.out.println(pq3);
+
+        System.out.println();
+
+
+        // ---------------------------------------------------------
+        // PriorityQueue(Comparator)
+        // ---------------------------------------------------------
+
+        PriorityQueue<Integer> pq4 =
+                new PriorityQueue<>(Comparator.reverseOrder());
+
+        pq4.add(10);
+        pq4.add(40);
+        pq4.add(20);
+
+        System.out.println("PriorityQueue(Comparator)");
+
+        System.out.println(pq4);
+
+        System.out.println();
+
+
+        // ---------------------------------------------------------
+        // PriorityQueue(PriorityQueue)
+        // ---------------------------------------------------------
+
+        PriorityQueue<Integer> pq5 =
+                new PriorityQueue<>(pq1);
+
+        System.out.println("PriorityQueue(PriorityQueue)");
+
+        System.out.println(pq5);
+
+        System.out.println();
+
 
         /*
-         * --------------------------------------------------------------
-         * Constructor 4
-         * Creates a Max Heap using Comparator
-         * --------------------------------------------------------------
+         * ==========================================================
+         *          Natural Ordering Demonstration
+         * ==========================================================
+         */
+
+        PriorityQueue<Integer> natural =
+                new PriorityQueue<>();
+
+        natural.add(50);
+        natural.add(10);
+        natural.add(40);
+        natural.add(20);
+        natural.add(30);
+
+        System.out.println("Natural Ordering");
+
+        while (!natural.isEmpty()) {
+
+            System.out.print(
+                    natural.poll() + " ");
+
+        }
+
+        System.out.println("\n");
+
+
+        /*
+         * ==========================================================
+         *        Duplicate & Null Demonstration
+         * ==========================================================
+         */
+
+        PriorityQueue<Integer> duplicate =
+                new PriorityQueue<>();
+
+        duplicate.add(20);
+        duplicate.add(10);
+        duplicate.add(20);
+        duplicate.add(30);
+        duplicate.add(10);
+
+        System.out.println("Duplicate Demonstration");
+
+        System.out.println(duplicate);
+
+        System.out.println();
+
+//      duplicate.add(null);
+//
+//      Throws:
+//
+//      java.lang.NullPointerException
+
+        System.out.println("Null values are NOT allowed.");
+
+        System.out.println();
+
+        /*
+         * ==========================================================
+         *              add() vs offer()
+         * ==========================================================
+         */
+
+        PriorityQueue<Integer> queue1 =
+                new PriorityQueue<>();
+
+        queue1.add(50);
+        queue1.add(20);
+        queue1.add(40);
+
+        queue1.offer(10);
+        queue1.offer(30);
+
+        System.out.println("add() & offer()");
+
+        System.out.println(queue1);
+
+        System.out.println();
+
+
+        /*
+         * ==========================================================
+         *               peek() & element()
+         * ==========================================================
+         */
+
+        System.out.println("peek()");
+
+        System.out.println(queue1.peek());
+
+        System.out.println();
+
+        System.out.println("element()");
+
+        System.out.println(queue1.element());
+
+        System.out.println();
+
+
+        /*
+         * ==========================================================
+         *               poll() & remove()
+         * ==========================================================
+         */
+
+        System.out.println("poll()");
+
+        System.out.println(queue1.poll());
+
+        System.out.println(queue1);
+
+        System.out.println();
+
+        System.out.println("remove()");
+
+        System.out.println(queue1.remove());
+
+        System.out.println(queue1);
+
+        System.out.println();
+
+
+        /*
+         * ==========================================================
+         *            Min Heap Demonstration
+         * ==========================================================
+         */
+
+        PriorityQueue<Integer> minHeap =
+                new PriorityQueue<>();
+
+        minHeap.add(40);
+        minHeap.add(10);
+        minHeap.add(60);
+        minHeap.add(20);
+        minHeap.add(30);
+
+        System.out.println("Min Heap");
+
+        while (!minHeap.isEmpty()) {
+
+            System.out.print(
+                    minHeap.poll() + " ");
+
+        }
+
+        System.out.println("\n");
+
+
+        /*
+         * ==========================================================
+         *            Max Heap Demonstration
+         * ==========================================================
          */
 
         PriorityQueue<Integer> maxHeap =
-                new PriorityQueue<>(Collections.reverseOrder());
+                new PriorityQueue<>(
+                        Comparator.reverseOrder());
 
-        maxHeap.addAll(numbers);
+        maxHeap.add(40);
+        maxHeap.add(10);
+        maxHeap.add(60);
+        maxHeap.add(20);
+        maxHeap.add(30);
 
-        System.out.println("Max Heap : " + maxHeap);
+        System.out.println("Max Heap");
 
-        /*
-         * =====================================================================
-         *                 Initial Demonstration
-         * =====================================================================
-         */
+        while (!maxHeap.isEmpty()) {
 
-        PriorityQueue<Integer> priorityQueue = new PriorityQueue<>();
+            System.out.print(
+                    maxHeap.poll() + " ");
 
-        System.out.println("\n==================================================");
-        System.out.println("Initial PriorityQueue");
-        System.out.println("==================================================");
+        }
 
-        System.out.println("Queue : " + priorityQueue);
-        System.out.println("Size  : " + priorityQueue.size());
-        System.out.println("Empty : " + priorityQueue.isEmpty());
-
-        /*
-         * =====================================================================
-         *                 Understanding Heap Ordering
-         * =====================================================================
-         *
-         * PriorityQueue does NOT maintain insertion order.
-         *
-         * It maintains Heap Order.
-         *
-         * Insertion Order:
-         *
-         * 50
-         * 20
-         * 10
-         * 40
-         * 30
-         *
-         * Heap Representation may become:
-         *
-         * [10, 30, 20, 50, 40]
-         *
-         * Only the FIRST element is guaranteed to be
-         * the highest priority.
-         *
-         * The remaining elements are arranged according
-         * to Heap Property.
-         *
-         * =====================================================================
-         */
-
-        priorityQueue.add(50);
-        priorityQueue.add(20);
-        priorityQueue.add(10);
-        priorityQueue.add(40);
-        priorityQueue.add(30);
-
-        System.out.println("\nAfter Insertion : " + priorityQueue);
-
-        System.out.println("Highest Priority Element : "
-                + priorityQueue.peek());
-
-        /*
-         * =====================================================================
-         *                 Implementation Starts Here
-         * =====================================================================
-         *
-         * Order of Implementation
-         *
-         * 1. Queue Methods
-         * 2. PriorityQueue Behaviour
-         * 3. Comparator
-         * 4. Utility Methods
-         * 5. Bulk Operations
-         * 6. Traversal
-         * 7. Conversion
-         * 8. Object Methods
-         *
-         * =====================================================================
-         */
+        System.out.println("\n");
 
 
         /*
-         * =====================================================================
-         *                        Queue Methods
-         * =====================================================================
-         *
-         * PriorityQueue implements the Queue interface.
-         *
-         * Queue Methods Covered
-         * --------------------------------------------------------------
-         * add()
-         * offer()
-         * peek()
-         * element()
-         * poll()
-         * remove()
-         *
-         * =====================================================================
+         * ==========================================================
+         *            Custom Comparator
+         * ==========================================================
          */
 
-        PriorityQueue<Integer> queue = new PriorityQueue<>();
+        PriorityQueue<String> words =
+                new PriorityQueue<>(
+                        Comparator.comparingInt(
+                                String::length));
 
-        /*
-         * =====================================================================
-         * Method : add(E element)
-         * =====================================================================
-         *
-         * Purpose:
-         * Inserts the specified element into the PriorityQueue.
-         *
-         * Time Complexity:
-         * O(log n)
-         *
-         * Note:
-         * After every insertion, Heapify is performed automatically.
-         */
+        words.offer("Java");
+        words.offer("Programming");
+        words.offer("AI");
+        words.offer("Developer");
+        words.offer("SQL");
 
-        System.out.println("\n================ add() ================\n");
+        System.out.println("Custom Comparator");
 
-        queue.add(50);
-        System.out.println("After add(50) : " + queue);
+        while (!words.isEmpty()) {
 
-        queue.add(20);
-        System.out.println("After add(20) : " + queue);
+            System.out.print(
+                    words.poll() + " ");
 
-        queue.add(10);
-        System.out.println("After add(10) : " + queue);
+        }
 
-        queue.add(40);
-        System.out.println("After add(40) : " + queue);
-
-        queue.add(30);
-        System.out.println("After add(30) : " + queue);
-
-        /*
-         * Expected Output
-         *
-         * [50]
-         * [20, 50]
-         * [10, 50, 20]
-         * [10, 40, 20, 50]
-         * [10, 30, 20, 50, 40]
-         *
-         * Note:
-         * Exact internal arrangement may vary between JDK versions,
-         * but the heap property is always maintained.
-         */
-
-        /*
-         * =====================================================================
-         * Method : offer(E element)
-         * =====================================================================
-         *
-         * Purpose:
-         * Inserts an element into the PriorityQueue.
-         *
-         * Difference from add()
-         * --------------------------------------------------------------
-         * add()   -> throws exception if insertion fails.
-         * offer() -> returns false if insertion fails.
-         *
-         * Time Complexity:
-         * O(log n)
-         */
-
-        System.out.println("\n=============== offer() ===============\n");
-
-        queue.offer(15);
-        System.out.println("After offer(15) : " + queue);
-
-        queue.offer(5);
-        System.out.println("After offer(5)  : " + queue);
-
-        /*
-         * Again,
-         * Heapify automatically rearranges the elements.
-         */
-
-        /*
-         * =====================================================================
-         * Method : peek()
-         * =====================================================================
-         *
-         * Purpose:
-         * Retrieves the highest priority element without removing it.
-         *
-         * Time Complexity:
-         * O(1)
-         *
-         * Returns:
-         * null if the queue is empty.
-         */
-
-        System.out.println("\n================ peek() ===============\n");
-
-        System.out.println("Highest Priority Element : "
-                + queue.peek());
-
-        System.out.println("Queue After peek() : "
-                + queue);
-
-        /*
-         * Queue remains unchanged.
-         */
-
-        /*
-         * =====================================================================
-         * Method : element()
-         * =====================================================================
-         *
-         * Purpose:
-         * Retrieves the highest priority element.
-         *
-         * Difference from peek()
-         * --------------------------------------------------------------
-         * element() -> throws exception if queue is empty.
-         *
-         * peek() -> returns null if queue is empty.
-         *
-         * Time Complexity:
-         * O(1)
-         */
-
-        System.out.println("\n============== element() ==============\n");
-
-        System.out.println("Front Element : "
-                + queue.element());
-
-        System.out.println("Queue After element() : "
-                + queue);
-
-        /*
-         * Queue remains unchanged.
-         */
-
-        /*
-         * =====================================================================
-         * Method : poll()
-         * =====================================================================
-         *
-         * Purpose:
-         * Removes and returns the highest priority element.
-         *
-         * Time Complexity:
-         * O(log n)
-         *
-         * Heapify is performed after removal.
-         */
-
-        System.out.println("\n================ poll() ===============\n");
-
-        Integer polledElement = queue.poll();
-
-        System.out.println("Removed Element : "
-                + polledElement);
-
-        System.out.println("Queue After poll() : "
-                + queue);
-
-        /*
-         * Observe that after removal,
-         * the heap is automatically reorganized.
-         */
-
-        /*
-         * =====================================================================
-         * Method : remove()
-         * =====================================================================
-         *
-         * Purpose:
-         * Removes and returns the highest priority element.
-         *
-         * Difference from poll()
-         * --------------------------------------------------------------
-         * remove() -> throws NoSuchElementException if empty.
-         *
-         * poll() -> returns null if empty.
-         *
-         * Time Complexity:
-         * O(log n)
-         */
-
-        System.out.println("\n=============== remove() ==============\n");
-
-        Integer removedElement = queue.remove();
-
-        System.out.println("Removed Element : "
-                + removedElement);
-
-        System.out.println("Queue After remove() : "
-                + queue);
-
-        /*
-         * =====================================================================
-         * Queue Method Demonstration Completed
-         * =====================================================================
-         */
-
-        System.out.println("\n=======================================");
-        System.out.println("Final PriorityQueue : " + queue);
-        System.out.println("Queue Size          : " + queue.size());
-        System.out.println("=======================================\n");
-
-
+        System.out.println("\n");
 
 
         /*
-         * =====================================================================
-         *                  PriorityQueue Specific Behaviour
-         * =====================================================================
-         *
-         * Unlike ArrayDeque, PriorityQueue does NOT maintain:
-         *
-         * ❌ Insertion Order
-         * ❌ Sorted Order
-         *
-         * Instead, it maintains the Heap Property.
-         *
-         * Only the ROOT element (Highest Priority) is guaranteed
-         * to be correct.
-         *
-         * =====================================================================
+         * ==========================================================
+         *             Enhanced For Loop
+         * ==========================================================
          */
 
-        /*
-         * =====================================================================
-         * Demonstration 1 : Heap Ordering
-         * =====================================================================
-         */
-
-        PriorityQueue<Integer> heapQueue = new PriorityQueue<>();
-
-        System.out.println("\n========== Heap Ordering ==========\n");
-
-        heapQueue.add(50);
-        System.out.println("After adding 50 : " + heapQueue);
-
-        heapQueue.add(20);
-        System.out.println("After adding 20 : " + heapQueue);
-
-        heapQueue.add(10);
-        System.out.println("After adding 10 : " + heapQueue);
-
-        heapQueue.add(40);
-        System.out.println("After adding 40 : " + heapQueue);
-
-        heapQueue.add(30);
-        System.out.println("After adding 30 : " + heapQueue);
-
-        /*
-         * Expected Output (may vary slightly)
-         *
-         * [50]
-         * [20, 50]
-         * [10, 50, 20]
-         * [10, 40, 20, 50]
-         * [10, 30, 20, 50, 40]
-         *
-         * Important:
-         * This is NOT sorted order.
-         */
-
-        /*
-         * =====================================================================
-         * Demonstration 2 : Duplicate Elements
-         * =====================================================================
-         *
-         * PriorityQueue allows duplicate elements.
-         */
-
-        PriorityQueue<Integer> duplicateQueue =
+        PriorityQueue<Integer> traversal =
                 new PriorityQueue<>();
 
-        duplicateQueue.add(30);
-        duplicateQueue.add(10);
-        duplicateQueue.add(30);
-        duplicateQueue.add(20);
-        duplicateQueue.add(10);
+        traversal.addAll(
+                Arrays.asList(
+                        30, 10, 50, 20, 40));
 
-        System.out.println("\n======= Duplicate Elements =======\n");
+        System.out.println("Enhanced For Loop");
 
-        System.out.println(duplicateQueue);
+        for (Integer value : traversal) {
+
+            System.out.print(value + " ");
+
+        }
+
+        System.out.println();
 
         /*
-         * Duplicate values are allowed.
-         */
-
-        /*
-         * =====================================================================
-         * Demonstration 3 : Natural Ordering
-         * =====================================================================
+         * Note
          *
-         * By default,
-         * the smallest element gets the highest priority.
+         * Traversal does NOT guarantee
+         * priority order.
          */
 
-        PriorityQueue<Integer> naturalQueue =
-                new PriorityQueue<>();
+        System.out.println();
 
-        naturalQueue.add(80);
-        naturalQueue.add(25);
-        naturalQueue.add(60);
-        naturalQueue.add(5);
-        naturalQueue.add(40);
-
-        System.out.println("\n======= Natural Ordering =======\n");
-
-        System.out.println("Queue : " + naturalQueue);
-
-        System.out.println("Highest Priority : "
-                + naturalQueue.peek());
 
         /*
-         * Output
-         *
-         * Highest Priority = Smallest Element
+         * ==========================================================
+         *                  Iterator
+         * ==========================================================
          */
 
-        /*
-         * =====================================================================
-         * Demonstration 4 : Printing PriorityQueue
-         * =====================================================================
-         */
-
-        PriorityQueue<Integer> printQueue =
-                new PriorityQueue<>();
-
-        printQueue.add(100);
-        printQueue.add(50);
-        printQueue.add(25);
-        printQueue.add(75);
-        printQueue.add(10);
-
-        System.out.println("\n===== Printing PriorityQueue =====\n");
-
-        System.out.println(printQueue);
-
-        /*
-         * Many beginners expect
-         *
-         * [10, 25, 50, 75, 100]
-         *
-         * But PriorityQueue prints its INTERNAL HEAP.
-         *
-         * Therefore,
-         * only the first element is guaranteed
-         * to be the smallest.
-         */
-
-        /*
-         * =====================================================================
-         * Demonstration 5 : Iterator Order
-         * =====================================================================
-         */
-
-        System.out.println("\n========= Iterator Order =========\n");
+        System.out.println("Iterator");
 
         Iterator<Integer> iterator =
-                printQueue.iterator();
+                traversal.iterator();
 
         while (iterator.hasNext()) {
 
-            System.out.print(iterator.next() + " ");
+            System.out.print(
+                    iterator.next() + " ");
 
         }
 
-        System.out.println();
+        System.out.println("\n");
+
 
         /*
-         * Iterator does NOT return elements
-         * in sorted order.
+         * ==========================================================
+         *                 Spliterator
+         * ==========================================================
          */
+
+        System.out.println("Spliterator");
+
+        Spliterator<Integer> spliterator =
+                traversal.spliterator();
+
+        spliterator.forEachRemaining(
+                value ->
+                        System.out.print(
+                                value + " "));
+
+        System.out.println("\n");
+
 
         /*
-         * =====================================================================
-         * Demonstration 6 : Getting Sorted Output
-         * =====================================================================
-         *
-         * Correct way:
-         * Keep polling until the queue becomes empty.
+         * ==========================================================
+         *                  Stream API
+         * ==========================================================
          */
 
-        PriorityQueue<Integer> sortedQueue =
+        System.out.println("Stream");
+
+        traversal.stream()
+                .forEach(value ->
+                        System.out.print(
+                                value + " "));
+
+        System.out.println("\n");
+
+
+        /*
+         * ==========================================================
+         *          Internal Ordering Demonstration
+         * ==========================================================
+         */
+
+        PriorityQueue<Integer> internal =
                 new PriorityQueue<>();
 
-        sortedQueue.add(80);
-        sortedQueue.add(20);
-        sortedQueue.add(60);
-        sortedQueue.add(10);
-        sortedQueue.add(40);
+        internal.offer(100);
+        internal.offer(40);
+        internal.offer(80);
+        internal.offer(20);
+        internal.offer(60);
 
-        System.out.println("\n====== Sorted Output using poll() ======\n");
+        System.out.println("Internal Heap");
 
-        while (!sortedQueue.isEmpty()) {
-
-            System.out.print(sortedQueue.poll() + " ");
-
-        }
+        System.out.println(internal);
 
         System.out.println();
 
-        /*
-         * Output
-         *
-         * 10 20 40 60 80
-         */
+        System.out.println(
+                "Priority Removal");
 
-        /*
-         * =====================================================================
-         * Demonstration 7 : Null Handling
-         * =====================================================================
-         *
-         * PriorityQueue does NOT allow null values.
-         */
+        while (!internal.isEmpty()) {
 
-        PriorityQueue<Integer> nullQueue =
-                new PriorityQueue<>();
-
-        System.out.println("\n========== Null Handling ==========\n");
-
-        try {
-
-            nullQueue.add(null);
+            System.out.print(
+                    internal.poll() + " ");
 
         }
 
-        catch (NullPointerException exception) {
-
-            System.out.println("Exception : "
-                    + exception);
-
-        }
+        System.out.println("\n");
 
         /*
-         * Expected Output
-         *
-         * java.lang.NullPointerException
-         */
-
-        /*
-         * =====================================================================
-         * Demonstration 8 : Empty Queue Behaviour
-         * =====================================================================
-         */
-
-        PriorityQueue<Integer> emptyQueue =
-                new PriorityQueue<>();
-
-        System.out.println("\n======= Empty Queue Behaviour =======\n");
-
-        System.out.println("peek() : "
-                + emptyQueue.peek());
-
-        System.out.println("poll() : "
-                + emptyQueue.poll());
-
-        /*
-         * remove() and element() throw exceptions,
-         * so they are demonstrated safely.
-         */
-
-        try {
-
-            emptyQueue.remove();
-
-        }
-
-        catch (Exception exception) {
-
-            System.out.println("remove() : "
-                    + exception.getClass().getSimpleName());
-
-        }
-
-        try {
-
-            emptyQueue.element();
-
-        }
-
-        catch (Exception exception) {
-
-            System.out.println("element() : "
-                    + exception.getClass().getSimpleName());
-
-        }
-
-        /*
-         * =====================================================================
-         * PriorityQueue Behaviour Demonstration Completed
-         * =====================================================================
-         */
-
-        System.out.println("\n==============================================");
-        System.out.println("PriorityQueue Behaviour Completed");
-        System.out.println("==============================================\n");
-
-
-
-
-        /*
-         * =====================================================================
-         *                  Comparator & Custom Ordering
-         * =====================================================================
-         *
-         * By default,
-         * PriorityQueue follows Natural Ordering.
-         *
-         * Smallest Element = Highest Priority
-         *
-         * We can change this behaviour using:
-         *
-         * ✔ Comparator
-         * ✔ Comparable
-         *
-         * =====================================================================
-         */
-
-        /*
-         * =====================================================================
-         * Demonstration 1 : Max Heap
-         * =====================================================================
-         *
-         * Collections.reverseOrder() creates a Max Heap.
-         */
-
-        PriorityQueue<Integer> maxHeap2 =
-                new PriorityQueue<>(Collections.reverseOrder());
-
-        maxHeap2.add(10);
-        maxHeap2.add(50);
-        maxHeap2.add(20);
-        maxHeap2.add(80);
-        maxHeap2.add(40);
-
-        System.out.println("\n=========== Max Heap ===========\n");
-
-        System.out.println("Heap : " + maxHeap2);
-
-        System.out.println("Polling Elements");
-
-        while (!maxHeap2.isEmpty()) {
-
-            System.out.print(maxHeap2.poll() + " ");
-
-        }
-
-        System.out.println();
-
-        /*
-         * Expected Output
-         *
-         * 80 50 40 20 10
-         */
-
-        /*
-         * =====================================================================
-         * Demonstration 2 : Custom Comparator
-         * =====================================================================
-         *
-         * Elements are ordered according to the Comparator.
-         *
-         * Here,
-         * Larger numbers receive higher priority.
-         */
-
-        PriorityQueue<Integer> comparatorQueue =
-                new PriorityQueue<>((a, b) -> b - a);
-
-        comparatorQueue.add(25);
-        comparatorQueue.add(5);
-        comparatorQueue.add(40);
-        comparatorQueue.add(15);
-        comparatorQueue.add(30);
-
-        System.out.println("\n======= Custom Comparator =======\n");
-
-        while (!comparatorQueue.isEmpty()) {
-
-            System.out.print(comparatorQueue.poll() + " ");
-
-        }
-
-        System.out.println();
-
-        /*
-         * Output
-         *
-         * 40 30 25 15 5
-         */
-
-        /*
-         * =====================================================================
-         * Demonstration 3 : PriorityQueue of String
-         * =====================================================================
-         *
-         * Strings follow Lexicographical Ordering.
-         */
-
-        PriorityQueue<String> stringQueue =
-                new PriorityQueue<>();
-
-        stringQueue.add("Orange");
-        stringQueue.add("Apple");
-        stringQueue.add("Banana");
-        stringQueue.add("Mango");
-
-        System.out.println("\n======= String PriorityQueue =======\n");
-
-        while (!stringQueue.isEmpty()) {
-
-            System.out.print(stringQueue.poll() + " ");
-
-        }
-
-        System.out.println();
-
-        /*
-         * Output
-         *
-         * Apple
-         * Banana
-         * Mango
-         * Orange
-         */
-
-        /*
-         * =====================================================================
-         * Demonstration 4 : Custom Objects using Comparator
-         * =====================================================================
+         * ==========================================================
+         *             Custom Object Priority
+         * ==========================================================
          */
 
         class Student {
 
             int rollNo;
             String name;
-            int marks;
 
-            Student(int rollNo, String name, int marks) {
+            Student(int rollNo, String name) {
 
                 this.rollNo = rollNo;
                 this.name = name;
-                this.marks = marks;
 
             }
 
             @Override
             public String toString() {
 
-                return rollNo +
-                        " - " +
-                        name +
-                        " (" +
-                        marks +
-                        ")";
+                return rollNo + " - " + name;
 
             }
 
         }
 
-        /*
-         * Highest Marks = Highest Priority
-         */
-
-        PriorityQueue<Student> studentQueue =
+        PriorityQueue<Student> students =
                 new PriorityQueue<>(
-                        (student1, student2) ->
-                                Integer.compare(
-                                        student2.marks,
-                                        student1.marks
-                                )
-                );
+                        Comparator.comparingInt(
+                                s -> s.rollNo));
 
-        studentQueue.add(new Student(101, "Aman", 85));
-        studentQueue.add(new Student(102, "Riya", 92));
-        studentQueue.add(new Student(103, "Kabir", 76));
-        studentQueue.add(new Student(104, "Neha", 88));
+        students.offer(new Student(103, "Rahul"));
+        students.offer(new Student(101, "Aman"));
+        students.offer(new Student(102, "Neha"));
 
-        System.out.println("\n======= Student PriorityQueue =======\n");
+        System.out.println("Custom Object Priority");
 
-        while (!studentQueue.isEmpty()) {
+        while (!students.isEmpty()) {
 
-            System.out.println(studentQueue.poll());
+            System.out.println(
+                    students.poll());
 
         }
 
-        /*
-         * Output
-         *
-         * 102 - Riya (92)
-         * 104 - Neha (88)
-         * 101 - Aman (85)
-         * 103 - Kabir (76)
-         */
-
-        /*
-         * =====================================================================
-         * Demonstration 5 : Comparable vs Comparator
-         * =====================================================================
-         */
-
-        System.out.println("\n======= Comparable vs Comparator =======\n");
-
-        System.out.println("Comparable");
-
-        System.out.println(
-                "-> Defines Natural Ordering using compareTo()"
-        );
-
         System.out.println();
 
-        System.out.println("Comparator");
-
-        System.out.println(
-                "-> Defines Custom Ordering using compare()"
-        );
 
         /*
-         * Summary
-         *
-         * Comparable
-         * -----------------------------
-         * Implemented inside the class.
-         *
-         * Only one Natural Ordering.
-         *
-         * Comparator
-         * -----------------------------
-         * Implemented outside the class.
-         *
-         * Multiple custom orderings possible.
+         * ==========================================================
+         *          Task Scheduling Example
+         * ==========================================================
          */
 
-        /*
-         * =====================================================================
-         * Demonstration 6 : Multiple Ordering Strategies
-         * =====================================================================
-         */
-
-        System.out.println("\n======= Multiple Comparators =======\n");
-
-        PriorityQueue<Integer> ascending =
+        PriorityQueue<Integer> tasks =
                 new PriorityQueue<>();
 
-        PriorityQueue<Integer> descending =
-                new PriorityQueue<>(Collections.reverseOrder());
+        tasks.offer(3);
+        tasks.offer(1);
+        tasks.offer(5);
+        tasks.offer(2);
+        tasks.offer(4);
 
-        ascending.addAll(Arrays.asList(40, 10, 30, 20));
+        System.out.println("Task Scheduling");
 
-        descending.addAll(Arrays.asList(40, 10, 30, 20));
+        while (!tasks.isEmpty()) {
 
-        System.out.print("Ascending  : ");
-
-        while (!ascending.isEmpty()) {
-
-            System.out.print(ascending.poll() + " ");
+            System.out.println(
+                    "Executing Priority : "
+                            + tasks.poll());
 
         }
 
         System.out.println();
 
-        System.out.print("Descending : ");
 
-        while (!descending.isEmpty()) {
+        /*
+         * ==========================================================
+         *         Hospital Emergency Example
+         * ==========================================================
+         */
 
-            System.out.print(descending.poll() + " ");
+        PriorityQueue<String> patients =
+                new PriorityQueue<>();
+
+        patients.offer("Critical");
+        patients.offer("Normal");
+        patients.offer("Emergency");
+        patients.offer("Serious");
+
+        System.out.println("Hospital Queue");
+
+        while (!patients.isEmpty()) {
+
+            System.out.println(
+                    patients.poll());
 
         }
 
         System.out.println();
 
         /*
-         * =====================================================================
-         * Comparator Demonstration Completed
-         * =====================================================================
+         * Note
+         *
+         * Actual hospitals usually use
+         * a custom Comparator instead of
+         * String ordering.
          */
 
-        System.out.println("\n===========================================");
-        System.out.println("Comparator Demonstration Completed");
-        System.out.println("===========================================\n");
+
+        /*
+         * ==========================================================
+         *           CPU Process Scheduling
+         * ==========================================================
+         */
+
+        PriorityQueue<Integer> cpu =
+                new PriorityQueue<>();
+
+        cpu.offer(15);
+        cpu.offer(5);
+        cpu.offer(30);
+        cpu.offer(10);
+
+        System.out.println("CPU Scheduling");
+
+        while (!cpu.isEmpty()) {
+
+            System.out.println(
+                    "Executing : "
+                            + cpu.poll());
+
+        }
+
+        System.out.println();
 
 
+        /*
+         * ==========================================================
+         *           Priority Queue Properties
+         * ==========================================================
+         */
+
+        PriorityQueue<Integer> properties =
+                new PriorityQueue<>();
+
+        properties.offer(50);
+        properties.offer(10);
+        properties.offer(40);
+        properties.offer(20);
+
+        System.out.println("Properties");
+
+        System.out.println(
+                "Size : "
+                        + properties.size());
+
+        System.out.println(
+                "Contains 20 : "
+                        + properties.contains(20));
+
+        System.out.println(
+                "Is Empty : "
+                        + properties.isEmpty());
+
+        properties.clear();
+
+        System.out.println(
+                "After clear() : "
+                        + properties);
+
+        System.out.println();
 
 
+        /*
+         * ==========================================================
+         *             Performance Notes
+         * ==========================================================
+         */
 
+        System.out.println("Performance");
+
+        System.out.println(
+                "Insertion : O(log n)");
+
+        System.out.println(
+                "Deletion : O(log n)");
+
+        System.out.println(
+                "Peek : O(1)");
+
+        System.out.println(
+                "Internal Structure : Binary Min Heap");
+
+        System.out.println(
+                "Random Access : Not Supported");
+
+        System.out.println(
+                "Insertion Order : Not Maintained");
+
+        System.out.println();
+
+
+        /*
+         * ==========================================================
+         *              Best Practices
+         * ==========================================================
+         */
+
+        System.out.println("Best Practices");
+
+        System.out.println(
+                "✔ Use PriorityQueue when priority matters.");
+
+        System.out.println(
+                "✔ Use Comparator for custom priority.");
+
+        System.out.println(
+                "✔ Do not expect sorted iteration.");
+
+        System.out.println(
+                "✔ Use poll() to retrieve elements in priority order.");
+
+        System.out.println(
+                "✔ Never insert null values.");
+
+        System.out.println();
+
+
+        /*
+         * ==========================================================
+         *                   Summary
+         * ==========================================================
+         */
+
+        System.out.println("===== Summary =====");
+
+        System.out.println(
+                "Implementation : "
+                        + pq1.getClass().getSimpleName());
+
+        System.out.println(
+                "Internal Structure : Binary Min Heap");
+
+        System.out.println(
+                "Natural Ordering : Yes");
+
+        System.out.println(
+                "Custom Comparator : Supported");
+
+        System.out.println(
+                "Duplicate Elements : Allowed");
+
+        System.out.println(
+                "Null Elements : Not Allowed");
+
+        System.out.println(
+                "Insertion Order : Not Maintained");
+
+        System.out.println(
+                "Thread Safe : No");
+
+        System.out.println(
+                "PriorityQueue demonstration completed successfully.");
     }
-}
+}   

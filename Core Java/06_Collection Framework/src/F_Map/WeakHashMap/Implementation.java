@@ -400,25 +400,25 @@ public class Implementation {
          * ==========================================================
          */
 
-        WeakHashMap<Integer, String> languageMap =
+        WeakHashMap<Integer, String> languageMap2 =
                 new WeakHashMap<>();
 
-        languageMap.put(1, "Java");
-        languageMap.put(2, "Python");
-        languageMap.put(3, "Spring");
+        languageMap2.put(1, "Java");
+        languageMap2.put(2, "Python");
+        languageMap2.put(3, "Spring");
 
         @SuppressWarnings("unchecked")
 
         WeakHashMap<Integer, String> cloned =
 
                 (WeakHashMap<Integer, String>)
-                        languageMap.clone();
+                        languageMap2.clone();
 
         System.out.println("\nclone()");
 
         System.out.println("Original");
 
-        System.out.println(languageMap);
+        System.out.println(languageMap2);
 
         System.out.println("\nClone");
 
@@ -431,7 +431,7 @@ public class Implementation {
 
         System.out.println("Original");
 
-        System.out.println(languageMap);
+        System.out.println(languageMap2);
 
         System.out.println("\nClone");
 

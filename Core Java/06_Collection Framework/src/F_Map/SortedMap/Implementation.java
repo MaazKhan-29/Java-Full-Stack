@@ -1,4 +1,4 @@
-package F_Map.SortedMap.NavigableMap_TreeMap;
+package F_Map.SortedMap;
 
 import java.util.*;
 
