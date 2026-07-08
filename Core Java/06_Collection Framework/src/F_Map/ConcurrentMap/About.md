@@ -10,7 +10,7 @@
 
 4. ConcurrentMap Implementation
 
-    * ConcurrentHashMap
+   * ConcurrentHashMap
 
 5. Difference Between Map and ConcurrentMap
 
@@ -18,42 +18,42 @@
 
    **Map Methods (Inherited)**
 
-    * put()
-    * putAll()
-    * get()
-    * remove()
-    * replace()
-    * containsKey()
-    * containsValue()
-    * keySet()
-    * values()
-    * entrySet()
-    * size()
-    * isEmpty()
-    * clear()
+   * put()
+   * putAll()
+   * get()
+   * remove()
+   * replace()
+   * containsKey()
+   * containsValue()
+   * keySet()
+   * values()
+   * entrySet()
+   * size()
+   * isEmpty()
+   * clear()
 
    **ConcurrentMap Methods**
 
-    * putIfAbsent()
-    * remove(key, value)
-    * replace(key, value)
-    * replace(key, oldValue, newValue)
-    * compute()
-    * computeIfAbsent()
-    * computeIfPresent()
-    * merge()
-    * forEach()
-    * replaceAll()
-    * getOrDefault()
+   * putIfAbsent()
+   * remove(key, value)
+   * replace(key, value)
+   * replace(key, oldValue, newValue)
+   * compute()
+   * computeIfAbsent()
+   * computeIfPresent()
+   * merge()
+   * forEach()
+   * replaceAll()
+   * getOrDefault()
 
    **ConcurrentHashMap Specific Methods**
 
-    * mappingCount()
-    * newKeySet()
-    * newKeySet(int initialCapacity)
-    * keySet(V mappedValue)
-    * search()
-    * reduce()
+   * mappingCount()
+   * newKeySet()
+   * newKeySet(int initialCapacity)
+   * keySet(V mappedValue)
+   * search()
+   * reduce()
 
    *Overall ConcurrentMap Method Hierarchy*
 
@@ -61,27 +61,27 @@
 
 7. Detailed ConcurrentMap Methods
 
-    1. putIfAbsent()
-    2. remove(key, value)
-    3. replace(key, value)
-    4. replace(key, oldValue, newValue)
-    5. compute()
-    6. computeIfAbsent()
-    7. computeIfPresent()
-    8. merge()
-    9. forEach()
-    10. replaceAll()
-    11. getOrDefault()
+   1. putIfAbsent()
+   2. remove(key, value)
+   3. replace(key, value)
+   4. replace(key, oldValue, newValue)
+   5. compute()
+   6. computeIfAbsent()
+   7. computeIfPresent()
+   8. merge()
+   9. forEach()
+   10. replaceAll()
+   11. getOrDefault()
 
 8. Ways to Traverse a ConcurrentMap
 
-    * entrySet()
-    * keySet()
-    * values()
-    * Iterator
-    * Enhanced For Loop
-    * forEach()
-    * Stream API
+   * entrySet()
+   * keySet()
+   * values()
+   * Iterator
+   * Enhanced For Loop
+   * forEach()
+   * Stream API
 
 9. Interview Questions
 

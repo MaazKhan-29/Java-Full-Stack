@@ -2,6 +2,7 @@ package F_Map.ConcurrentMap.ConcurrentHashMap;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 public class Implementation {
 
@@ -658,7 +659,7 @@ public class Implementation {
          * ==========================================================
          */
 
-        Map.Entry<Integer, String> entry =
+        Map.Entry<Integer, String> entry1 =
                 searchDemo.searchEntries(
 
                         1,
@@ -673,7 +674,7 @@ public class Implementation {
 
         System.out.println("\nsearchEntries()");
 
-        System.out.println(entry);
+        System.out.println(entry1);
 
         /*
          * Searches complete
@@ -1931,6 +1932,3 @@ class Employee {
  *
  * ==========================================================
  */
-
-
-

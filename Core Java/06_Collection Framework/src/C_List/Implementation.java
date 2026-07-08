@@ -367,16 +367,16 @@ public class Implementation {
 
         // Creates an immutable (read-only) List.
 
-        System.out.println("\nList.of()");
+                System.out.println("\nList.of()");
 
-        List<String> immutableList = List.of(
-                "Java",
-                "Python",
-                "C++",
-                "JavaScript"
-        );
+                List<String> immutableList = List.of(
+                        "Java",
+                        "Python",
+                        "C++",
+                        "JavaScript"
+                );
 
-        System.out.println("Immutable List : " + immutableList);
+                System.out.println("Immutable List : " + immutableList);
 
         // immutableList.add("PHP");      // UnsupportedOperationException
         // immutableList.remove(0);       // UnsupportedOperationException
