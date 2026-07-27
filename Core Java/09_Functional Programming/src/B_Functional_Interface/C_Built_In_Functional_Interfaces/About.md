@@ -1,291 +1,373 @@
-# Built-in Functional Interfaces
+# Built-in Functional Interfaces in Java
 
-## Introduction
-
-Built-in Functional Interfaces are predefined Functional Interfaces provided by Java in the **`java.util.function`** package.
-
-They were introduced in **Java 8** to support **Lambda Expressions**, **Method References**, **Stream API**, and **Functional Programming**.
-
-Instead of creating custom Functional Interfaces for common operations, Java provides a standard set of reusable interfaces that cover most development scenarios.
+> A complete guide to `java.util.function` package interfaces.
 
 ---
 
-# Why Were Built-in Functional Interfaces Introduced?
+## Table of Contents
 
-Before Java 8, developers frequently created custom Functional Interfaces for simple tasks.
+- [Overview](#overview)
+- [Core Interfaces](#core-interfaces)
+  - [Consumer](#consumer)
+  - [Supplier](#supplier)
+  - [Function](#function)
+  - [Predicate](#predicate)
+  - [UnaryOperator](#unaryoperator)
+- [Bi-Interfaces (Two Arguments)](#bi-interfaces-two-arguments)
+- [Primitive Specializations](#primitive-specializations)
+- [Common Combinators](#common-combinators)
+- [Quick Reference Table](#quick-reference-table)
 
-Example:
+---
+
+## Overview
+
+Java 8 introduced the `java.util.function` package containing **43 functional interfaces** designed for common use cases. These eliminate the need to write custom functional interfaces for most scenarios.
+
+```java
+import java.util.function.*;
+```
+
+---
+
+## Core Interfaces
+
+### Consumer
+
+**Takes one argument, returns nothing.**
 
 ```java
 @FunctionalInterface
-interface Addition {
-
-    int add(int a, int b);
-
+public interface Consumer<T> {
+    void accept(T t);
 }
 ```
 
-Similarly,
+**Examples:**
+
+```java
+// Print each element
+Consumer<String> printer = s -> System.out.println(s);
+printer.accept("Hello World");  // Hello World
+
+// Used with collections
+List<String> names = Arrays.asList("Alice", "Bob");
+names.forEach(name -> System.out.println(name));
+names.forEach(System.out::println);  // Method reference
+```
+
+**Chaining:**
+
+```java
+Consumer<String> printUpper = s -> System.out.println(s.toUpperCase());
+Consumer<String> printLength = s -> System.out.println("Length: " + s.length());
+
+// Execute both
+Consumer<String> combined = printUpper.andThen(printLength);
+combined.accept("Hello");
+// Output:
+// HELLO
+// Length: 5
+```
+
+---
+
+### Supplier
+
+**Takes no arguments, returns a value.**
 
 ```java
 @FunctionalInterface
-interface Printer {
-
-    void print(String message);
-
+public interface Supplier<T> {
+    T get();
 }
 ```
 
-and
+**Examples:**
+
+```java
+// Generate random numbers
+Supplier<Double> random = () -> Math.random();
+System.out.println(random.get());  // e.g., 0.734...
+
+// Lazy initialization
+Supplier<List<String>> listFactory = () -> new ArrayList<>();
+List<String> list = listFactory.get();
+
+// Factory pattern
+Supplier<LocalDate> today = () -> LocalDate.now();
+```
+
+---
+
+### Function
+
+**Takes one argument, returns a result.** Transforms input to output.
 
 ```java
 @FunctionalInterface
-interface Validator {
-
-    boolean check(int age);
-
+public interface Function<T, R> {
+    R apply(T t);
 }
 ```
 
-Although these interfaces perform common operations, developers had to create them repeatedly in different projects.
-
-This resulted in:
-
-- Duplicate code
-- Reduced code reusability
-- Lack of standardization
-- Increased maintenance
-
-To solve this problem, Java introduced a collection of predefined Functional Interfaces inside the **`java.util.function`** package.
-
----
-
-# What Are Built-in Functional Interfaces?
-
-Built-in Functional Interfaces are **predefined interfaces** that represent common programming operations such as:
-
-- Supplying values
-- Consuming values
-- Testing conditions
-- Transforming values
-
-Instead of creating custom interfaces, developers can directly use these standard interfaces.
-
----
-
-# Package
-
-All Built-in Functional Interfaces are available in:
+**Examples:**
 
 ```java
-java.util.function
+// Convert String to Integer
+Function<String, Integer> length = s -> s.length();
+System.out.println(length.apply("Java"));  // 4
+
+// Parse string to int
+Function<String, Integer> parseInt = Integer::parseInt;
+System.out.println(parseInt.apply("42"));  // 42
+
+// Used in Streams
+List<String> names = Arrays.asList("Alice", "Bob", "Charlie");
+List<Integer> lengths = names.stream()
+    .map(s -> s.length())     // Function<String, Integer>
+    .collect(Collectors.toList());
+// [5, 3, 7]
 ```
 
-Example:
+**Chaining:**
 
 ```java
-import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
+Function<String, Integer> length = s -> s.length();
+Function<Integer, Integer> square = n -> n * n;
+
+// Compose: square(length(input))
+Function<String, Integer> lengthThenSquare = length.andThen(square);
+System.out.println(lengthThenSquare.apply("Hello"));  // 25 (5²)
+
+// Compose: length(square(input)) - note: types must match!
+// Function<Integer, Integer> composed = square.compose(length); // Won't compile - wrong types
 ```
 
 ---
 
-# Why Use Built-in Functional Interfaces?
+### Predicate
 
-They provide standard implementations for common programming tasks.
-
-Advantages include:
-
-- Less code
-- Better readability
-- Improved reusability
-- Standardized APIs
-- Better compatibility with Stream API
-- Better integration with modern Java libraries
-
----
-
-# Classification
-
-The Built-in Functional Interfaces are grouped into four main families.
-
-```
-Built-in Functional Interfaces
-│
-├── Supplier Family
-├── Consumer Family
-├── Predicate Family
-└── Function Family
-```
-
-Each family is designed for a specific type of operation.
-
----
-
-# Supplier Family
-
-Purpose:
-
-Provide (supply) data.
-
-Characteristics:
-
-- No input
-- Returns a value
-
-Example:
-
-```
-() -> value
-```
-
----
-
-# Consumer Family
-
-Purpose:
-
-Consume data.
-
-Characteristics:
-
-- Takes input
-- Returns nothing
-
-Example:
-
-```
-value -> { }
-```
-
----
-
-# Predicate Family
-
-Purpose:
-
-Test a condition.
-
-Characteristics:
-
-- Takes input
-- Returns boolean
-
-Example:
-
-```
-value -> true/false
-```
-
----
-
-# Function Family
-
-Purpose:
-
-Transform data.
-
-Characteristics:
-
-- Takes input
-- Returns output
-
-Example:
-
-```
-input -> output
-```
-
----
-
-# Generic Type Parameters
-
-Most Built-in Functional Interfaces use Java Generics.
-
-Common type parameters are:
-
-| Type | Meaning |
-|------|---------|
-| T | Input Type |
-| U | Second Input Type |
-| R | Return Type |
-
-Example:
+**Takes one argument, returns boolean.** Tests a condition.
 
 ```java
-Function<String, Integer>
+@FunctionalInterface
+public interface Predicate<T> {
+    boolean test(T t);
+}
 ```
 
-Here,
+**Examples:**
 
-- `String` → Input (`T`)
-- `Integer` → Return (`R`)
+```java
+// Check if string is not empty
+Predicate<String> notEmpty = s -> s != null && !s.isEmpty();
+System.out.println(notEmpty.test("Hello"));  // true
+System.out.println(notEmpty.test(""));       // false
 
----
+// Check if number is even
+Predicate<Integer> isEven = n -> n % 2 == 0;
+System.out.println(isEven.test(4));  // true
 
-# Real-World Applications
+// Used in Streams
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6);
+List<Integer> evens = numbers.stream()
+    .filter(n -> n % 2 == 0)  // Predicate<Integer>
+    .collect(Collectors.toList());
+// [2, 4, 6]
+```
 
-Built-in Functional Interfaces are extensively used in:
+**Logical Operations:**
 
-- Stream API
-- Collections Framework
-- Comparator
-- Optional
-- CompletableFuture
-- Event Handling
-- Spring Framework
-- Spring Boot
-- Reactive Programming
+```java
+Predicate<Integer> isPositive = n -> n > 0;
+Predicate<Integer> isLessThanTen = n -> n < 10;
 
----
+// AND
+Predicate<Integer> between = isPositive.and(isLessThanTen);
+System.out.println(between.test(5));   // true
+System.out.println(between.test(15));  // false
 
-# Advantages
+// OR
+Predicate<Integer> isZeroOrPositive = isPositive.or(n -> n == 0);
 
-- Reduces boilerplate code
-- Eliminates unnecessary custom interfaces
-- Encourages code reuse
-- Improves readability
-- Simplifies Functional Programming
-- Integrates seamlessly with Java APIs
-
----
-
-# Common Built-in Functional Interfaces
-
-| Interface | Purpose |
-|-----------|---------|
-| Supplier | Supplies data |
-| Consumer | Consumes data |
-| Predicate | Tests conditions |
-| Function | Transforms data |
-| BiConsumer | Consumes two values |
-| BiPredicate | Tests two values |
-| BiFunction | Transforms two values |
-| UnaryOperator | Operates on one value of the same type |
-| BinaryOperator | Operates on two values of the same type |
+// NEGATE
+Predicate<Integer> isNotPositive = isPositive.negate();
+System.out.println(isNotPositive.test(-5));  // true
+```
 
 ---
 
-# Interview Points
+### UnaryOperator
 
-- Introduced in Java 8.
-- Available in the `java.util.function` package.
-- Designed to work with Lambda Expressions and Method References.
-- Reduce the need for custom Functional Interfaces.
-- Widely used in Streams, Collections, and Spring applications.
-- Grouped into four major families:
-    - Supplier
-    - Consumer
-    - Predicate
-    - Function
+**Takes one argument, returns the same type.** Special case of `Function<T, T>`.
+
+```java
+@FunctionalInterface
+public interface UnaryOperator<T> extends Function<T, T> {
+}
+```
+
+**Examples:**
+
+```java
+// Double the number
+UnaryOperator<Integer> doubleIt = n -> n * 2;
+System.out.println(doubleIt.apply(5));  // 10
+
+// Uppercase string
+UnaryOperator<String> toUpper = s -> s.toUpperCase();
+System.out.println(toUpper.apply("hello"));  // HELLO
+
+// Used with List.replaceAll
+List<Integer> numbers = new ArrayList<>(Arrays.asList(1, 2, 3));
+numbers.replaceAll(n -> n * n);  // UnaryOperator<Integer>
+// [1, 4, 9]
+```
 
 ---
 
-# Key Takeaways
+## Bi-Interfaces (Two Arguments)
 
-- Built-in Functional Interfaces are predefined Functional Interfaces provided by Java.
-- They eliminate the need to create custom Functional Interfaces for common operations.
-- They are the foundation of Functional Programming in Java.
-- Understanding these interfaces is essential for mastering Lambda Expressions, Method References, and the Stream API.
+When you need to accept **two arguments**:
+
+| Interface | Signature | Purpose |
+|-----------|-----------|---------|
+| `BiConsumer<T, U>` | `void accept(T t, U u)` | Consumes two values |
+| `BiFunction<T, U, R>` | `R apply(T t, U u)` | Transforms two inputs to one output |
+| `BiPredicate<T, U>` | `boolean test(T t, U u)` | Tests condition on two values |
+| `BinaryOperator<T>` | `T apply(T t1, T t2)` | Two inputs, same type output |
+
+**Examples:**
+
+```java
+// BiConsumer
+BiConsumer<String, Integer> printRepeated = (s, n) -> {
+    for (int i = 0; i < n; i++) System.out.println(s);
+};
+printRepeated.accept("Hi", 3);  // Prints "Hi" 3 times
+
+// BiFunction
+BiFunction<Integer, Integer, Integer> add = (a, b) -> a + b;
+System.out.println(add.apply(5, 3));  // 8
+
+// BiPredicate
+BiPredicate<String, String> startsWith = (str, prefix) -> str.startsWith(prefix);
+System.out.println(startsWith.test("Hello", "He"));  // true
+
+// BinaryOperator
+BinaryOperator<Integer> multiply = (a, b) -> a * b;
+System.out.println(multiply.apply(4, 5));  // 20
+
+// Used in Streams reduction
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+int sum = numbers.stream()
+    .reduce(0, (a, b) -> a + b);  // BinaryOperator<Integer>
+```
+
+---
+
+## Primitive Specializations
+
+To avoid **autoboxing overhead** (e.g., `int` → `Integer` → `int`), Java provides primitive versions:
+
+### Int Specializations
+
+```java
+// Instead of Function<Integer, String> (boxes int)
+IntFunction<String> intToString = n -> "Number: " + n;
+System.out.println(intToString.apply(42));  // Number: 42
+
+// Instead of Predicate<Integer>
+IntPredicate isEven = n -> n % 2 == 0;
+System.out.println(isEven.test(4));  // true
+
+// Instead of Consumer<Integer>
+IntConsumer printInt = n -> System.out.println(n);
+printInt.accept(100);  // 100
+
+// Instead of Supplier<Integer>
+IntSupplier randomInt = () -> new Random().nextInt(100);
+System.out.println(randomInt.getAsInt());
+
+// UnaryOperator for int
+IntUnaryOperator square = n -> n * n;
+System.out.println(square.applyAsInt(5));  // 25
+```
+
+### Complete Primitive Matrix
+
+| Primitive | Consumer | Supplier | Function | Predicate | UnaryOp |
+|-----------|----------|----------|----------|-----------|---------|
+| `int` | `IntConsumer` | `IntSupplier` | `IntFunction<R>` | `IntPredicate` | `IntUnaryOperator` |
+| `long` | `LongConsumer` | `LongSupplier` | `LongFunction<R>` | `LongPredicate` | `LongUnaryOperator` |
+| `double` | `DoubleConsumer` | `DoubleSupplier` | `DoubleFunction<R>` | `DoublePredicate` | `DoubleUnaryOperator` |
+
+### To/From Primitive Conversions
+
+```java
+// Convert int to long
+IntToLongFunction intToLong = n -> n * 1000L;
+
+// Convert int to double
+IntToDoubleFunction intToDouble = n -> n * 1.5;
+
+// Convert double to int
+DoubleToIntFunction doubleToInt = d -> (int) d;
+
+// Object to primitive
+ToIntFunction<String> length = s -> s.length();
+System.out.println(length.applyAsInt("Hello"));  // 5
+```
+
+---
+
+## Common Combinators
+
+```java
+// Function chaining
+Function<String, Integer> parse = Integer::parseInt;
+Function<Integer, Integer> square = n -> n * n;
+
+// andThen: parse first, then square
+Function<String, Integer> parseThenSquare = parse.andThen(square);
+System.out.println(parseThenSquare.apply("5"));  // 25
+
+// compose: square first, then... (types must align)
+// Function<Integer, String> composed = parse.compose(square); // ❌ Type mismatch
+
+// Predicate combinations
+Predicate<Integer> isPositive = n -> n > 0;
+Predicate<Integer> isEven = n -> n % 2 == 0;
+
+Predicate<Integer> isPositiveAndEven = isPositive.and(isEven);
+Predicate<Integer> isNotPositive = isPositive.negate();
+```
+
+---
+
+## Quick Reference Table
+
+| Interface | Input | Output | Method | Use Case |
+|-----------|-------|--------|--------|----------|
+| `Consumer<T>` | `T` | `void` | `accept(T)` | Side effects (print, log, save) |
+| `Supplier<T>` | — | `T` | `get()` | Factory, lazy init |
+| `Function<T, R>` | `T` | `R` | `apply(T)` | Transform, map |
+| `Predicate<T>` | `T` | `boolean` | `test(T)` | Filter, validate |
+| `UnaryOperator<T>` | `T` | `T` | `apply(T)` | Modify in place |
+| `BiConsumer<T, U>` | `T, U` | `void` | `accept(T, U)` | Two-arg side effects |
+| `BiFunction<T, U, R>` | `T, U` | `R` | `apply(T, U)` | Combine two values |
+| `BiPredicate<T, U>` | `T, U` | `boolean` | `test(T, U)` | Two-arg validation |
+| `BinaryOperator<T>` | `T, T` | `T` | `apply(T, T)` | Reduce, aggregate |
+
+---
+
+## Resources
+
+- [Java 8 java.util.function Package](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html)
+
+---
+
+## License
+
+This documentation is provided as-is for educational purposes.

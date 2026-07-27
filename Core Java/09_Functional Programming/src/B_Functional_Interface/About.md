@@ -1,223 +1,281 @@
-# Functional Interface
+# Functional Interfaces in Java
 
-## Introduction
-
-A **Functional Interface** is an interface that contains **exactly one abstract method (SAM - Single Abstract Method)**. It may contain any number of **default**, **static**, and **private** methods because these methods are **not abstract**.
-
-Functional Interfaces were introduced in **Java 8** to support **Lambda Expressions** and **Method References**, enabling developers to write concise, readable, and functional-style code.
+> Understanding the foundation of lambda expressions in Java.
 
 ---
 
-# Why Was Functional Interface Introduced?
+## Table of Contents
 
-Before Java 8, implementing an interface—even one with only a single method—required writing a separate class or an anonymous class. This resulted in a large amount of boilerplate code.
+- [What is a Functional Interface?](#what-is-a-functional-interface)
+- [The `@FunctionalInterface` Annotation](#the-functionalinterface-annotation)
+- [Rules & Constraints](#rules--constraints)
+- [Creating Custom Functional Interfaces](#creating-custom-functional-interfaces)
+- [Default and Static Methods](#default-and-static-methods)
+- [Common Examples](#common-examples)
+- [Quick Reference](#quick-reference)
 
-Example:
+---
+
+## What is a Functional Interface?
+
+A **Functional Interface** is an interface that contains **exactly one abstract method**. It can have any number of `default` and `static` methods.
+
+Functional interfaces are the **target type** for lambda expressions and method references. When you write a lambda, the compiler matches it to a functional interface.
 
 ```java
-Runnable r = new Runnable() {
-    @Override
-    public void run() {
-        System.out.println("Running...");
-    }
-};
-```
+// This is a functional interface
+public interface Runnable {
+    void run();  // Only ONE abstract method
+}
 
-Although the developer only wanted to define the implementation of the `run()` method, Java required writing an entire anonymous class.
-
-To solve this problem, Java 8 introduced:
-
-- Functional Interfaces
-- Lambda Expressions
-- Method References
-
-Together, they significantly reduced boilerplate code and improved readability.
-
----
-
-# Definition
-
-A **Functional Interface** is an interface that contains **exactly one abstract method**.
-
-The single abstract method is commonly called the **SAM (Single Abstract Method)**.
-
-A Functional Interface may also contain:
-
-- Default methods
-- Static methods
-- Private methods (Java 9+)
-
-These methods are **not counted** as abstract methods.
-
----
-
-# Characteristics
-
-- Contains exactly one abstract method.
-- Can contain multiple default methods.
-- Can contain multiple static methods.
-- Can contain private methods (Java 9+).
-- Supports Lambda Expressions.
-- Supports Method References.
-- Can be annotated using `@FunctionalInterface`.
-- Can extend another interface, provided only one abstract method exists overall.
-
----
-
-# @FunctionalInterface Annotation
-
-Java provides the `@FunctionalInterface` annotation to indicate that an interface is intended to be a Functional Interface.
-
-Although this annotation is optional, it is highly recommended because the compiler verifies that the interface contains exactly one abstract method.
-
-Example:
-
-```java
-@FunctionalInterface
-interface Calculator {
-
-    int add(int a, int b);
-
+// This is also a functional interface
+public interface Comparator<T> {
+    int compare(T o1, T o2);  // Only ONE abstract method
 }
 ```
 
-If another abstract method is added, the compiler generates an error.
+### Why Do We Need Them?
+
+Lambda expressions don't have a type by themselves. They need a **target type** — and that target type is always a functional interface.
+
+```java
+// The lambda () -> System.out.println("Hello") 
+// is assigned to the functional interface Runnable
+Runnable task = () -> System.out.println("Hello");
+```
 
 ---
 
-# Rules
+## The `@FunctionalInterface` Annotation
 
-A Functional Interface:
+The `@FunctionalInterface` annotation is **optional** but **highly recommended**. It serves two purposes:
 
-- Must contain exactly one abstract method.
-- May contain any number of default methods.
-- May contain any number of static methods.
-- May contain private methods (Java 9+).
-- May inherit methods from the `Object` class.
-- Can be implemented using:
-    - A concrete class
-    - An anonymous class
-    - A Lambda Expression
-    - A Method Reference
-
----
-
-# Valid Functional Interface
+1. **Documentation** — Clearly signals the interface is meant for lambdas
+2. **Compiler Check** — Prevents accidental addition of a second abstract method
 
 ```java
 @FunctionalInterface
-interface Demo {
-
-    void show();
-
-    default void display() {
-        System.out.println("Default");
-    }
-
-    static void print() {
-        System.out.println("Static");
-    }
-
+public interface Calculator {
+    int operate(int a, int b);
 }
 ```
 
-Reason:
-
-- One abstract method ✔
-- One default method ✔
-- One static method ✔
-
----
-
-# Invalid Functional Interface
+### What Happens If You Break the Rule?
 
 ```java
 @FunctionalInterface
-interface Demo {
-
-    void show();
-
-    void display();
-
+public interface BrokenInterface {
+    void methodOne();
+    void methodTwo();  // ❌ Compilation Error!
+                       // "Multiple non-overriding abstract methods found"
 }
 ```
 
-Reason:
+---
 
-Two abstract methods are present.
+## Rules & Constraints
 
-Compiler Error:
+| Rule | Description |
+|------|-------------|
+| **One Abstract Method** | Must contain exactly one abstract method |
+| **Default Methods OK** | Can have any number of `default` methods |
+| **Static Methods OK** | Can have any number of `static` methods |
+| **Object Methods OK** | Methods from `Object` class (like `toString()`) don't count |
+| **Inheritance** | An interface extending a functional interface remains functional IF it doesn't add new abstract methods |
 
+### Object Methods Don't Count
+
+```java
+@FunctionalInterface
+public interface CustomInterface {
+    void doWork();  // The ONE abstract method
+
+    // These don't count toward the abstract method limit
+    String toString();        // From Object
+    boolean equals(Object o); // From Object
+    int hashCode();           // From Object
+}
 ```
-Unexpected @FunctionalInterface annotation
-Demo is not a functional interface
+
+### Inheriting Functional Interfaces
+
+```java
+@FunctionalInterface
+public interface BaseOperation {
+    int calculate(int a, int b);
+}
+
+// Still functional - no new abstract method added
+@FunctionalInterface
+public interface AdvancedOperation extends BaseOperation {
+    default void printResult(int result) {
+        System.out.println("Result: " + result);
+    }
+}
 ```
 
 ---
 
-# Functional Interface vs Normal Interface
+## Creating Custom Functional Interfaces
 
-| Feature | Normal Interface | Functional Interface |
-|----------|------------------|----------------------|
-| Abstract Methods | One or More | Exactly One |
-| Default Methods | Yes | Yes |
-| Static Methods | Yes | Yes |
-| Private Methods | Yes (Java 9+) | Yes (Java 9+) |
-| Lambda Support | No | Yes |
+### Example 1: Simple Calculator
 
----
+```java
+@FunctionalInterface
+public interface Calculator {
+    int operate(int a, int b);
+}
 
-# Common Functional Interfaces
+// Usage
+Calculator add = (a, b) -> a + b;
+Calculator subtract = (a, b) -> a - b;
+Calculator multiply = (a, b) -> a * b;
 
-Java provides several built-in Functional Interfaces in the `java.util.function` package.
+System.out.println(add.operate(10, 5));      // 15
+System.out.println(subtract.operate(10, 5)); // 5
+System.out.println(multiply.operate(10, 5));  // 50
+```
 
-Examples:
+### Example 2: String Transformer
 
-- Function
-- Predicate
-- Consumer
-- Supplier
-- UnaryOperator
-- BinaryOperator
-- BiFunction
-- BiPredicate
-- BiConsumer
+```java
+@FunctionalInterface
+public interface StringTransformer {
+    String transform(String input);
+}
 
-Each of these is discussed separately in the **Built_In_Functional_Interfaces** folder.
+// Usage
+StringTransformer toUpper = s -> s.toUpperCase();
+StringTransformer addPrefix = s -> "Mr. " + s;
 
----
+System.out.println(toUpper.transform("john"));     // JOHN
+System.out.println(addPrefix.transform("Smith"));  // Mr. Smith
+```
 
-# Real-World Applications
+### Example 3: Validator with Generics
 
-Functional Interfaces are widely used in:
+```java
+@FunctionalInterface
+public interface Validator<T> {
+    boolean isValid(T item);
+}
 
-- Lambda Expressions
-- Method References
-- Stream API
-- Collections Framework
-- Comparator
-- Runnable
-- Callable
-- CompletableFuture
-- Event Handling
-- Reactive Programming
+// Usage
+Validator<String> notEmpty = s -> s != null && !s.isEmpty();
+Validator<Integer> isPositive = n -> n > 0;
 
----
-
-# Interview Points
-
-- A Functional Interface contains **exactly one abstract method**.
-- It may contain multiple default, static, and private methods.
-- `@FunctionalInterface` is optional but recommended.
-- Lambda Expressions work only with Functional Interfaces.
-- Every Functional Interface is an interface, but not every interface is a Functional Interface.
+System.out.println(notEmpty.isValid("Hello"));   // true
+System.out.println(isPositive.isValid(-5));      // false
+```
 
 ---
 
-# Key Takeaways
+## Default and Static Methods
 
-- Functional Interfaces were introduced in Java 8.
-- They solve the problem of excessive boilerplate code.
-- They are the foundation of Lambda Expressions and Method References.
-- They enable functional programming features in Java.
-- They play a major role in the Stream API and modern Java development.
+Functional interfaces can include `default` and `static` methods without breaking the contract.
+
+```java
+@FunctionalInterface
+public interface Calculator {
+
+    // The single abstract method
+    int operate(int a, int b);
+
+    // Default method - doesn't break functional interface rule
+    default void printOperation(String name, int a, int b) {
+        System.out.println(name + "(" + a + ", " + b + ") = " + operate(a, b));
+    }
+
+    // Static helper method
+    static Calculator constant(int value) {
+        return (a, b) -> value;
+    }
+}
+
+// Usage
+Calculator add = (a, b) -> a + b;
+add.printOperation("Addition", 5, 3);  // Addition(5, 3) = 8
+
+Calculator alwaysTen = Calculator.constant(10);
+System.out.println(alwaysTen.operate(1, 2));  // 10
+```
+
+---
+
+## Common Examples
+
+### Runnable
+
+```java
+@FunctionalInterface
+public interface Runnable {
+    void run();
+}
+
+// Usage
+Runnable task = () -> System.out.println("Running...");
+new Thread(task).start();
+```
+
+### Comparator
+
+```java
+@FunctionalInterface
+public interface Comparator<T> {
+    int compare(T o1, T o2);
+}
+
+// Usage
+Comparator<String> byLength = (s1, s2) -> s1.length() - s2.length();
+```
+
+### ActionListener
+
+```java
+@FunctionalInterface
+public interface ActionListener {
+    void actionPerformed(ActionEvent e);
+}
+
+// Usage
+button.addActionListener(e -> {
+    System.out.println("Button clicked!");
+});
+```
+
+---
+
+## Quick Reference
+
+```java
+// Functional Interface Definition
+@FunctionalInterface
+public interface MyInterface {
+    ReturnType methodName(Parameters...);  // Exactly ONE abstract method
+
+    // Optional: default methods
+    default void defaultMethod() { }
+
+    // Optional: static methods
+    static void staticMethod() { }
+}
+
+// Key Points to Remember
+// ✓ Exactly 1 abstract method
+// ✓ Any number of default/static methods
+// ✓ Object class methods don't count
+// ✓ @FunctionalInterface annotation is optional but recommended
+// ✓ Lambda expressions target functional interfaces
+```
+
+---
+
+## Resources
+
+- [Java Documentation - Functional Interfaces](https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html)
+
+---
+
+## License
+
+This documentation is provided as-is for educational purposes.
