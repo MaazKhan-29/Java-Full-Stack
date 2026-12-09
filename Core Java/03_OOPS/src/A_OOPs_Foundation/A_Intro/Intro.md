@@ -270,6 +270,8 @@ The blueprint remains the same, while each object can contain different data.
 
 An **Object is an actual instance of a class**.
 
+Instance - single, concrete copy of a class created in memory when a program runs
+
 Example:
 
 ```java
