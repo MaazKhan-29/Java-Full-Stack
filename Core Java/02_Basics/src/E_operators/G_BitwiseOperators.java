@@ -207,18 +207,48 @@ package E_operators;
 
  No, they are only the same for positive numbers — they behave completely differently on negative numbers.
 
- Take ex : -20 (starts with '1' because it is negative):
- -20   =   1  1  0  0
-
- 1. Signed Right Shift (-20 >> 1) -> Keeps the '1' sign bit on the left
-             1  1  0  0
-              \  \  \
- Copy '1'-> 1  1  1  0   <-- Still starts with '1' (Result stays NEGATIVE: -10)
-
- 2. Unsigned Right Shift (-20 >>> 1) -> Forces '0' on the left
-              1  1  0  0
-               \  \  \
- Force '0'-> 0  1  1  0   <-- Now starts with '0' (Result becomes POSITIVE!)
+ /*
+ * =====================================================================
+ * BITWISE RIGHT SHIFT IN JAVA: (>>) vs (>>>)
+ * =====================================================================
+ * RULE: Java 'int' = 32 bits. Leftmost bit is SIGN BIT (0 = +, 1 = -).
+ *
+ * ---------------------------------------------------------------------
+ * 1. SIGNED RIGHT SHIFT (>>) -> Copies Sign Bit (0 or 1)
+ *    Formula: number / (2^n)
+ * ---------------------------------------------------------------------
+ * Example A: 12 >> 2
+ *   1. Binary of 12 : 0000...0000 1100  (Sign bit = 0)
+ *   2. Shift 2 right: __00...0000 0011  (Right '00' dropped)
+ *   3. Fill with '0': 0000...0000 0011  -> Result = 3
+ *
+ * Example B: -12 >> 2
+ *   1. +12 binary   : 0000...0000 1100
+ *   2. 1's Comp     : 1111...1111 0011  (Invert bits)
+ *   3. 2's Comp(-12): 1111...1111 0100  (Add 1 | Sign bit = 1)
+ *   4. Shift 2 right: __11...1111 1101  (Right '00' dropped)
+ *   5. Fill with '1': 1111...1111 1101  (Keeps negative sign)
+ *   6. Decode       : Invert(0000...0010) + 1 = 3 -> Result = -3
+ *
+ * ---------------------------------------------------------------------
+ * 2. UNSIGNED RIGHT SHIFT (>>>) -> Always Fills '0' (Ignores Sign)
+ * ---------------------------------------------------------------------
+ * Example A: 12 >>> 2
+ *   1. Binary of 12 : 0000...0000 1100
+ *   2. Shift & fill 0: 0000...0000 0011 -> Result = 3 (Same as >>)
+ *
+ * Example B: -12 >>> 2
+ *   1. -12 binary   : 1111...1111 0100  (From 2's comp above)
+ *   2. Shift 2 right: __11...1111 1101  (Right '00' dropped)
+ *   3. Fill with '0': 0011...1111 1101  (Sign bit becomes 0 -> Positive!)
+ *   4. Result       : 1073741821        (Huge positive number)
+ *
+ * ---------------------------------------------------------------------
+ * SUMMARY:
+ * (>>)  -> Left mein Sign Bit (0 ya 1) bharo -> Sign same rehta hai.
+ * (>>>) -> Left mein hamesha '0' bharo     -> Negative positive ban jata hai.
+ * =====================================================================
+ */
 
  */
 
