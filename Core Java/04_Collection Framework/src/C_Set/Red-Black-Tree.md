@@ -283,30 +283,58 @@ Red-Black properties restored
 
 # 9. Recoloring
 
-Recoloring means changing the color of nodes.
+### Definition
+Recoloring is the process of changing node colors (Red ↔ Black) without changing the tree structure, to restore Red-Black Tree properties.
 
-Example:
+### Example: Recoloring After Insertion
 
-```text
-          20(B)
-         /     \
-      10(R)    30(R)
-```
-
-A balancing situation may require colors to change:
-
-```text
-          20(R)
-         /     \
-      10(B)    30(B)
-```
-
-Then the root must remain black:
+**Step 1: Start with a Balanced Tree**
 
 ```text
           20(B)
          /     \
       10(B)    30(B)
+      /   \
+    5(R)  15(R)
+```
+
+
+### Step 2: Insert 2
+- New nodes are initially inserted as Red.
+- Node 2(R) becomes the child of 5(R).
+- Red-Red violation occurs because both Parent and Child are Red.
+
+```text
+          20(B)
+         /     \
+      10(B)    30(B)
+      /   \
+    5(R)  15(R)
+    /
+  2(R)
+```
+
+### Step 3: Apply Recoloring
+
+Identify:
+- Parent = 5(R)
+- Uncle = 15(R)
+- Grandparent = 10(B)
+Since Parent and Uncle are both Red:
+1. Parent 5 → Black.
+2. Uncle 15 → Black.
+3. Grandparent 10 → Red.
+
+### Step 4: Final Balanced Tree
+
+```text
+          20(B)
+         /     \
+      10(R)    30(B)
+      /   \
+    5(B)  15(B)
+    /
+  2(R)
 ```
 
 Important:
