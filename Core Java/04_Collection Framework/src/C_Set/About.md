@@ -120,6 +120,7 @@ It internally uses a **Hash Table**
 - One `null` element
 - No insertion-order guarantee
 - No index-based access
+- implement 2 Marker interface `Cloneable` & `Serializable`
 
 ### HashSet Constructors
 
@@ -217,6 +218,7 @@ But the object is still stored in **Bucket 10**, so `HashSet` may not be able to
 - One `null` element
 - Insertion-order iteration
 - No index-based access
+- implement 2 Marker interface `Cloneable` & `Serializable`
 
 ### LinkedHashSet Constructors
 
@@ -368,6 +370,7 @@ descendingIterator() → 70 → 60 → 50 → 40 → 30 → 20 → 10
 - Range-based operations
 - No index-based access
 - No `null` elements in the normal ordering case
+- implement 2 Marker interface `Cloneable` & `Serializable`
 
 ### Interface Relationship
 
