@@ -1,515 +1,123 @@
-# PriorityQueue Internal Working (Binary Min Heap)
+# PriorityQueue Internal Working — Binary Heap
 
 ## Important Note
 
-> **PriorityQueue is NOT a Sorted Collection.**
+`PriorityQueue` is backed by an array that represents a **complete binary heap**. It is not a fully sorted array.
 
-It internally stores elements as a **Binary Min Heap**.
+- Default PriorityQueue → Min-Heap (natural ordering).
+- `Comparator.reverseOrder()` → Max-Heap for naturally ordered values.
+- The head always contains the element with the highest priority according to the selected ordering.
 
-The heap only guarantees:
+## Min-Heap Rule
 
-```text
-Parent <= Children
-```
-
-It does **NOT** guarantee:
+In a min-heap, every parent is less than or equal to its children.
 
 ```text
-Left Child <= Right Child
+             10
+           /    \
+         20      30
+        /  \
+       40  50
+
+Array: [10, 20, 30, 40, 50]
 ```
 
-Therefore,
+The root is the smallest element. 
 
-```java
-System.out.println(priorityQueue);
-```
+## Example — Insert Elements
 
-prints the **internal heap structure**, **not** the elements in sorted order.
+Insert `40`, `20`, `10` and `30` into an empty min-heap.
 
----
-
-# Example
-
-```java
-PriorityQueue<Integer> pq = new PriorityQueue<>();
-
-pq.add(80);
-pq.add(30);
-pq.add(40);
-```
-
----
-
-## Step 1 : add(80)
-
-```text
-Heap
-
-80
-
-Array
-
-[80]
-```
-
----
-
-## Step 2 : add(30)
-
-Insert at the end.
-
-```text
-    80
-   /
- 30
-```
-
-Compare with parent.
-
-```text
-30 < 80
-```
-
-Perform **siftUp**.
-
-```text
-    30
-   /
- 80
-```
-
-Array
-
-```text
-[30, 80]
-```
-
----
-
-## Step 3 : add(40)
-
-Insert at the end.
-
-```text
-      30
-     /  \
-   80    40
-```
-
-Compare with parent.
-
-```text
-40 > 30
-```
-
-Heap property is already satisfied.
-
-No swapping required.
-
-Final Heap
-
-```text
-      30
-     /  \
-   80    40
-```
-
-Internal Array
-
-```text
-[30, 80, 40]
-```
-
----
-
-# Why is 80 before 40?
-
-Many students expect:
-
-```text
-[30, 40, 80]
-```
-
-But Java prints:
-
-```text
-[30, 80, 40]
-```
-
-This is correct because Heap only checks:
-
-```text
-30 <= 80 ✔
-
-30 <= 40 ✔
-```
-
-It **never compares siblings**.
-
-```text
-80 and 40
-
-❌ No comparison
-```
-
-So this is a perfectly valid Min Heap.
-
----
-
-# Heap Rule
-
-```text
-        Parent
-           │
-           ▼
-Parent <= Left Child
-
-Parent <= Right Child
-
-Sibling Comparison ✘
-```
-
----
-
-# Printing the Queue
-
-```java
-System.out.println(pq);
-```
-
-Output
-
-```text
-[30, 80, 40]
-```
-
-This is the **internal heap representation**, **not** sorted order.
-
----
-
-# Retrieving Elements
-
-Use
-
-```java
-poll()
-```
-
-because it always removes the **root**.
-
----
-
-## poll() #1
-
-Current Heap
-
-```text
-      30
-     /  \
-   80    40
-```
-
-Remove Root
-
-```text
-30
-```
-
-Move last element to root.
-
-```text
-      40
-     /
-   80
-```
-
-Heap property satisfied.
-
-Output
-
-```text
-30
-```
-
----
-
-## poll() #2
-
-Current Heap
-
-```text
-    40
-   /
- 80
-```
-
-Remove Root
+### Step 1 — Insert 40
 
 ```text
 40
 ```
 
-Move last element to root.
+The first element becomes the root.
+
+### Step 2 — Insert 20
 
 ```text
-80
+  40                 20
+ /       sift up    /
+20      -------->  40
 ```
 
-Output
+20 is smaller than its parent, so they are swapped.
+
+### Step 3 — Insert 10
 
 ```text
-40
+    20                 10
+   /  \               /  \
+ 40   10   ------>   40   20
 ```
 
----
+10 moves upward until the min-heap rule is restored.
 
-## poll() #3
+### Step 4 — Insert 30
 
-Current Heap
+The next open position is the left child of `40`. Since `30 < 40`, the new value moves up one level.
 
 ```text
-80
+        10                 10
+       /  \               /  \
+     40    20     →      30    20
+    /                   /
+   30                  40
+
+Array after insertion → [10, 30, 20, 40]
 ```
 
-Remove Root.
+## What Happens During `poll()`?
 
-Heap becomes empty.
-
-Output
+`poll()` removes `10` from the root. The last element, `40`, moves to the root. Compare it with **both** children and swap it with the smaller child, `20`. This downward movement is called **sift down**.
 
 ```text
-80
+Before poll()       Move 40 up        Sift 40 down
+
+      10                 40                 20
+     /  \               /  \               /  \
+   30    20           30    20           30    40
+  /
+ 40
+
+[10, 30, 20, 40]    [40, 30, 20]       [20, 30, 40]
 ```
+### Q. Why does 40 move to the root instead of 20 during `poll()`? or Why Does Printing Not Show Sorted Order?
 
----
+Since 40 is the last element, it temporarily replaces 10 to maintain the **Complete Binary Tree** structure without leaving gaps. Then, **Sift Down** swaps 40 with the smaller child (20) to restore the Min-Heap property.
 
-# Final Output
+The new head is `20`. A different insertion order can produce a different valid heap.
 
-```text
-30
-40
-80
-```
+This is the reason it's not compulsory that we get sorted result
 
-Notice that **poll() returns elements in priority (sorted) order**, while `System.out.println()` only shows the internal heap.
+## Max-Heap
 
----
-
-# Time Complexity
-
-| Operation | Internal Work | Complexity |
-|-----------|---------------|------------|
-| `offer()` / `add()` | Insert → siftUp | **O(log n)** |
-| `poll()` | Remove Root → Move Last → siftDown | **O(log n)** |
-| `peek()` | Return Root | **O(1)** |
-| `remove(Object)` | Search + Heap Fix | **O(n)** |
-| `grow()` | Resize Internal Array | **O(n)** |
-
----
-
-# PriorityQueue(Comparator.reverseOrder())
-
-By default, PriorityQueue creates a **Min Heap**.
-
-Using:
+Use reverse ordering to make the largest element the head:
 
 ```java
-Comparator.reverseOrder()
-```
-
-creates a **Max Heap**.
-
----
-
-## Example
-
-```java
-PriorityQueue<Integer> pq =
+PriorityQueue<Integer> maxHeap =
         new PriorityQueue<>(Comparator.reverseOrder());
-
-pq.add(10);
-pq.add(40);
-pq.add(20);
 ```
 
----
+For this queue, each parent has priority over its children according to the reversed comparator. Repeated `poll()` returns values from largest to smallest.
 
-## Step 1 : add(10)
+## Time Complexity
 
-```text
-Heap
+| Operation | Complexity | Reason |
+|-----------|------------|--------|
+| `peek()` | O(1) | Reads the root |
+| `offer()` / `add()` | O(log n) | May move the new element up the heap |
+| `poll()` / `remove()` | O(log n) | Moves the replacement element down |
+| `contains()` | O(n) | May scan the array |
+| `remove(Object)` | O(n) | Must locate the object first |
 
-10
+## Interview Points
 
-Array
-
-[10]
-```
-
----
-
-## Step 2 : add(40)
-
-Insert at the end.
-
-```text
-10
-/
-40
-```
-
-Comparator checks
-
-```text
-40 > 10
-```
-
-Since larger values have higher priority,
-
-perform **siftUp**.
-
-```text
-     40
-    /
-   10
-```
-
-Array
-
-```text
-[40, 10]
-```
-
----
-
-## Step 3 : add(20)
-
-Insert at the end.
-
-```text
-      40
-     /  \
-   10    20
-```
-
-Comparator checks
-
-```text
-20 > 40
-```
-
-False
-
-No swapping required.
-
-Final Heap
-
-```text
-      40
-     /  \
-   10    20
-```
-
-Internal Array
-
-```text
-[40, 10, 20]
-```
-
----
-
-## Why isn't it
-
-```text
-[40, 20, 10]
-```
-
-Because a Heap only guarantees
-
-```text
-Parent >= Children
-```
-
-It does **NOT** compare siblings.
-
-```text
-40 >= 10 ✔
-
-40 >= 20 ✔
-
-10 and 20 ❌ Not Compared
-```
-
-So
-
-```text
-[40,10,20]
-```
-
-is a valid Max Heap.
-
----
-
-## poll()
-
-### Initial Heap
-
-```text
-      40
-     /  \
-   10    20
-```
-
-Remove Root (40)
-
-Move Last Element (20) to Root
-
-```text
-    20
-   /
-10
-```
-
-Heap property satisfied.
-
-Output
-
-```text
-40
-```
-
----
-
-### poll()
-
-```text
-20
-```
-
----
-
-### poll()
-
-```text
-10
-```
-
----
-
-## Final Output
-
-```text
-40
-20
-10
-```
----
-
-# Interview Points
-
-- PriorityQueue internally uses a **Binary Heap**.
-- Default implementation is a **Min Heap**.
-- Printing the queue does **not** display sorted order.
-- Heap guarantees **Parent ≤ Children**, not sibling ordering.
-- Use `poll()` to retrieve elements in priority order.
-- `offer()` and `poll()` maintain the heap using **siftUp** and **siftDown**.
+- PriorityQueue is not a sorted list.
+- Default PriorityQueue is a min-heap for natural ordering.
+- Comparator changes the priority rule.
+- Insertion and removal take O(log n); peek takes O(1).
+- Use repeated `poll()` when priority order is required.
