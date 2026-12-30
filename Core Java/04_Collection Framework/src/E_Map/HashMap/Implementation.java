@@ -5,208 +5,267 @@ import java.util.*;
 public class Implementation {
 
     public static void main(String[] args) {
-        constructorsAndBasics();
-        customKeysAndCollisions();
-        copyingAndIteration();
-        frequencyAndGrouping();
-        System.out.println("\nTwo Sum indices: " + Arrays.toString(twoSum(new int[]{3, 2, 4}, 6)));
-        System.out.println("Repeated number: " + Arrays.toString(twoSum(new int[]{3, 3}, 6)));
-    }
 
-    // ==========================================================
-    // 1. Constructors, generic types, repeated keys and nulls
-    // ==========================================================
+        /*
+         * ==========================================================
+         *             Methods Inherited from Map
+         * ==========================================================
+         */
 
-    private static void constructorsAndBasics() {
+        /*  PGUR5C -
+            Put     -> put(), putAll(), putIfAbsent()
+            Get     -> get(), getOrDefault()
+            Update  -> replace(), replaceAll(), compute(), computeIfAbsent(),
+                       computeIfPresent(), merge()
+            Remove  -> remove(key), remove(key, value)
+            Check   -> containsKey(), containsValue()
+            Count   -> size(), isEmpty()
+            Clear   -> clear()
+            Convert -> keySet(), values(), entrySet()
+            Compare -> equals(), hashCode()
+            Traversal methods & .....
+
+            Basic common implementation-
+            Duplicates, Nulls, Traversal, Map.Entry and Map Static Factory Methods.
+
+            Above All Already covered in E_Map/Implementation.java:
+
+
+            HashMap Characteristics:
+
+            - Uses a Hash Table internally.
+            - Unique keys and duplicate values.
+            - One null key and multiple null values.
+            - No guaranteed insertion order.
+            - put(), get(), remove() -> O(1) on average.
+            - Automatically resizes when required.
+            - Not synchronized (not thread-safe).
+
+            Internal Working -> Refer to C_Set/Hash-Table.md (same)
+        */
+
+        /*
+         * ==========================================================
+         *                   HashMap Constructors (4)
+         * ==========================================================
+         */
+
+        // ---------------------------------------------------------
+        // 1. HashMap() - normal
+        // ---------------------------------------------------------
+
+        // Creates an empty HashMap with default settings.
+
+        // Default Initial Capacity = 16
+        // Default Load Factor      = 0.75
+        // Default Threshold        = 16 x 0.75 = 12
+
         HashMap<Integer, String> students = new HashMap<>();
-        HashMap<Integer, String> capacity = new HashMap<>(32);
-        HashMap<Integer, String> factor = new HashMap<>(32, 0.75f);
+
         students.put(101, "Rudra");
         students.put(102, "Haya");
-        students.put(103, "Rudra"); // Duplicate values are fine
-        HashMap<Integer, String> copy = new HashMap<>(students);
-        System.out.println("Copy: " + copy); // No promised iteration order
-        System.out.println("Initial sizes: " + capacity.size() + ", " + factor.size()); // 0, 0
 
-        HashMap<Integer, String> planned = HashMap.newHashMap(100); // Expected mappings
-        planned.putAll(students);
-        System.out.println("Stored mappings: " + planned.size()); // 3
-        System.out.println("Old name: " + students.put(101, "Arman")); // Rudra
-        students.put(null, "Java");
-        students.put(null, "Spring");  // Replaces the only null key
-        students.put(104, null);
-        students.put(105, null);
-        System.out.println("Null key now holds: " + students.get(null)); // Spring
-        System.out.println("Size: " + students.size()); // 6
+        System.out.println("HashMap()");
+        System.out.println("Students : " + students);
+        System.out.println("Size     : " + students.size()); // 2
 
-        // A raw HashMap loses generic checks. Use Object explicitly for mixed data.
-        Map<Object, Object> mixed = new HashMap<>();
-        mixed.put(101, "Java");
-        mixed.put("Score", 99);
-        System.out.println("Mixed types: " + mixed);
+
+        // ---------------------------------------------------------
+        // 2. HashMap(int initialCapacity)
+        // ---------------------------------------------------------
+
+        // Creates a HashMap with the specified initial capacity and default load factor (0.75).
+
+        HashMap<Integer, String> batch = new HashMap<>(32);
+
+        System.out.println("\nHashMap(int initialCapacity)");
+
+        System.out.println("Initial Size : " + batch.size()); // 0
+
+        batch.put(101, "Rudra");
+
+        System.out.println("Current Size : " + batch.size()); // 1
+
+        // Capacity -> Number of bucket slots (cant be shown here as output)
+        // Size     -> Number of stored key-value pairs.
+
+        // Capacity = 32
+        // Size     = 1
+
+
+        // ---------------------------------------------------------
+        // 3. HashMap(int initialCapacity, float loadFactor)
+        // ---------------------------------------------------------
+
+        // Creates a HashMap with custom initial capacity and custom load factor.
+
+        HashMap<Integer, String> grades = new HashMap<>(4, 0.75f);
+
+        // Initial Capacity = 4
+        // Load Factor      = 0.75
+        // Threshold        = 4 x 0.75 = 3
+
+        grades.put(10, "A");
+        grades.put(20, "B");
+        grades.put(30, "C");
+
+        System.out.println("\nHashMap(int initialCapacity, float loadFactor)");
+
+        System.out.println("Before Resize : " + grades);
+        System.out.println("Size          : " + grades.size()); // 3
+
+        // What happens if we insert a fourth distinct key?
+
+        grades.put(40, "D");
+
+        System.out.println("\nAfter Adding Key 40 : " + grades);
+        System.out.println("Size                : " + grades.size()); // 4
+
+        // The fourth entry exceeds the threshold. Therefore, resizing occurs.
+
+        // Old Capacity  = 4
+        // New Capacity  = 4 x 2 = 8
+        // New Threshold = 8 x 0.75 = 6
+
+        // Existing entries are redistributed into the new bucket array.
+
+        // Note: size() returns the number of entries.
+        // HashMap does not provide a public capacity() method.
+
+
+        // ---------------------------------------------------------
+        // 4. HashMap(Map m)
+        // ---------------------------------------------------------
+
+        // Creates a new HashMap by copying entries from another Map.
+
+        HashMap<Integer, String> batchCopy = new HashMap<>(students);
+
+        System.out.println("\nHashMap(Map m)");
+
+        System.out.println("Original : " + students);
+        System.out.println("Copy     : " + batchCopy);
+
+        batchCopy.remove(102);
+
+        System.out.println("\nAfter Removing 102 from Copy");
+
+        System.out.println("Original : " + students);
+        System.out.println("Copy     : " + batchCopy);
+
+        System.out.println("Original has 102? " + students.containsKey(102)); // true
+
+        System.out.println("Copy has 102?     " + batchCopy.containsKey(102)); // false
+
+        // Removing an entry from the copied Map does not remove it from the original Map.
+        // This constructor creates a shallow copy.
+
+
+        /*
+         * ==========================================================
+         *                  HashMap-Specific Methods
+         * ==========================================================
+         */
+
+        // 1. newHashMap()
+        // 2. clone()
+
+
+        // ---------------------------------------------------------
+        // 1. HashMap.newHashMap(int numMappings) - Java 19+
+        // ---------------------------------------------------------
+
+        // Static method that creates a HashMap based on
+        // the expected number of key-value pairs.
+
+        HashMap<Integer, String> planned = HashMap.newHashMap(100);
+
+        System.out.println("\nHashMap.newHashMap()");
+
+        System.out.println("Actual Size : " + planned.size()); // 0
+
+        // new HashMap<>(100)
+        // -> Requests an initial capacity of 100 buckets.
+
+        // HashMap.newHashMap(100)
+        // -> Calculates a suitable initial capacity for 100 entries.
+
+        // Both start empty and can grow beyond 100 entries.
+
+
+        // ---------------------------------------------------------------
+        // 2. clone() - Shallow Copy - for clarity see img in this folder
+        // ----------------------------------------------------------------
+
+        HashMap<Integer, Car> cars = new HashMap<>();
+
+        cars.put(101, new Car("BMW", 900));
+        cars.put(102, new Car("Toyota", 500));
+
+        System.out.println("\nAll Cars : " + cars);
+        System.out.println("Car 101  : " + cars.get(101)); // BMW (900)
+
+        // clone() returns Object, so typecasting is required.
+
+        @SuppressWarnings("unchecked")
+        HashMap<Integer, Car> copy = (HashMap<Integer, Car>) cars.clone();
+
+        System.out.println("\nSame Map? " + (cars == copy)); // false
+        System.out.println("Same Car? " + (cars.get(101) == copy.get(101))); // true
+
+        copy.remove(102);
+        copy.get(101).brand = "Audi";
+
+        System.out.println("Original : " + cars);
+        System.out.println("Clone    : " + copy);
+
+        /*
+            Removing 102 affects only the cloned Map.
+            Changing BMW to Audi affects both Maps.
+
+            Shallow Copy -> Different Maps, shared objects.
+
+            Both clone() and HashMap(Map m) create shallow copies.
+        */
+
+
+        // ---------------------------------------------------------
+        // Working with a Custom Class as Key
+        // ---------------------------------------------------------
+
+        Car first = new Car("BMW", 900);
+        Car second = new Car("BMW", 900);
+
+        HashMap<Car, String> owners = new HashMap<>();
+
+        owners.put(first, "Rudra");
+
+        System.out.println("\nEqual Keys? " + first.equals(second)); // false
+        System.out.println(owners.get(first));  // Rudra
+        System.out.println(owners.get(second)); // null
+
+        // Same data but different objects, so treated as different keys.
+
+    }
+}
+
+
+// ---------------------------------------------------------
+// Custom Class - Car
+// ---------------------------------------------------------
+
+class Car {
+
+    String brand;
+    int speed;
+
+    Car(String brand, int speed) {
+        this.brand = brand;
+        this.speed = speed;
     }
 
-    // ==========================================================
-    // 2. Run alongside Buckets-Class.md
-    // ==========================================================
-
-    private static void customKeysAndCollisions() {
-        System.out.println("\nEmployee keys");
-        Map<PlainKey, String> plain = new HashMap<>();
-        PlainKey a = new PlainKey(101, "Rudra");
-        PlainKey b = new PlainKey(101, "Rudra");
-        plain.put(a, "Developer");
-        System.out.println("Without overrides: " + plain.get(b)); // null
-
-        Map<EmployeeKey, String> roles = new HashMap<>();
-        EmployeeKey employee1 = new EmployeeKey(101, "Rudra");
-        EmployeeKey employee2 = new EmployeeKey(101, "Rudra");
-        roles.put(employee1, "Developer");
-        System.out.println("Same object? " + (employee1 == employee2)); // false
-        System.out.println("Equal keys? " + employee1.equals(employee2)); // true
-        System.out.println("With overrides: " + roles.get(employee2)); // Developer
-        roles.put(employee2, "Lead");
-        System.out.println("Updated role: " + roles.get(employee1) + ", size=" + roles.size());
-
-        Map<CollisionKey, String> collisions = new HashMap<>();
-        collisions.put(new CollisionKey(1), "Java");
-        collisions.put(new CollisionKey(2), "Python");
-        collisions.put(new CollisionKey(3), "Spring");
-        System.out.println("Before replacing ID 2: " + collisions);
-        collisions.put(new CollisionKey(2), "Go");
-        System.out.println("ID 2: " + collisions.get(new CollisionKey(2))); // Go
-        System.out.println("ID 4: " + collisions.get(new CollisionKey(4))); // null
-        System.out.println("Distinct IDs: " + collisions.size()); // 3
-    }
-
-    // ==========================================================
-    // 3. Shallow copy and fail-fast traversal
-    // ==========================================================
-
-    private static void copyingAndIteration() {
-        HashMap<Integer, Employee> employees = new HashMap<>();
-        employees.put(101, new Employee("Rudra", 90000));
-        employees.put(102, new Employee("Haya", 85000));
-
-        @SuppressWarnings("unchecked") // HashMap.clone() returns Object.
-        HashMap<Integer, Employee> cloned = (HashMap<Integer, Employee>) employees.clone();
-        cloned.remove(102);            // Separate table
-        cloned.get(101).name = "Aman"; // Shared value
-        System.out.println("\nOriginal name: " + employees.get(101).name); // Aman
-        System.out.println("Original still has 102: " + employees.containsKey(102));
-        employees.forEach((id, person) -> System.out.println(id + " -> " + person));
-
-        Iterator<Integer> iterator = employees.keySet().iterator();
-        iterator.next();
-        employees.put(103, new Employee("Arman", 92000)); // Deliberate structural change
-        try {
-            iterator.next(); // Best-effort detection in a fail-fast iterator
-        } catch (ConcurrentModificationException expected) {
-            System.out.println("Iterator detected an external structural change.");
-        }
-        employees.entrySet().removeIf(e -> e.getValue().salary < 90000);
-        System.out.println("After removeIf: " + employees);
-    }
-
-    // ==========================================================
-    // 4. DSA patterns — count, scan, group
-    // ==========================================================
-
-    private static void frequencyAndGrouping() {
-        String word = "level";
-        Map<Character, Integer> count = new HashMap<>();
-        for (char ch : word.toCharArray()) {
-            count.put(ch, count.getOrDefault(ch, 0) + 1);
-            // Equivalent update: count.merge(ch, 1, Integer::sum);
-        }
-        System.out.println("\nFrequency of e: " + count.get('e')); // 2
-        // Scan the input again to preserve its original order.
-        for (char ch : word.toCharArray()) {
-            if (count.get(ch) == 1) {
-                System.out.println("First unique: " + ch); // v
-                break;
-            }
-        }
-
-        Map<Integer, List<String>> groups = new HashMap<>();
-        for (String item : List.of("Java", "Go", "Rust", "SQL")) {
-            groups.computeIfAbsent(item.length(), length -> new ArrayList<>()).add(item);
-        }
-        System.out.println("Length 4: " + groups.get(4)); // [Java, Rust]
-    }
-
-    // 5. Two Sum — return two different indices or an empty array.
-    // Expected O(n) time and O(n) extra space.
-    public static int[] twoSum(int[] numbers, int target) {
-        Map<Integer, Integer> seen = new HashMap<>();
-        for (int i = 0; i < numbers.length; i++) {
-            long needed = (long) target - numbers[i]; // Avoid int overflow
-            if (needed >= Integer.MIN_VALUE && needed <= Integer.MAX_VALUE) {
-                Integer earlier = seen.get((int) needed);
-                if (earlier != null) return new int[]{earlier, i};
-            }
-            seen.putIfAbsent(numbers[i], i); // Look first, then remember the index
-        }
-        return new int[0];
-    }
-
-    // ----------------------------------------------------------
-    // Helper classes used above
-    // ----------------------------------------------------------
-
-    private static final class PlainKey {
-        final int id;
-        final String name;
-
-        PlainKey(int id, String name) {
-            this.id = id;
-            this.name = name;
-        }
-        // Inherits Object.equals() and Object.hashCode().
-    }
-
-    private static final class EmployeeKey {
-        final int id;
-        final String name;
-
-        EmployeeKey(int id, String name) {
-            this.id = id;
-            this.name = name;
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-            if (!(obj instanceof EmployeeKey other)) return false;
-            return id == other.id && Objects.equals(name, other.name);
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hash(id, name);
-        }
-    }
-
-    private record CollisionKey(int id) {
-        @Override
-        public int hashCode() {
-            return 1; // Force collisions for this demonstration only.
-        }
-        // The record's generated equals() compares id.
-    }
-
-    private static final class Employee {
-        String name;
-        final int salary;
-
-        Employee(String name, int salary) {
-            this.name = name;
-            this.salary = salary;
-        }
-
-        @Override
-        public String toString() {
-            return name + " (" + salary + ")";
-        }
+    @Override
+    public String toString() {
+        return brand + " (" + speed + ")";
     }
 }

@@ -16,9 +16,8 @@ public interface Set<E> extends Collection<E>
 
 ```text
 Iterable → Collection → Set
-                           ├── HashSet
-                           ├── LinkedHashSet
-                           └── TreeSet
+                           ├── HashSet -> LinkedHashSet
+                           └── SortedSet -> NavigableSet -> TreeSet
 ```
 
 ### Why Do We Need Set?
@@ -120,7 +119,6 @@ It internally uses a **Hash Table**
 - One `null` element
 - No insertion-order guarantee
 - No index-based access
-- implement 2 Marker interface `Cloneable` & `Serializable`
 
 ### HashSet Constructors
 
@@ -162,16 +160,6 @@ Original HashSet       Clone HashSet
 ```
 
 The two sets are separate collection objects, but the stored object references are shared.
-
-### HashSet Performance
-
-| Operation | Typical Complexity |
-|-----------|--------------------|
-| `add()` | O(1) average |
-| `remove()` | O(1) average |
-| `contains()` | O(1) average |
-
-Excessive collisions can affect performance.
 
 ### Internal Concept of Hashset / HashTable Concept 
 
@@ -218,7 +206,6 @@ But the object is still stored in **Bucket 10**, so `HashSet` may not be able to
 - One `null` element
 - Insertion-order iteration
 - No index-based access
-- implement 2 Marker interface `Cloneable` & `Serializable`
 
 ### LinkedHashSet Constructors
 
@@ -262,33 +249,6 @@ The two structures serve different purposes:
 |-----------|---------|
 | **Hash Table** | Fast search, insertion, and deletion |
 | **Doubly Linked List** | Maintains insertion order |
-
-### Duplicate Handling
-
-```java
-set.add("Java");
-set.add("Python");
-set.add("Java");   // ignored
-```
-
-The original insertion order is preserved:
-
-```text
-Java, Python
-```
-
-### LinkedHashSet vs HashSet
-
-| Aspect | HashSet | LinkedHashSet |
-|--------|---------|---------------|
-| Internal Structure | Hash Table | Hash Table + Doubly Linked List |
-| Insertion | O(1) average | O(1) average |
-| Deletion | O(1) average | O(1) average |
-| Iteration Order | No guarantee | Insertion order |
-| Memory Usage | Lower | Higher |
-| Null | One allowed | One allowed |
-
-`LinkedHashSet` may be slightly slower because it also maintains linked-list information.
 
 ## SortedSet
 
@@ -370,7 +330,6 @@ descendingIterator() → 70 → 60 → 50 → 40 → 30 → 20 → 10
 - Range-based operations
 - No index-based access
 - No `null` elements in the normal ordering case
-- implement 2 Marker interface `Cloneable` & `Serializable`
 
 ### Interface Relationship
 
